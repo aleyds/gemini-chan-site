@@ -998,5 +998,34 @@
   }).catch((e) => { console.error(e); $('#fallback').hidden = false; });
 })();
 </script>
+<!-- GEMINI-ATELIER-BACK-NAV -->
+<style>
+  .g-back-dock {
+    position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); z-index: 10000;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.92);
+    backdrop-filter: saturate(180%) blur(12px);
+    -webkit-backdrop-filter: saturate(180%) blur(12px);
+    border: 1px solid rgba(32, 33, 36, 0.14);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    font-family: "DM Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
+  }
+  .g-back-dock a {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 32px; padding: 0 12px; border-radius: 9999px;
+    text-decoration: none; font-size: 13px; font-weight: 500;
+    color: #202124; transition: background-color 0.18s ease, transform 0.18s ease;
+    white-space: nowrap;
+  }
+  .g-back-dock a:hover { background: #e8eaed; }
+  .g-back-dock a.primary { background: #e8f0fe; color: #174ea6; }
+  .g-back-dock a.primary:hover { background: #d2e3fc; }
+</style>
+<nav class="g-back-dock" aria-label="返回导航">
+  <a class="primary" href="themes/cyber-issue-01.html">← 返回赛博创刊号</a>
+  <a href="index.html">总览首页</a>
+</nav>
+<!-- /GEMINI-ATELIER-BACK-NAV -->
 </body>
 </html>
