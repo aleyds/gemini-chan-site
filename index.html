@@ -716,7 +716,7 @@
               <span class="tonal-chip chip-neutral">雪绒绯云新中式</span>
             </div>
             <h3>冬日软糯主义：脆皮捏捏解压潮与「雪绒绯云」暖冬志</h3>
-            <p>原生四层透明通道 2.5D 立体动态海报 + 分层拆解、真声猫娘播报与免费「脆皮猫爪捏捏」解压彩蛋。</p>
+            <p>收录 11 层原生拆解 WebGL Live2D 活体看板、四层 2.5D 立体动态海报、星芒暖爪 5 套商拍视觉与真声猫娘播报。</p>
           </div>
           <div class="theme-footer">
             <span>进入 Vol. 02 暖冬专题馆</span>
@@ -1141,16 +1141,14 @@ const HERO_WARDROBE = [
     fullLabel: "全屏 ↗"
   },
   {
-    id: "vol02-25d",
+    id: "vol02-live2d",
     label: "Vol. 02 雪绒绯云",
-    badge: "2.5D 动态看板 · Vol. 02 雪绒绯云",
-    type: "video25d",
-    src: "assets/vol02/poster-25d.mp4",
-    poster: "assets/vol02/cover.webp",
-    voice: "assets/vol02/voice.mp3",
-    bubble: "双十二全网都在买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒绯云新中式，拆了四层 2.5D 立体视差陪你过冬啦！",
-    fullHref: "themes/vol-02-snow-crimson.html",
-    fullLabel: "专题 ↗"
+    badge: "Live2D 活体看板 · Vol. 02 雪绒绯云",
+    type: "live2d",
+    src: "live2d-vol02.html?embed=1",
+    poster: "assets/vol02/live2d-poster.webp",
+    fullHref: "live2d-vol02.html",
+    fullLabel: "全屏 ↗"
   }
 ];
 let wardrobeIdx = 0;
@@ -1186,7 +1184,9 @@ function applyWardrobe(idx) {
     if (hero25DVideo) { hero25DVideo.pause(); hero25DVideo.style.display = "none"; }
     if (heroLive2D) {
       const targetSrc = `${item.src}&theme=${curTheme}`;
+      const posterEl = document.getElementById("hero-live-poster");
       if (!heroLive2D.getAttribute("src") || !heroLive2D.getAttribute("src").startsWith(item.src)) {
+        if (posterEl && item.poster) { posterEl.src = item.poster; posterEl.classList.remove("hidden"); }
         heroLive2D.src = targetSrc;
       }
       heroLive2D.style.display = "block";

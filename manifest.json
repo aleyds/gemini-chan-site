@@ -1,19 +1,22 @@
 {
-  "version": "2026.12.12-vol02-25d",
-  "zip_name": "vol-02-25d-2026-12-12.zip",
+  "version": "2026.12.12-vol02-full-skills",
+  "zip_name": "vol-02-full-skills-2026-12-12.zip",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
-  "commit_message": "feat: Vol. 02 2.5D 原生分层动态海报升级 + 首页看板穿搭切换",
-  "summary": "用 nano-banana-25d-poster 完整四层管线（L1 背景底板 + L2 透明主体 + 深度图 + FG 透明飘雪）渲染 Vol. 02 雪绒绯云 2.5D 动态海报（1.0 MB），并在首页 Live2D 看板加入「👗 换穿搭」一键切换功能，支持 Vol. 01 Live2D 与 Vol. 02 2.5D 动态真声看板无缝轮换。",
-  "updated_at": "2026-12-12T21:40:00+08:00",
+  "commit_message": "feat: Vol. 02 补齐原生 11 层 Live2D 模型 + 全套星芒暖爪周边商拍 + 首页双 Live2D 实时切换",
+  "summary": "完整跑通 nano-banana-live2d（11 层原生 RGBA 拆解，A1-A7 质检全 PASS，0.60 MB 单文件 WebGL 含真声口型联动 live2d-vol02.html）、nano-banana-ecom-layers（星芒暖爪 5 套高一致性实体商拍图 + 五联总览）、nano-banana-25d-poster（4 层 1.0 MB 立体动态海报），并将首页「👗 换穿搭」升级为 Vol. 01 赛博机车 Live2D ↔ Vol. 02 雪绒绯云 Live2D 双活体实时切换。",
+  "updated_at": "2026-12-12T22:01:00+08:00",
   "deploy_mode": "overlay_merge",
   "verify_urls": [
     "https://aleyds.github.io/gemini-chan-site/",
+    "https://aleyds.github.io/gemini-chan-site/live2d-vol02.html",
     "https://aleyds.github.io/gemini-chan-site/themes/vol-02-snow-crimson.html",
-    "https://aleyds.github.io/gemini-chan-site/assets/vol02/poster-25d.mp4",
-    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-l1.webp",
-    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-l2.webp",
-    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-depth.webp",
-    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-fg.webp"
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/live2d-breakdown.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/ecom/overview.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/ecom/hero.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/ecom/lifestyle.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/ecom/macro.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/ecom/giftbox.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/poster-25d.mp4"
   ]
 }

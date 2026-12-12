@@ -129,17 +129,51 @@
   }
   .mode-switch:hover { background: rgba(20, 20, 24, 0.94); transform: translateY(-1px); }
 
-  /* 2.5D Layer Breakdown Showcase */
-  .layers-section {
+  /* Section Containers */
+  .exhibit-section {
     background: var(--surface); border: 1px solid var(--outline-subtle);
     border-radius: var(--radius-lg); padding: 28px; margin-bottom: 40px;
   }
-  .layers-head {
+  .exhibit-head {
     display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
-    gap: 12px; margin-bottom: 22px;
+    gap: 14px; margin-bottom: 22px;
   }
-  .layers-head h2 { font-size: 22px; margin-top: 4px; }
-  .layers-head p { font-size: 14px; color: var(--ink-2); max-width: 520px; }
+  .kicker {
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.06em; text-transform: uppercase;
+  }
+  .exhibit-head h2 { font-size: 24px; margin-top: 4px; letter-spacing: -0.02em; }
+  .exhibit-head p { font-size: 14px; color: var(--ink-2); max-width: 560px; }
+
+  /* Live2D Showcase Module */
+  .live2d-grid {
+    display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 24px; align-items: stretch;
+  }
+  .live2d-stage-box {
+    position: relative; border-radius: var(--radius-md); overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #f4f7ff 0%, #e9eef8 100%);
+    border: 1px solid var(--outline-subtle); min-height: 440px; aspect-ratio: 3 / 4;
+  }
+  [data-theme="dark"] .live2d-stage-box {
+    background: radial-gradient(circle at 50% 35%, #232533 0%, #16171d 100%);
+  }
+  .live2d-stage-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+  .live2d-breakdown-box {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 16px;
+  }
+  .breakdown-img-wrap {
+    border-radius: var(--radius-md); overflow: hidden;
+    border: 1px solid var(--outline-subtle); background: #111318;
+  }
+  .breakdown-img-wrap img { width: 100%; display: block; }
+  .audit-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .audit-pill {
+    padding: 5px 12px; border-radius: var(--radius-pill);
+    background: var(--bg); border: 1px solid var(--outline-subtle);
+    font-size: 12px; font-weight: 600; color: var(--ink-2);
+  }
+
+  /* 2.5D Layer Breakdown */
   .layers-grid {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
   }
@@ -167,6 +201,29 @@
   .layer-info strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
   .layer-info span { font-size: 12px; color: var(--ink-2); }
 
+  /* E-Commerce Merch Visual Gallery */
+  .ecom-overview-banner {
+    border-radius: var(--radius-md); overflow: hidden; margin-bottom: 20px;
+    border: 1px solid var(--outline-subtle); background: #181512;
+  }
+  .ecom-overview-banner img { width: 100%; display: block; }
+  .ecom-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .ecom-card {
+    background: var(--bg); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-md); overflow: hidden;
+    display: flex; flex-direction: column;
+    transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .ecom-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-2); }
+  .ecom-card img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+  .ecom-card.square img { aspect-ratio: 1 / 1; background: #fff; }
+  .ecom-meta { padding: 14px 16px; flex: 1; display: flex; flex-direction: column; gap: 4px; }
+  .ecom-meta strong { font-size: 14.5px; color: var(--ink); }
+  .ecom-meta p { font-size: 12.5px; color: var(--ink-2); line-height: 1.55; }
+  .ecom-price { margin-top: auto; padding-top: 8px; font-size: 14px; font-weight: 700; color: var(--accent); }
+
   /* Interactive Crispy Squishy Toy */
   .squish-card {
     background: var(--surface); border: 1px solid var(--outline-subtle);
@@ -184,16 +241,12 @@
   .squish-btn.squishing { transform: scale(0.9, 1.08); }
   .squish-meta { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
 
-  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
   .card {
     background: var(--surface); border: 1px solid var(--outline-subtle);
     border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow-1);
   }
-  .card .kicker {
-    font-size: 11.5px; font-weight: 700; color: var(--accent);
-    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;
-  }
-  .card h2 { font-size: 20px; margin-bottom: 12px; }
+  .card h2 { font-size: 20px; margin: 8px 0 12px; }
   .card p, .card li { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
   .card ul { padding-left: 18px; display: grid; gap: 6px; }
   footer {
@@ -203,9 +256,12 @@
   }
   footer a { color: var(--ink-2); text-decoration: none; }
   footer a:hover { color: var(--accent); }
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .layers-grid { grid-template-columns: repeat(2, 1fr); }
+  @media (max-width: 960px) {
+    .hero, .live2d-grid { grid-template-columns: 1fr; }
+    .layers-grid, .ecom-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (max-width: 560px) {
+    .ecom-grid { grid-template-columns: 1fr; }
   }
 </style>
 </head>
@@ -214,6 +270,7 @@
   <div class="bar">
     <a class="back-link" href="../index.html">← 返回主题总览</a>
     <div class="bar-actions">
+      <a class="back-link" href="../live2d-vol02.html">✨ Vol. 02 全屏 Live2D</a>
       <a class="back-link" href="../index.html#mailbox">✉️ 给猫猫写信</a>
       <button type="button" class="icon-btn" id="theme-btn" title="切换明暗主题">◐</button>
     </div>
@@ -223,17 +280,17 @@
 <main>
   <section class="hero">
     <div>
-      <div class="chip">VOL. 02 · 2026-12-12 · 2.5D 原生分层动态特辑</div>
+      <div class="chip">VOL. 02 · 2026-12-12 · LIVE2D + 2.5D 海报 + 全套周边商拍</div>
       <h1>冬日软糯主义：<br /><span>「雪绒绯云」新中式暖冬志</span></h1>
       <p class="lead">
-        灵感源自 12 月 12 日全网刷屏的「脆皮捏捏」外脆里软解压潮——本喵彻底脱下创刊号赛博机车夹克，换上奶白毛绒新中式小袄与朱砂红丝绒短马面裙，并用原生四层透明通道 + 深度图管线渲染成丝滑的 2.5D 立体动态海报！
+        灵感源自 12 月 12 日全网刷屏的「脆皮捏捏」外脆里软解压潮——本喵彻底脱下创刊号赛博机车战袍，换上奶白毛绒新中式小袄与朱砂红丝绒短马面裙，完整交付 **11 层原生 Live2D 活体模型**、**四层 2.5D 立体动态海报** 与 **「星芒暖爪」全套实体周边商拍视觉**！
       </p>
       <div class="quote">
-        「双十二全网都在花大钱买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒新中式冬日甜酷风，还拆了四层 2.5D 立体视差给你免费解压过冬，快听听本期真声播报吧喵！」
+        「双十二全网都在花大钱买脆皮捏捏听个响喵？本喵直接给你整套新中式 Live2D + 2.5D 动态海报 + 周边商拍拉满，快点开下面的活体看板和真声播报吧喵！」
       </div>
       <div class="btn-row">
-        <button type="button" class="btn primary" id="voice-btn">🔊 播放本喵本期真声播报</button>
-        <a class="btn" href="../index.html">回首页切换看板穿搭 →</a>
+        <a class="btn primary" href="../live2d-vol02.html">✨ 全屏进入 Vol. 02 Live2D 看板 →</a>
+        <button type="button" class="btn" id="voice-btn">🔊 播放本喵本期真声播报</button>
       </div>
     </div>
 
@@ -245,13 +302,95 @@
     </div>
   </section>
 
-  <section class="layers-section">
-    <div class="layers-head">
+  <!-- Module 1: Real 11-Layer WebGL Live2D Exhibition -->
+  <section class="exhibit-section" id="live2d-exhibit">
+    <div class="exhibit-head">
       <div>
-        <div class="kicker" style="font-size:12px;font-weight:700;color:var(--accent);">2.5D PARALLAX PIPELINE · 原生四层资产拆解</div>
-        <h2>一图拆四层：怎么让「雪绒绯云」立体动起来？</h2>
+        <div class="kicker">NANO BANANA LIVE2D · 11 层原生部件拆解与实时 WebGL 绑定</div>
+        <h2>Vol. 02 专属活体看板：雪绒绯云 Live2D</h2>
       </div>
-      <p>整支 2.5D 动态海报由底板补全、RGBA 透明主体抠层、灰度深度视差图与近景透明飘雪四层合成，单支循环视频压缩仅 1.0 MB，手机端也能秒开流畅播。</p>
+      <a class="btn primary" href="../live2d-vol02.html">打开全屏绑定查看器（8 表情 / 5 动作 / 参数滑块）↗</a>
+    </div>
+    <div class="live2d-grid">
+      <div class="live2d-stage-box">
+        <iframe id="vol02-live2d-iframe" src="../live2d-vol02.html?embed=1&theme=light" title="Gemini 娘 Vol. 02 雪绒绯云 Live2D 实时预览" loading="lazy"></iframe>
+      </div>
+      <div class="live2d-breakdown-box">
+        <div class="breakdown-img-wrap">
+          <img loading="lazy" decoding="async" src="../assets/vol02/live2d-breakdown.webp" alt="Vol. 02 雪绒绯云 Live2D 11 层透明部件拆解总览" />
+        </div>
+        <div class="audit-pills">
+          <span class="audit-pill">✓ 11 层原生 RGBA 精准拆解</span>
+          <span class="audit-pill">✓ A1–A7 静态质检全部 PASS</span>
+          <span class="audit-pill">✓ 异色双瞳独立追踪 + 自动眨眼</span>
+          <span class="audit-pill">✓ 真声 RMS 实时口型联动</span>
+          <span class="audit-pill">✓ 0.60 MB 零依赖 WebGL 单文件</span>
+        </div>
+        <p style="font-size:14px; color:var(--ink-2);">
+          按标准 Live2D 拆层规范将「雪绒绯云」拆分为 <code>cutout</code>、<code>back_hair</code>、<code>body</code>、<code>head_base</code>、<code>eye_white</code>、<code>iris</code>、<code>eyes_closed</code>、<code>brows</code>、<code>mouth_closed</code>、<code>mouth_open</code>、<code>front_hair</code> 共 11 层，已同步挂入首页「👗 换穿搭」实时轮换列表，戳左侧看板可以直接让本喵开口说话喵！
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Module 2: E-Commerce Merch Visual Set -->
+  <section class="exhibit-section" id="ecom-exhibit">
+    <div class="exhibit-head">
+      <div>
+        <div class="kicker">NANO BANANA E-COMMERCE · 岁末迷你胶囊全套实体商拍</div>
+        <h2>「星芒暖爪」双十二限定周边视觉馆</h2>
+      </div>
+      <p>统一暖调洞石与暗灰质感布光，一次性输出主视觉、冬日书桌场景、焦糖猫爪微距、绯红金星礼盒与纯白电商棚拍 5 套高一致性视觉资产。</p>
+    </div>
+
+    <div class="ecom-overview-banner">
+      <img loading="lazy" decoding="async" src="../assets/vol02/ecom/overview.webp" alt="星芒暖爪双十二限定周边五联商拍总览" />
+    </div>
+
+    <div class="ecom-grid">
+      <article class="ecom-card">
+        <img loading="lazy" decoding="async" src="../assets/vol02/ecom/hero.webp" alt="星芒暖爪限定三件套洞石主图" />
+        <div class="ecom-meta">
+          <strong>星芒暖爪 · 三件套主视觉</strong>
+          <p>焦糖琥珀脆皮猫爪挂件 + 奶白仿羊羔绒四角星半指手套 + 绯红陶瓷暖手杯，附 GEMINI ATELIER Vol. 02 吊牌。</p>
+          <div class="ecom-price">示例定价 ¥259 / 套</div>
+        </div>
+      </article>
+      <article class="ecom-card">
+        <img loading="lazy" decoding="async" src="../assets/vol02/ecom/lifestyle.webp" alt="冬日书桌热可可场景实拍" />
+        <div class="ecom-meta">
+          <strong>冬日书桌 · 暖手实战场景</strong>
+          <p>露指羊羔绒手套敲机械键盘不冻手，热可可配绯红哑光陶瓷杯，脆皮猫爪随手捏两下瞬间解压。</p>
+          <div class="ecom-price">场景图 · 暖冬书桌</div>
+        </div>
+      </article>
+      <article class="ecom-card">
+        <img loading="lazy" decoding="async" src="../assets/vol02/ecom/macro.webp" alt="焦糖猫爪捏捏与星芒刺绣微距细节" />
+        <div class="ecom-meta">
+          <strong>材质微距 · 外脆里软手感</strong>
+          <p>高透焦糖橘外壳搭配拉丝金四角星扣环，落于细密刺绣羊羔绒手套上，还原双十二脆皮捏捏美学。</p>
+          <div class="ecom-price">单品挂件 ¥69</div>
+        </div>
+      </article>
+      <article class="ecom-card">
+        <img loading="lazy" decoding="async" src="../assets/vol02/ecom/giftbox.webp" alt="双十二绯红烫金星芒礼盒装" />
+        <div class="ecom-meta">
+          <strong>岁末礼盒 · 绯红烫金限定</strong>
+          <p>哑光绯红硬质天地盖礼盒配烫金四角星边框与亚麻内衬分格，双十二送礼或自留收藏一步到位。</p>
+          <div class="ecom-price">礼盒版 ¥289</div>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- Module 3: 2.5D Motion Poster 4-Layer Breakdown -->
+  <section class="exhibit-section">
+    <div class="exhibit-head">
+      <div>
+        <div class="kicker">NANO BANANA 2.5D POSTER · 动态海报四层资产拆解</div>
+        <h2>一图拆四层：雪绒绯云 2.5D 立体动态海报</h2>
+      </div>
+      <p>底板补全、RGBA 透明主体、灰度深度图与近景透明飘雪四层合成，单支 30fps 循环视频仅 1.0 MB，移动端秒开不卡顿。</p>
     </div>
     <div class="layers-grid">
       <div class="layer-card">
@@ -285,9 +424,10 @@
     </div>
   </section>
 
+  <!-- Module 4: Interactive Crispy Squishy Toy -->
   <section class="squish-card">
     <div>
-      <div class="kicker" style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">3 SECONDS STRESS RELIEF · 网页轻量解压彩蛋</div>
+      <div class="kicker" style="margin-bottom:4px;">3 SECONDS STRESS RELIEF · 网页轻量解压彩蛋</div>
       <h2 style="font-size:21px;">免费听个响：赛博琥珀脆皮猫爪捏捏</h2>
       <p class="squish-meta" id="squish-status">不用花大钱抢号，戳一下按钮直接体验「外壳脆裂 + 软糯回弹」手感喵！</p>
     </div>
@@ -310,16 +450,6 @@
         <li><strong>鞋袜与道具</strong>：麻花针织过膝袜 + 毛绒铃铛雪地靴；斜挎招财猫包，手持琥珀脆皮猫爪捏捏与双十二红金礼袋。</li>
       </ul>
     </article>
-
-    <article class="card">
-      <div class="kicker">CAPSULE DROP · 岁末迷你胶囊</div>
-      <h2>「星芒暖爪」双十二限定周边</h2>
-      <ul>
-        <li><strong>四角星半指猫爪手套</strong>：仿羊羔绒材质，露指设计方便敲代码、打游戏。</li>
-        <li><strong>焦糖橘脆皮猫爪挂件</strong>：还原“外脆里软”解压手感，可挂痛包。</li>
-        <li><strong>感温变色暖手陶瓷杯</strong>：倒入热饮浮现 Gemini 娘窝在暖气旁拆快递 Q 版插画。</li>
-      </ul>
-    </article>
   </section>
 </main>
 
@@ -327,19 +457,31 @@
   <span>Gemini 娘 Atelier · Vol. 02 雪绒绯云新中式暖冬志（2026-12-12）</span>
   <div style="display:flex; gap:18px;">
     <a href="../index.html">主题总览</a>
+    <a href="../live2d-vol02.html">Vol. 02 Live2D</a>
     <a href="cyber-issue-01.html">Vol. 01 赛博创刊号</a>
-    <a href="../live2d.html">Live2D 看板</a>
   </div>
 </footer>
 
 <script>
 const savedTheme = localStorage.getItem("gemini-atelier-theme");
-if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+function syncTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  const f = document.getElementById("vol02-live2d-iframe");
+  if (f && f.contentWindow) f.contentWindow.postMessage({ type: "theme", theme: t }, "*");
+}
+if (savedTheme === "dark" || savedTheme === "light") syncTheme(savedTheme);
 document.getElementById("theme-btn").addEventListener("click", () => {
   const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
-  document.documentElement.setAttribute("data-theme", next);
+  syncTheme(next);
   localStorage.setItem("gemini-atelier-theme", next);
 });
+const l2dIframe = document.getElementById("vol02-live2d-iframe");
+if (l2dIframe) {
+  l2dIframe.addEventListener("load", () => {
+    const cur = document.documentElement.getAttribute("data-theme") || "light";
+    l2dIframe.contentWindow.postMessage({ type: "theme", theme: cur }, "*");
+  });
+}
 
 // Toggle 2.5D motion video vs static cover
 const posterVideo = document.getElementById("poster-video");
@@ -364,14 +506,21 @@ modeBtn.addEventListener("click", () => {
   }
 });
 
-// Off-screen video auto-pause
-if (posterVideo && "IntersectionObserver" in window) {
-  const vObs = new IntersectionObserver((entries) => {
-    if (!is25D) return;
-    if (entries[0]?.isIntersecting) posterVideo.play().catch(() => {});
-    else posterVideo.pause();
-  }, { threshold: 0.05 });
-  vObs.observe(posterVideo);
+// Off-screen video & Live2D auto-pause
+if ("IntersectionObserver" in window) {
+  if (posterVideo) {
+    new IntersectionObserver((entries) => {
+      if (!is25D) return;
+      if (entries[0]?.isIntersecting) posterVideo.play().catch(() => {});
+      else posterVideo.pause();
+    }, { threshold: 0.05 }).observe(posterVideo);
+  }
+  if (l2dIframe) {
+    new IntersectionObserver((entries) => {
+      const visible = entries[0]?.isIntersecting ?? true;
+      if (l2dIframe.contentWindow) l2dIframe.contentWindow.postMessage({ type: "pause", paused: !visible }, "*");
+    }, { threshold: 0.05 }).observe(l2dIframe);
+  }
 }
 
 // Subtle 2.5D tilt on portrait
