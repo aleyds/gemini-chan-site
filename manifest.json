@@ -1,17 +1,16 @@
 {
-  "version": "2026.12.12-vol02-4skills-bgm",
-  "generated_at": "2026-12-12T22:34:00+08:00",
+  "version": "2026.12.12-bgm-fastload",
+  "generated_at": "2026-12-12T22:55:00+08:00",
   "deploy_mode": "overlay_merge",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
-  "summary": "修复 Vol. 02 2.5D 滚屏官网 parallax-vol02.html：将封面人物替换为全新绘制的动态雪夜立绘（不再复用 Live2D 正视图），并补齐古筝暖冬原创雪夜 BGM 与悬浮音浪播放按钮。",
-  "zip_filename": "vol-02-full-4skills-bgm-2026-12-12.zip",
+  "summary": "性能优化：将 Vol.01 与 Vol.02 滚屏官网的 BGM 按钮置顶至 body 首屏（解决原 2.2MB 后才渲染按钮的延迟），外置并压缩双期 BGM 为 64kbps 流式 MP3（~260KB）且添加音频高优预加载与缓冲状态提示。",
+  "zip_filename": "bgm-fastload-fix-2026-12-12.zip",
   "added_or_updated_files": [
-    "index.html",
+    "parallax.html",
     "parallax-vol02.html",
-    "live2d-vol02.html",
-    "themes/vol-02-snow-crimson.html",
-    "manifest.json",
-    "assets/vol02/**"
+    "assets/vol01/bgm-vol01.mp3",
+    "assets/vol02/parallax/bgm-vol02.mp3",
+    "manifest.json"
   ]
 }
