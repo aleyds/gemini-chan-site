@@ -1,0 +1,797 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>雪绒绯云 · Vol. 02 2.5D 滚屏视差志 — GEMINI 娘</title>
+<meta name="description" content="Gemini 娘 Vol. 02「雪绒绯云」新中式暖冬志：5 幕多平面 2.5D 滚屏视差互动官网。" />
+<style>
+  :root {
+    --ink-ivory: #fff7ee;
+    --ink-warm: #f3e4d3;
+    --crimson: #c83e45;
+    --crimson-deep: #7f1f26;
+    --amber: #f2b866;
+    --twilight: #141726;
+    --serif: "Noto Serif SC", "Songti SC", "STSong", "Source Han Serif SC", Georgia, serif;
+    --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html {
+    background: var(--twilight);
+    color: var(--ink-ivory);
+    font-family: var(--sans);
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--twilight);
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Corner bar-free chrome: invisible at p = 0, glides in on scroll */
+  .corner-brand,
+  .corner-actions {
+    position: fixed;
+    top: 22px;
+    z-index: 40;
+    opacity: 0;
+    transform: translateY(-10px);
+    pointer-events: none;
+    transition: opacity 0.45s ease, transform 0.45s ease;
+  }
+  .corner-brand {
+    left: 26px;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+    color: var(--ink-ivory);
+    font-family: var(--serif);
+    font-size: 15px;
+    letter-spacing: 0.16em;
+    text-shadow: 0 2px 12px rgba(10, 12, 24, 0.85);
+  }
+  .corner-brand .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--crimson);
+    box-shadow: 0 0 12px var(--amber);
+  }
+  .corner-actions {
+    right: 26px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  body.scrolled .corner-brand,
+  body.scrolled .corner-actions {
+    opacity: 1;
+    transform: translateY(0);
+    pointer-events: auto;
+  }
+  .pill-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 15px;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 247, 238, 0.28);
+    background: rgba(20, 23, 38, 0.56);
+    color: var(--ink-ivory);
+    font-size: 13px;
+    font-weight: 500;
+    text-decoration: none;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  }
+  .pill-btn:hover {
+    background: rgba(200, 62, 69, 0.82);
+    border-color: rgba(242, 184, 102, 0.72);
+    transform: translateY(-1px);
+  }
+  .pill-btn.accent {
+    background: rgba(200, 62, 69, 0.78);
+    border-color: rgba(242, 184, 102, 0.65);
+  }
+
+  /* Scroll height spacer (5 full-screen cinematic chapters) */
+  .scroll-track {
+    position: relative;
+    height: 560vh;
+    width: 100%;
+  }
+
+  /* Fixed viewport stage */
+  .stage {
+    position: fixed;
+    inset: 0;
+    overflow: hidden;
+    background: var(--twilight);
+    z-index: 1;
+  }
+
+  /* Each scene fills viewport cleanly; layers use overscan to prevent edge gaps during parallax */
+  .scene {
+    position: absolute;
+    inset: 0;
+    opacity: 0;
+    visibility: hidden;
+    will-change: opacity;
+  }
+  .scene.active {
+    visibility: visible;
+  }
+
+  .layer {
+    position: absolute;
+    inset: -5%;
+    width: 110%;
+    height: 110%;
+    will-change: transform;
+    pointer-events: none;
+  }
+  .layer img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  /* Scene 1: Z-Sandwiched Monumental Cover Typography */
+  .cover-title-layer {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding-top: clamp(54px, 9vh, 110px);
+    pointer-events: none;
+    will-change: transform, opacity;
+  }
+  .cover-kicker {
+    font-size: clamp(11px, 1.1vw, 14px);
+    letter-spacing: 0.42em;
+    text-transform: uppercase;
+    color: var(--amber);
+    text-shadow: 0 2px 14px rgba(10, 12, 24, 0.9);
+    margin-bottom: 10px;
+  }
+  .cover-title {
+    font-family: var(--serif);
+    font-weight: 700;
+    font-size: clamp(72px, 15.5vw, 236px);
+    line-height: 0.95;
+    letter-spacing: 0.08em;
+    color: var(--ink-ivory);
+    text-shadow:
+      0 10px 42px rgba(15, 12, 24, 0.72),
+      0 2px 10px rgba(242, 184, 102, 0.35);
+    white-space: nowrap;
+  }
+
+  /* Cover bottom scroll cue */
+  .cover-cue {
+    position: absolute;
+    bottom: clamp(24px, 4.5vh, 44px);
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 12;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    pointer-events: none;
+    transition: opacity 0.4s ease;
+  }
+  .cover-cue .subtitle {
+    font-family: var(--serif);
+    font-size: clamp(14px, 1.5vw, 19px);
+    letter-spacing: 0.24em;
+    color: var(--ink-ivory);
+    text-shadow: 0 2px 16px rgba(10, 12, 24, 0.95);
+  }
+  .cover-cue .hint {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: rgba(20, 23, 38, 0.62);
+    border: 1px solid rgba(242, 184, 102, 0.42);
+    font-size: 12px;
+    letter-spacing: 0.14em;
+    color: var(--amber);
+    animation: floatCue 2.4s ease-in-out infinite;
+  }
+  @keyframes floatCue {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(5px); }
+  }
+
+  /* Subtle atmospheric snow particles via pure CSS (ultra-lightweight) */
+  .snow-veil {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 18;
+    background-image:
+      radial-gradient(2px 2px at 14% 22%, rgba(255,250,240,0.75) 50%, transparent 51%),
+      radial-gradient(2.5px 2.5px at 36% 68%, rgba(255,245,230,0.65) 50%, transparent 51%),
+      radial-gradient(1.8px 1.8px at 62% 18%, rgba(255,250,240,0.7) 50%, transparent 51%),
+      radial-gradient(2.2px 2.2px at 84% 52%, rgba(255,244,225,0.6) 50%, transparent 51%),
+      radial-gradient(1.5px 1.5px at 48% 84%, rgba(255,250,240,0.55) 50%, transparent 51%);
+    background-size: 420px 420px;
+    opacity: 0.48;
+    animation: snowDrift 18s linear infinite;
+  }
+  @keyframes snowDrift {
+    from { background-position: 0 0; }
+    to { background-position: 140px 420px; }
+  }
+
+  /* Editorial copy pockets for Scenes 2, 3, 4 */
+  .copy-pocket {
+    position: absolute;
+    z-index: 10;
+    max-width: min(460px, 84vw);
+    padding: 26px 28px;
+    border-radius: 18px;
+    background: linear-gradient(145deg, rgba(16, 18, 32, 0.78), rgba(28, 16, 24, 0.64));
+    border: 1px solid rgba(255, 240, 222, 0.2);
+    box-shadow: 0 18px 48px rgba(8, 10, 20, 0.48);
+    will-change: transform, opacity;
+  }
+  .copy-pocket.top-left {
+    top: clamp(82px, 14vh, 140px);
+    left: clamp(22px, 6vw, 88px);
+  }
+  .copy-pocket.mid-left {
+    top: 50%;
+    left: clamp(22px, 6vw, 88px);
+    transform: translateY(-50%);
+  }
+  .copy-chapter {
+    display: inline-block;
+    font-size: 12px;
+    letter-spacing: 0.28em;
+    color: var(--amber);
+    margin-bottom: 10px;
+    text-transform: uppercase;
+  }
+  .copy-heading {
+    font-family: var(--serif);
+    font-size: clamp(26px, 3.2vw, 40px);
+    line-height: 1.2;
+    font-weight: 700;
+    color: var(--ink-ivory);
+    margin-bottom: 14px;
+    letter-spacing: 0.04em;
+  }
+  .copy-body {
+    font-size: clamp(14px, 1.15vw, 16px);
+    line-height: 1.78;
+    color: var(--ink-warm);
+  }
+  .copy-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 16px;
+  }
+  .copy-tag {
+    font-size: 12px;
+    padding: 4px 11px;
+    border-radius: 999px;
+    background: rgba(200, 62, 69, 0.28);
+    border: 1px solid rgba(242, 184, 102, 0.42);
+    color: #ffe9c8;
+  }
+
+  /* Scene 5: Full-screen Finale Card */
+  .finale-wrap {
+    position: absolute;
+    inset: 0;
+    z-index: 12;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+  .finale-card {
+    max-width: 620px;
+    width: 100%;
+    text-align: center;
+    padding: clamp(28px, 4.5vw, 46px);
+    border-radius: 24px;
+    background: linear-gradient(160deg, rgba(16, 19, 34, 0.84), rgba(46, 18, 26, 0.76));
+    border: 1px solid rgba(242, 184, 102, 0.38);
+    box-shadow: 0 24px 64px rgba(6, 8, 18, 0.65);
+  }
+  .finale-card h2 {
+    font-family: var(--serif);
+    font-size: clamp(30px, 4.4vw, 48px);
+    margin: 10px 0 14px;
+    letter-spacing: 0.08em;
+    color: var(--ink-ivory);
+  }
+  .finale-card p {
+    font-size: 15px;
+    line-height: 1.8;
+    color: var(--ink-warm);
+    margin-bottom: 24px;
+  }
+  .finale-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, var(--crimson), #a92832);
+    color: #fff;
+    font-weight: 600;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(242, 184, 102, 0.6);
+    box-shadow: 0 8px 24px rgba(200, 62, 69, 0.42);
+    transition: transform 0.22s ease, box-shadow 0.22s ease;
+  }
+  .cta-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(200, 62, 69, 0.58);
+  }
+  .cta-ghost {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 20px;
+    border-radius: 999px;
+    background: rgba(255, 247, 238, 0.1);
+    color: var(--ink-ivory);
+    font-weight: 500;
+    font-size: 14px;
+    text-decoration: none;
+    border: 1px solid rgba(255, 247, 238, 0.3);
+    transition: background 0.22s ease, transform 0.22s ease;
+  }
+  .cta-ghost:hover {
+    background: rgba(255, 247, 238, 0.2);
+    transform: translateY(-2px);
+  }
+
+  /* Chapter progress rail */
+  .progress-rail {
+    position: fixed;
+    right: 22px;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 35;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    padding: 10px 7px;
+    border-radius: 999px;
+    background: rgba(16, 19, 34, 0.45);
+    border: 1px solid rgba(255, 247, 238, 0.16);
+  }
+  .rail-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    border: 1.5px solid rgba(255, 247, 238, 0.65);
+    background: transparent;
+    cursor: pointer;
+    padding: 0;
+    transition: transform 0.25s ease, background 0.25s ease, border-color 0.25s ease;
+  }
+  .rail-dot.active {
+    background: var(--amber);
+    border-color: var(--amber);
+    transform: scale(1.25);
+    box-shadow: 0 0 10px var(--amber);
+  }
+
+  /* Layer Inspector Dialog */
+  dialog.inspector-dialog {
+    margin: auto;
+    max-width: 560px;
+    width: calc(100% - 32px);
+    border-radius: 20px;
+    border: 1px solid rgba(242, 184, 102, 0.4);
+    background: rgba(18, 21, 36, 0.96);
+    color: var(--ink-ivory);
+    padding: 24px 26px;
+    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.7);
+  }
+  dialog.inspector-dialog::backdrop {
+    background: rgba(8, 10, 20, 0.72);
+    backdrop-filter: blur(4px);
+  }
+  .dialog-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 14px;
+  }
+  .dialog-head h3 {
+    font-family: var(--serif);
+    font-size: 20px;
+    color: var(--amber);
+  }
+  .dialog-close {
+    border: none;
+    background: rgba(255, 255, 255, 0.12);
+    color: #fff;
+    width: 30px;
+    height: 30px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 16px;
+  }
+  .layer-list {
+    list-style: none;
+    display: grid;
+    gap: 10px;
+    margin: 14px 0 18px;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-warm);
+  }
+  .layer-list li {
+    padding: 10px 12px;
+    border-radius: 10px;
+    background: rgba(255, 247, 238, 0.06);
+    border: 1px solid rgba(255, 247, 238, 0.12);
+  }
+  .layer-list strong {
+    color: var(--amber);
+  }
+
+  /* Reduced motion fallback */
+  @media (prefers-reduced-motion: reduce) {
+    .snow-veil, .cover-cue .hint { animation: none; }
+  }
+  @media (max-width: 720px) {
+    .corner-brand { top: 14px; left: 14px; font-size: 13px; }
+    .corner-actions { top: 14px; right: 14px; gap: 6px; }
+    .pill-btn { padding: 6px 11px; font-size: 12px; }
+    .progress-rail { right: 10px; gap: 10px; }
+    .copy-pocket { padding: 18px 20px; }
+    .copy-pocket.top-left, .copy-pocket.mid-left {
+      left: 16px;
+      right: 44px;
+      max-width: none;
+    }
+  }
+</style>
+</head>
+<body>
+
+  <!-- Corner Bar-Free Chrome (hidden at p=0) -->
+  <a class="corner-brand" href="index.html">
+    <span class="dot" aria-hidden="true"></span>
+    <span>GEMINI 娘 · VOL.02 雪绒绯云</span>
+  </a>
+  <div class="corner-actions">
+    <button type="button" class="pill-btn" id="openInspectorBtn">🗂️ Z轴分层</button>
+    <a class="pill-btn" href="themes/vol-02-snow-crimson.html">🏛️ 返回展厅</a>
+    <a class="pill-btn accent" href="live2d-vol02.html">🎭 互动 Live2D</a>
+  </div>
+
+  <!-- Chapter Progress Rail -->
+  <nav class="progress-rail" aria-label="章节进度">
+    <button class="rail-dot active" data-target="0" title="序幕 · 雪绒绯云" aria-label="序幕 · 雪绒绯云"></button>
+    <button class="rail-dot" data-target="0.28" title="壹 · 暖阁听雪" aria-label="壹 · 暖阁听雪"></button>
+    <button class="rail-dot" data-target="0.52" title="贰 · 绯云游廊" aria-label="贰 · 绯云游廊"></button>
+    <button class="rail-dot" data-target="0.75" title="叁 · 星芒暖爪工坊" aria-label="叁 · 星芒暖爪工坊"></button>
+    <button class="rail-dot" data-target="0.98" title="终章 · 万灯映雪" aria-label="终章 · 万灯映雪"></button>
+  </nav>
+
+  <!-- Subtle falling snow overlay -->
+  <div class="snow-veil" aria-hidden="true"></div>
+
+  <!-- Fixed 2.5D Multi-Plane Stage -->
+  <main class="stage" aria-label="雪绒绯云 2.5D 视差长卷">
+
+    <!-- SCENE 1: Opening Cover with Z-Sandwiched Monumental Title -->
+    <section class="scene active" data-scene="0" style="opacity:1;">
+      <div class="layer" data-depth="0.18" data-scale="1.05" style="z-index:1;">
+        <img src="assets/vol02/parallax/s1-scene.webp" alt="暮雪红灯古街" fetchpriority="high" />
+      </div>
+      <div class="cover-title-layer" data-title-depth="0.42" style="z-index:2;">
+        <div class="cover-kicker">VOL. 02 · WINTER EDITORIAL · 2.5D PARALLAX</div>
+        <h1 class="cover-title">雪绒绯云</h1>
+      </div>
+      <div class="layer" data-depth="0.62" data-scale="1.02" style="z-index:3;">
+        <img src="assets/vol02/parallax/s1-mid.webp" alt="Gemini 娘雪绒绯云立绘前景" fetchpriority="high" />
+      </div>
+      <div class="layer" data-depth="1.15" data-scale="1.08" style="z-index:4;">
+        <img src="assets/vol02/parallax/s1-near.webp" alt="雪松与朱红宫灯前景" fetchpriority="high" />
+      </div>
+      <div class="cover-cue" id="coverCue">
+        <div class="subtitle">新中式暖冬志 · Gemini 娘冬季企划</div>
+        <div class="hint">↓ 向下滚动穿行五幕雪夜视差</div>
+      </div>
+    </section>
+
+    <!-- SCENE 2: Warm Teahouse Window -->
+    <section class="scene" data-scene="1">
+      <div class="layer" data-depth="0.22" data-scale="1.06" style="z-index:1;">
+        <img src="assets/vol02/parallax/s2-scene.webp" alt="暖阁木窗赏雪" loading="lazy" />
+      </div>
+      <div class="layer" data-depth="1.08" data-scale="1.09" style="z-index:4;">
+        <img src="assets/vol02/parallax/s2-near.webp" alt="近景积雪松枝与暖红纸灯" loading="lazy" />
+      </div>
+      <article class="copy-pocket top-left" data-copy="1">
+        <span class="copy-chapter">CHAPTER 01 · 暖阁听雪</span>
+        <h2 class="copy-heading">檐下红灯初亮，推开冬夜第一扇暖窗</h2>
+        <p class="copy-body">
+          十二月的雪落得轻巧，茶炉上腾起细白热气。Vol. 02「雪绒绯云」以东方冬夜的暖灯微光为灵感，将柔雾羊羔绒白边与绯红立领盘扣揉进冬日轮廓，让屏幕另一端也能感到一掌温热。
+        </p>
+        <div class="copy-tags">
+          <span class="copy-tag">新中式暖冬</span>
+          <span class="copy-tag">雪绒滚边</span>
+          <span class="copy-tag">暮色灯火色盘</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCENE 3: Crimson Courtyard Veranda -->
+    <section class="scene" data-scene="2">
+      <div class="layer" data-depth="0.24" data-scale="1.06" style="z-index:1;">
+        <img src="assets/vol02/parallax/s3-scene.webp" alt="朱红回廊与雪庭" loading="lazy" />
+      </div>
+      <div class="layer" data-depth="1.18" data-scale="1.08" style="z-index:4;">
+        <img src="assets/vol02/parallax/s3-mid.webp" alt="近景朱红漆柱与流苏宫灯" loading="lazy" />
+      </div>
+      <article class="copy-pocket mid-left" data-copy="2">
+        <span class="copy-chapter">CHAPTER 02 · 绯云游廊</span>
+        <h2 class="copy-heading">朱廊步雪，琥珀与天青异瞳映星河</h2>
+        <p class="copy-body">
+          保留 Gemini 娘标志性的白发青粉挑染、灵动猫耳与琥珀蓝异瞳，在传统对襟袄裙间加入星星金属扣与暗纹云锦。向右滑动的朱红回廊柱与宫灯流苏，随滚轮错位拉出真实的立体纵深。
+        </p>
+        <div class="copy-tags">
+          <span class="copy-tag">11 层真拆 Live2D</span>
+          <span class="copy-tag">真人声口型同步</span>
+          <span class="copy-tag">首页一键换装</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCENE 4: Winter Atelier Workbench -->
+    <section class="scene" data-scene="3">
+      <div class="layer" data-depth="0.22" data-scale="1.06" style="z-index:1;">
+        <img src="assets/vol02/parallax/s4-scene.webp" alt="暖冬手作工坊桌景" loading="lazy" />
+      </div>
+      <div class="layer" data-depth="1.12" data-scale="1.08" style="z-index:4;">
+        <img src="assets/vol02/parallax/s4-near.webp" alt="焦糖猫爪挂件与冬青浆果前景" loading="lazy" />
+      </div>
+      <article class="copy-pocket top-left" data-copy="3">
+        <span class="copy-chapter">CHAPTER 03 · 星芒暖爪工坊</span>
+        <h2 class="copy-heading">把一整颗冬日焦糖，揉进掌心限定周边</h2>
+        <p class="copy-body">
+          搭配 Vol. 02 同期登场的「星芒暖爪」暖冬限定三件套：半透明焦糖琥珀猫爪捏捏挂件、奶白羊羔绒星芒半指手套、绯红釉面暖手马克杯，影棚 5 机位实拍质感已在主题展厅全套上线。
+        </p>
+        <div class="copy-tags">
+          <span class="copy-tag">焦糖猫爪挂件</span>
+          <span class="copy-tag">羊羔绒半指手套</span>
+          <span class="copy-tag">绯红暖手杯</span>
+        </div>
+      </article>
+    </section>
+
+    <!-- SCENE 5: Snowy Rooftop Finale -->
+    <section class="scene" data-scene="4">
+      <div class="layer" data-depth="0.2" data-scale="1.05" style="z-index:1;">
+        <img src="assets/vol02/parallax/s5-scene.webp" alt="雪夜天台与万家灯火" loading="lazy" />
+      </div>
+      <div class="layer" data-depth="1.2" data-scale="1.1" style="z-index:4;">
+        <img src="assets/vol02/parallax/s5-near.webp" alt="飘浮暖金孔明灯与落雪前景" loading="lazy" />
+      </div>
+      <div class="finale-wrap" data-copy="4">
+        <div class="finale-card">
+          <span class="copy-chapter">FINALE · 万灯映雪</span>
+          <h2>今夜雪落满城，猫猫在灯下等你</h2>
+          <p>
+            Vol. 02「雪绒绯云」现已达成四件套满配：11 层真拆 WebGL Live2D、5 幕 2.5D 视差长卷、4 层动态视差海报与 5 机位影棚周边图集。去戳戳会说话的猫猫，或回到首页一键热切换穿搭吧喵！
+          </p>
+          <div class="finale-actions">
+            <a class="cta-primary" href="live2d-vol02.html">🎭 试玩雪绒绯云 Live2D</a>
+            <a class="cta-ghost" href="themes/vol-02-snow-crimson.html">🏛️ 进入 Vol. 02 全展厅</a>
+            <a class="cta-ghost" href="index.html">🏠 返回首页换装</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Scroll Spacer -->
+  <div class="scroll-track" aria-hidden="true"></div>
+
+  <!-- Layer Breakdown Inspector Dialog -->
+  <dialog class="inspector-dialog" id="inspectorDialog">
+    <div class="dialog-head">
+      <h3>🗂️ Vol. 02 2.5D 多平面 Z 轴分层</h3>
+      <button type="button" class="dialog-close" id="closeInspectorBtn" aria-label="关闭">×</button>
+    </div>
+    <p style="font-size:13.5px; color:#f3e4d3; line-height:1.6;">
+      本页采用原生透明 RGBA 多平面合成（<code>z-scene</code> + <code>z-mid</code> + <code>z-near</code>）与平滑阻尼滚轮引擎，支持无级往返滚动与轻度鼠标视差：
+    </p>
+    <ul class="layer-list">
+      <li><strong>第 1 幕 · 序幕雪绒绯云</strong>：暮雪灯街底板 → <strong>Z 轴夹层巨幅标题「雪绒绯云」</strong> → Gemini 娘独立立绘中景 → 积雪宫灯松枝前景。</li>
+      <li><strong>第 2 幕 · 暖阁听雪</strong>：暖灯茶室窗景底板 + 近景虚化雪松与纸灯前景。</li>
+      <li><strong>第 3 幕 · 绯云游廊</strong>：朱红庭院回廊底板 + 右侧贴边雪檐漆柱与流苏宫灯中前景。</li>
+      <li><strong>第 4 幕 · 星芒暖爪工坊</strong>：暖冬手作桌景底板 + 焦糖猫爪挂件与冬青浆果前景。</li>
+      <li><strong>第 5 幕 · 万灯映雪</strong>：雪夜天台星城底板 + 两侧飘浮暖金孔明灯与落雪前景。</li>
+    </ul>
+    <div style="text-align:right;">
+      <button type="button" class="pill-btn accent" id="okInspectorBtn">继续赏雪</button>
+    </div>
+  </dialog>
+
+<script>
+(() => {
+  const scenes = Array.from(document.querySelectorAll('.scene'));
+  const dots = Array.from(document.querySelectorAll('.rail-dot'));
+  const coverCue = document.getElementById('coverCue');
+  const dialog = document.getElementById('inspectorDialog');
+  const openBtn = document.getElementById('openInspectorBtn');
+  const closeBtn = document.getElementById('closeInspectorBtn');
+  const okBtn = document.getElementById('okInspectorBtn');
+
+  openBtn.addEventListener('click', () => dialog.showModal());
+  closeBtn.addEventListener('click', () => dialog.close());
+  okBtn.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  // Scene progress windows [start, fadeInEnd, fadeOutStart, end]
+  const windows = [
+    [0.00, 0.00, 0.16, 0.24],
+    [0.18, 0.25, 0.40, 0.48],
+    [0.42, 0.49, 0.64, 0.72],
+    [0.66, 0.73, 0.86, 0.92],
+    [0.86, 0.93, 1.00, 1.00]
+  ];
+
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const coarsePointer = window.matchMedia('(pointer: coarse)').matches;
+
+  let targetP = 0;
+  let currentP = 0;
+  let pointerX = 0, pointerY = 0;
+  let smoothX = 0, smoothY = 0;
+
+  function computeScrollP() {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    return Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  }
+
+  window.addEventListener('scroll', () => {
+    targetP = computeScrollP();
+  }, { passive: true });
+
+  if (!reducedMotion && !coarsePointer) {
+    window.addEventListener('mousemove', (e) => {
+      pointerX = (e.clientX / window.innerWidth - 0.5) * 2;
+      pointerY = (e.clientY / window.innerHeight - 0.5) * 2;
+    }, { passive: true });
+  }
+
+  dots.forEach((dot) => {
+    dot.addEventListener('click', () => {
+      const p = parseFloat(dot.dataset.target || '0');
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      window.scrollTo({ top: p * maxScroll, behavior: 'smooth' });
+    });
+  });
+
+  function clamp01(v) { return v < 0 ? 0 : (v > 1 ? 1 : v); }
+
+  function render() {
+    const lerp = reducedMotion ? 1 : 0.1;
+    currentP += (targetP - currentP) * lerp;
+    smoothX += (pointerX - smoothX) * 0.08;
+    smoothY += (pointerY - smoothY) * 0.08;
+
+    if (currentP > 0.035) {
+      document.body.classList.add('scrolled');
+    } else {
+      document.body.classList.remove('scrolled');
+    }
+
+    if (coverCue) {
+      coverCue.style.opacity = String(clamp01(1 - currentP / 0.08));
+    }
+
+    let dominantIdx = 0;
+    let dominantAlpha = -1;
+
+    scenes.forEach((scene, i) => {
+      const [s, fi, fo, e] = windows[i];
+      let alpha = 0;
+      if (i === 0) {
+        alpha = currentP <= fo ? 1 : clamp01(1 - (currentP - fo) / (e - fo));
+      } else if (i === scenes.length - 1) {
+        alpha = currentP >= fi ? 1 : clamp01((currentP - s) / (fi - s));
+      } else {
+        if (currentP >= s && currentP <= e) {
+          if (currentP < fi) alpha = clamp01((currentP - s) / (fi - s));
+          else if (currentP > fo) alpha = clamp01(1 - (currentP - fo) / (e - fo));
+          else alpha = 1;
+        }
+      }
+
+      if (alpha > dominantAlpha) {
+        dominantAlpha = alpha;
+        dominantIdx = i;
+      }
+
+      scene.style.opacity = alpha.toFixed(4);
+      if (alpha > 0.005) {
+        scene.classList.add('active');
+        const localSpan = Math.max(0.001, e - s);
+        const localP = clamp01((currentP - s) / localSpan) - 0.5; // -0.5 .. +0.5
+
+        const layers = scene.querySelectorAll('.layer');
+        layers.forEach((layer) => {
+          const depth = parseFloat(layer.dataset.depth || '0.5');
+          const baseScale = parseFloat(layer.dataset.scale || '1.05');
+          const scrollYShift = reducedMotion ? 0 : -localP * depth * 72;
+          const scrollScale = reducedMotion ? 1 : baseScale + Math.abs(localP) * depth * 0.025;
+          const px = reducedMotion ? 0 : -smoothX * depth * 18;
+          const py = reducedMotion ? 0 : -smoothY * depth * 12;
+          layer.style.transform = `translate3d(${px.toFixed(1)}px, ${(scrollYShift + py).toFixed(1)}px, 0) scale(${scrollScale.toFixed(4)})`;
+        });
+
+        const titleLayer = scene.querySelector('.cover-title-layer');
+        if (titleLayer) {
+          const td = parseFloat(titleLayer.dataset.titleDepth || '0.4');
+          const ty = reducedMotion ? 0 : -currentP * 260 * td;
+          const tx = reducedMotion ? 0 : -smoothX * 10;
+          titleLayer.style.transform = `translate3d(${tx.toFixed(1)}px, ${ty.toFixed(1)}px, 0)`;
+        }
+
+        const copy = scene.querySelector('[data-copy]');
+        if (copy) {
+          const cy = reducedMotion ? 0 : -localP * 26;
+          if (copy.classList.contains('mid-left')) {
+            copy.style.transform = `translate3d(0, calc(-50% + ${cy.toFixed(1)}px), 0)`;
+          } else {
+            copy.style.transform = `translate3d(0, ${cy.toFixed(1)}px, 0)`;
+          }
+        }
+      } else {
+        scene.classList.remove('active');
+      }
+    });
+
+    dots.forEach((dot, idx) => {
+      dot.classList.toggle('active', idx === dominantIdx);
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  targetP = computeScrollP();
+  currentP = targetP;
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
