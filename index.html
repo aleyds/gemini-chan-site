@@ -4,9 +4,6 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Gemini 娘 Atelier · 主题期刊总览</title>
-<link rel="preconnect" href="https://fonts.googleapis.com" />
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&family=Noto+Sans+SC:wght@400;500;700&display=swap" rel="stylesheet" />
 <style>
   :root {
     --bg: #ffffff;
@@ -89,8 +86,6 @@
   .topbar {
     position: sticky; top: 0; z-index: 90;
     background: color-mix(in srgb, var(--bg) 88%, transparent);
-    backdrop-filter: saturate(180%) blur(14px);
-    -webkit-backdrop-filter: saturate(180%) blur(14px);
     border-bottom: 1px solid transparent;
     transition: border-color 0.25s var(--ease-emphasized), background-color 0.35s var(--ease-emphasized);
   }
@@ -451,7 +446,6 @@
     display: inline-flex; align-items: center; gap: 7px;
     padding: 6px 12px; border-radius: var(--radius-pill);
     background: rgba(255,255,255,0.88); color: #202124;
-    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
     border: 1px solid rgba(32,33,36,0.1); font-size: 12px; font-weight: 600;
     pointer-events: none;
   }
@@ -462,7 +456,7 @@
     position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 4;
     display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
     padding: 10px 12px; border-radius: var(--radius-md);
-    background: rgba(255,255,255,0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    background: rgba(255,255,255,0.9);
     border: 1px solid rgba(32,33,36,0.1); box-shadow: var(--shadow-elev-1);
   }
   [data-theme="dark"] .hero-live-dock {
@@ -582,6 +576,16 @@
   }
   .voice-read-btn:hover { background: var(--surface-hover); }
 
+
+  .hero-live-poster {
+    position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 15%;
+    z-index: 2; pointer-events: none; transition: opacity 0.35s ease;
+  }
+  .hero-live-poster.hidden { opacity: 0; }
+  .hero-live-iframe { position: relative; z-index: 1; }
+  .topbar { background: rgba(255, 255, 255, 0.96) !important; }
+  [data-theme="dark"] .topbar { background: rgba(19, 19, 20, 0.96) !important; }
+
 </style>
 </head>
 <body>
@@ -642,6 +646,7 @@
         <span class="live-dot"></span>
         <span>Live2D 活体看板 · 戳我开口说话</span>
       </div>
+      <img src="assets/hero-portrait.webp" alt="Gemini 娘看板预览" class="hero-live-poster" id="hero-live-poster" decoding="async" />
       <iframe
         id="hero-live2d"
         class="hero-live-iframe"
@@ -678,7 +683,7 @@
       <!-- Featured Vol. 01 Image Cover Card -->
       <a class="theme-card reveal" href="themes/cyber-issue-01.html" data-category="时尚杂志">
         <div class="theme-cover">
-          <img src="assets/lifestyle-preview.webp" alt="Vol. 01 赛博创刊号主题封面" />
+          <img loading="lazy" decoding="async" src="assets/lifestyle-preview.webp" alt="Vol. 01 赛博创刊号主题封面" />
           <span class="theme-vol-badge">Vol. 01 · 2026-12-11</span>
         </div>
         <div class="theme-body">
@@ -975,7 +980,7 @@ function appendCloudThemes(items) {
   upcoming.className = "theme-card upcoming reveal in";
   upcoming.innerHTML = `
     <div class="theme-cover">
-      <img src="assets/ecom-hero.webp" alt="下一期云端换装预告" style="filter: grayscale(15%); opacity: 0.88;" />
+      <img loading="lazy" decoding="async" src="assets/ecom-hero.webp" alt="下一期云端换装预告" style="filter: grayscale(15%); opacity: 0.88;" />
       <span class="theme-vol-badge">Vol. ${nextNum} · 即将上线</span>
     </div>
     <div class="theme-body">
@@ -1114,9 +1119,6 @@ const MAILBOX_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWjvTLhlpmn
 const letterModal = document.getElementById("letter-modal");
 const openLetterModal = () => {
   letterModal.classList.add("open");
-  if (heroLive2D && heroLive2D.contentWindow) {
-    heroLive2D.contentWindow.postMessage({ type: "speak", index: 2 }, "*");
-  }
 };
 ["open-mailbox-btn", "hero-letter-btn", "fab-mailbox"].forEach(id => {
   const el = document.getElementById(id);
@@ -1248,6 +1250,24 @@ ${payload.Letter_Message || "期待今晚翻牌喵！"}`
     letterSubmitBtn.disabled = false;
   }
 });
+
+
+// ---- Live2D Smooth Fade-In & Off-Screen GPU Auto-Pause ----
+window.addEventListener("message", (ev) => {
+  if (ev.data && ev.data.type === "live2d-ready") {
+    const poster = document.getElementById("hero-live-poster");
+    if (poster) poster.classList.add("hidden");
+  }
+});
+const heroWrapEl = document.getElementById("hero-frame");
+if (heroWrapEl && "IntersectionObserver" in window) {
+  const l2dPauseObs = new IntersectionObserver((entries) => {
+    const visible = entries[0]?.isIntersecting ?? true;
+    const f = document.getElementById("hero-live2d");
+    if (f && f.contentWindow) f.contentWindow.postMessage({ type: "pause", paused: !visible }, "*");
+  }, { threshold: 0.05 });
+  l2dPauseObs.observe(heroWrapEl);
+}
 
 </script>
 </body>

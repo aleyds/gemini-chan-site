@@ -25,7 +25,7 @@
   #stage { position: fixed; inset: 0; touch-action: none; opacity: 0; transition: opacity .5s; }
   body.ready #stage { opacity: 1; }
   button { font: inherit; color: inherit; }
-  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
+  .panel { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); box-shadow: 0 10px 40px rgba(0,0,0,.28); }
 
   /* ---------- left column */
   #left { position: fixed; left: 14px; top: 14px; bottom: 14px; width: var(--lw); display: flex; flex-direction: column; gap: 8px; overflow-y: auto; scrollbar-width: none; }
@@ -54,7 +54,7 @@
 
   /* ---------- top toolbar */
   #toolbar { position: fixed; top: 14px; left: calc(var(--lw) + 24px); right: calc(var(--rw) + 24px); display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; pointer-events: none; }
-  #toolbar button { pointer-events: auto; padding: 7px 12px; font-size: 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; white-space: nowrap; backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); transition: .15s; }
+  #toolbar button { pointer-events: auto; padding: 7px 12px; font-size: 12px; border-radius: 999px; border: 1px solid var(--line-2); background: var(--panel); color: var(--ink-2); cursor: pointer; white-space: nowrap; transition: .15s; }
   #toolbar button:hover { color: var(--ink); border-color: rgba(255,255,255,.28); }
   #toolbar button[aria-pressed="true"] { color: var(--accent-2); border-color: rgba(255,125,157,.65); background: rgba(60, 20, 36, .85); box-shadow: inset 0 0 0 1px rgba(255,125,157,.18); }
 
@@ -129,7 +129,6 @@
     background: rgba(255, 255, 255, 0.94); color: #202124;
     border: 1px solid rgba(26, 115, 232, 0.22);
     box-shadow: 0 10px 28px rgba(20, 24, 40, 0.18);
-    backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
     font: 500 13.5px/1.55 "DM Sans", "Noto Sans SC", -apple-system, sans-serif;
     text-align: center; z-index: 30; opacity: 0; pointer-events: none;
     transition: opacity .24s ease, transform .24s ease;
@@ -593,7 +592,7 @@
   let dpr = 1, vw = 1, vh = 1, base = 1, ox = 0, oy = 0, insetL = 0, insetR = 0, insetT = 0;
   const NARROW = 960;
   function resize() {
-    dpr = Math.min(2, window.devicePixelRatio || 1);
+    dpr = Math.min(document.body.classList.contains('embed') ? 1.25 : 1.75, window.devicePixelRatio || 1);
     vw = window.innerWidth; vh = window.innerHeight;
     canvas.width = Math.round(vw * dpr); canvas.height = Math.round(vh * dpr);
     canvas.style.width = vw + 'px'; canvas.style.height = vh + 'px';
@@ -1100,15 +1099,28 @@
     return n.startsWith('zh') ? 'zh' : n.startsWith('ja') ? 'ja' : 'en';
   }
 
-  let last = performance.now(), frames = 0, fpsT = 0, sliderT = 0;
+  let last = performance.now(), frames = 0, fpsT = 0, sliderT = 0, loopPaused = false, rafId = 0;
+  function setLoopPaused(p) {
+    const next = Boolean(p);
+    if (next === loopPaused) return;
+    loopPaused = next;
+    if (loopPaused) {
+      if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+    } else if (api.ready) {
+      last = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+  document.addEventListener('visibilitychange', () => setLoopPaused(document.hidden));
   function frame(now) {
+    if (loopPaused) { rafId = 0; return; }
     const dt = Math.min(0.05, (now - last) / 1000); last = now;
     if (!api.frozen) update(dt);
     render();
     frames++; fpsT += dt; sliderT += dt;
     if (fpsT >= 0.5) { state.fps = Math.round(frames / fpsT); frames = 0; fpsT = 0; $('#fps').textContent = state.fps + ' FPS'; }
     if (sliderT > 0.08) { syncPanel(); sliderT = 0; }
-    requestAnimationFrame(frame);
+    rafId = requestAnimationFrame(frame);
   }
 
   // public hooks for QA / recording scripts
@@ -1156,13 +1168,17 @@
     if (d.type === 'speak') speakLine(typeof d.index === 'number' ? d.index : undefined);
     if (d.type === 'stop') stopVoice();
     if (d.type === 'expr' && d.expr) setExpr(d.expr);
+    if (d.type === 'pause') setLoopPaused(Boolean(d.paused));
   });
   setBg(embedMode ? 'clear' : (paramsQ.get('bg') || 'dark'));
   applyLang(pickLang()); setMode('follow'); setExpr('normal');
   Promise.all(parts.map(loadTex)).then(() => {
     document.body.classList.add('ready');
     api.ready = true;
-    requestAnimationFrame((n) => { last = n; requestAnimationFrame(frame); });
+    if (window.parent && window.parent !== window) {
+      try { window.parent.postMessage({ type: 'live2d-ready' }, '*'); } catch (e) {}
+    }
+    if (!loopPaused) rafId = requestAnimationFrame((n) => { last = n; rafId = requestAnimationFrame(frame); });
   }).catch((e) => { console.error(e); $('#fallback').hidden = false; });
 })();
 </script>
@@ -1173,8 +1189,6 @@
     display: inline-flex; align-items: center; gap: 4px;
     padding: 5px; border-radius: 9999px;
     background: rgba(255, 255, 255, 0.92);
-    backdrop-filter: saturate(180%) blur(12px);
-    -webkit-backdrop-filter: saturate(180%) blur(12px);
     border: 1px solid rgba(32, 33, 36, 0.14);
     box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
     font-family: "DM Sans", "Noto Sans SC", -apple-system, BlinkMacSystemFont, sans-serif;
