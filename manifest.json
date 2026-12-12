@@ -1,16 +1,24 @@
 {
-  "version": "2026.12.12-bgm-fastload",
-  "generated_at": "2026-12-12T22:55:00+08:00",
-  "deploy_mode": "overlay_merge",
+  "version": "2026.12.12-rules-v2-rework",
+  "generated_at": "2026-12-12T23:42:00+08:00",
+  "repo": "aleyds/gemini-chan-site",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
-  "summary": "性能优化：将 Vol.01 与 Vol.02 滚屏官网的 BGM 按钮置顶至 body 首屏（解决原 2.2MB 后才渲染按钮的延迟），外置并压缩双期 BGM 为 64kbps 流式 MP3（~260KB）且添加音频高优预加载与缓冲状态提示。",
-  "zip_filename": "bgm-fastload-fix-2026-12-12.zip",
+  "deploy_mode": "overlay_merge",
+  "summary": "严格对照 SITE_RULES.md 与原始双基准图完成全站返工修复：按三视图重做蓝紫粉渐变长卷发与左粉右金异色瞳 Vol.02 Live2D；清理专题页全部工程术语与拆层中间图；重构 Vol.02 滚屏页为左字右人杂志跨页美学且每幕均有主体；拆离 Vol.01 滚屏页 11 张内联 base64 大图降至 38.7 KB 并统一首页导航与页脚。",
+  "zip_filename": "site-rules-v2-rework-2026-12-12.zip",
   "added_or_updated_files": [
+    "index.html",
+    "live2d-vol02.html",
     "parallax.html",
     "parallax-vol02.html",
+    "themes/vol-02-snow-crimson.html",
+    "manifest.json",
     "assets/vol01/bgm-vol01.mp3",
-    "assets/vol02/parallax/bgm-vol02.mp3",
-    "manifest.json"
+    "assets/vol01/parallax/*.webp",
+    "assets/vol02/cover.webp",
+    "assets/vol02/live2d-poster.webp",
+    "assets/vol02/parallax/*.webp",
+    "assets/vol02/parallax/bgm-vol02.mp3"
   ]
 }
