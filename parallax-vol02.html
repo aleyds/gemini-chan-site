@@ -793,5 +793,90 @@
   requestAnimationFrame(render);
 })();
 </script>
+
+  <!-- Vol. 02 Snow-Night New-Chinese BGM Player -->
+  <style>
+  #bgm-toggle {
+    position: fixed;
+    right: 22px;
+    bottom: 22px;
+    z-index: 9999;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+    border-radius: 999px;
+    border: 1px solid rgba(242, 184, 102, 0.45);
+    background: rgba(20, 23, 38, 0.76);
+    color: #fff7ee;
+    font: 600 13px/1 -apple-system, BlinkMacSystemFont, "PingFang SC", "Segoe UI", sans-serif;
+    letter-spacing: 0.06em;
+    cursor: pointer;
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    box-shadow: 0 8px 24px rgba(8, 10, 20, 0.45);
+    transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+  }
+  #bgm-toggle:hover {
+    transform: translateY(-1px);
+    background: rgba(200, 62, 69, 0.82);
+    border-color: rgba(242, 184, 102, 0.85);
+  }
+  #bgm-toggle .bars {
+    display: inline-flex;
+    align-items: flex-end;
+    gap: 2.5px;
+    height: 12px;
+  }
+  #bgm-toggle .bars span {
+    width: 2.5px;
+    height: 4px;
+    border-radius: 2px;
+    background: #f2b866;
+    transition: height 0.2s ease;
+  }
+  #bgm-toggle.playing .bars span {
+    animation: bgmBounce 0.75s ease-in-out infinite alternate;
+  }
+  #bgm-toggle.playing .bars span:nth-child(2) { animation-delay: 0.18s; }
+  #bgm-toggle.playing .bars span:nth-child(3) { animation-delay: 0.36s; }
+  @keyframes bgmBounce {
+    from { height: 3px; }
+    to { height: 12px; }
+  }
+  </style>
+  <audio id="vol02-bgm" loop preload="auto" src="assets/vol02/parallax/bgm-vol02.mp3"></audio>
+  <button id="bgm-toggle" type="button" aria-label="切换背景音乐" aria-pressed="false">
+    <span class="bars" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span id="bgm-label">雪夜 BGM · 点击播放</span>
+  </button>
+  <script>
+  (() => {
+    const audio = document.getElementById('vol02-bgm');
+    const btn = document.getElementById('bgm-toggle');
+    const label = document.getElementById('bgm-label');
+    if (!audio || !btn) return;
+    audio.volume = 0.52;
+    async function toggleBgm() {
+      try {
+        if (audio.paused) {
+          await audio.play();
+          btn.classList.add('playing');
+          btn.setAttribute('aria-pressed', 'true');
+          label.textContent = '雪夜 BGM · ON';
+        } else {
+          audio.pause();
+          btn.classList.remove('playing');
+          btn.setAttribute('aria-pressed', 'false');
+          label.textContent = '雪夜 BGM · OFF';
+        }
+      } catch (err) {
+        console.warn('BGM play blocked:', err);
+      }
+    }
+    btn.addEventListener('click', toggleBgm);
+  })();
+  </script>
+
 </body>
 </html>

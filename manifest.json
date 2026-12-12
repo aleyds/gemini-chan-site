@@ -1,11 +1,11 @@
 {
-  "version": "2026.12.12-vol02-4skills",
-  "generated_at": "2026-12-12T22:15:00+08:00",
+  "version": "2026.12.12-vol02-4skills-bgm",
+  "generated_at": "2026-12-12T22:34:00+08:00",
   "deploy_mode": "overlay_merge",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
-  "summary": "Vol. 02「雪绒绯云」达成四件套满配：新增 5 幕多平面 2.5D 滚屏视差官网 parallax-vol02.html，完整集成 11 层真拆 Live2D（首页热切换）、4 层 2.5D 动态海报与 5 机位商拍周边。",
-  "zip_filename": "vol-02-full-4skills-2026-12-12.zip",
+  "summary": "修复 Vol. 02 2.5D 滚屏官网 parallax-vol02.html：将封面人物替换为全新绘制的动态雪夜立绘（不再复用 Live2D 正视图），并补齐古筝暖冬原创雪夜 BGM 与悬浮音浪播放按钮。",
+  "zip_filename": "vol-02-full-4skills-bgm-2026-12-12.zip",
   "added_or_updated_files": [
     "index.html",
     "parallax-vol02.html",
