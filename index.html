@@ -680,6 +680,29 @@
     <div class="filter-bar reveal" id="filter-bar" role="tablist" aria-label="主题分类筛选"></div>
 
     <div class="themes-grid" id="themes-grid">
+      <!-- Featured Vol. 02 Dedicated Exhibition Card -->
+      <a class="theme-card reveal" href="themes/vol-02-snow-crimson.html" data-category="时尚杂志">
+        <div class="theme-cover">
+          <img loading="lazy" decoding="async" src="assets/vol02/cover.webp" alt="Vol. 02 雪绒绯云新中式暖冬志封面" />
+          <span class="theme-vol-badge">Vol. 02 · 2026-12-12</span>
+        </div>
+        <div class="theme-body">
+          <div>
+            <div class="chips-row">
+              <span class="tonal-chip chip-green">最新一期</span>
+              <span class="tonal-chip chip-blue">时尚杂志</span>
+              <span class="tonal-chip chip-neutral">雪绒绯云新中式</span>
+            </div>
+            <h3>冬日软糯主义：脆皮捏捏解压潮与「雪绒绯云」暖冬志</h3>
+            <p>全新奶白毛绒新中式小袄 + 朱砂红马面短裙立绘、真声猫娘播报与免费「脆皮猫爪捏捏」解压彩蛋。</p>
+          </div>
+          <div class="theme-footer">
+            <span>进入 Vol. 02 暖冬专题馆</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
       <!-- Featured Vol. 01 Image Cover Card -->
       <a class="theme-card reveal" href="themes/cyber-issue-01.html" data-category="时尚杂志">
         <div class="theme-cover">
@@ -933,7 +956,7 @@ function escapeHTML(str) {
 function appendCloudThemes(items) {
   const grid = document.getElementById("themes-grid");
   // Skip the inaugural 2026-12-11 row since Vol. 01 already has its dedicated full page card
-  const extra = items.filter((it, idx) => !(idx === 0 && it.Date === "2026-12-11")).reverse();
+  const extra = items.filter((it) => it.Date !== "2026-12-11" && it.Date !== "2026-12-12").reverse();
 
   extra.forEach((it, idx) => {
     const volNum = String(items.length - idx).padStart(2, "0");

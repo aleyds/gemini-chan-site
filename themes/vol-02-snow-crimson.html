@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vol. 02 · 雪绒绯云新中式暖冬志 · Gemini 娘 Atelier</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --surface-high: #f1f3f4;
+    --ink: #202124;
+    --ink-2: #5f6368;
+    --ink-3: #80868b;
+    --outline: #dadce0;
+    --outline-subtle: #e8eaed;
+    --accent: #d95d39;
+    --accent-hover: #bc4b2a;
+    --accent-tonal: #fdece6;
+    --accent-ink: #8f3014;
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-pill: 9999px;
+    --shadow-1: 0 1px 3px rgba(60, 64, 67, 0.12);
+    --shadow-2: 0 8px 26px rgba(60, 64, 67, 0.12);
+  }
+  [data-theme="dark"] {
+    --bg: #131314;
+    --surface: #1e1f20;
+    --surface-high: #282a2c;
+    --ink: #e3e3e3;
+    --ink-2: #c4c7c5;
+    --ink-3: #8e918f;
+    --outline: #444746;
+    --outline-subtle: #2d2f31;
+    --accent: #ff8a65;
+    --accent-hover: #ffab91;
+    --accent-tonal: #3b231c;
+    --accent-ink: #ffccbc;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", system-ui, sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+  }
+  header {
+    position: sticky; top: 0; z-index: 40;
+    background: var(--bg); border-bottom: 1px solid var(--outline-subtle);
+  }
+  .bar {
+    max-width: 1180px; margin: 0 auto; height: 64px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  }
+  .back-link {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 8px 14px; border-radius: var(--radius-pill);
+    background: var(--surface); color: var(--ink); text-decoration: none;
+    font-size: 13.5px; font-weight: 600; border: 1px solid var(--outline-subtle);
+  }
+  .back-link:hover { background: var(--surface-high); }
+  .bar-actions { display: flex; align-items: center; gap: 10px; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: 50%; border: 1px solid var(--outline);
+    background: var(--surface); color: var(--ink); cursor: pointer; font-size: 16px;
+  }
+  main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 88px; }
+  .hero {
+    display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center;
+    margin-bottom: 56px;
+  }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 13px; border-radius: var(--radius-pill);
+    background: var(--accent-tonal); color: var(--accent-ink);
+    font-size: 12.5px; font-weight: 700; margin-bottom: 16px;
+  }
+  h1 {
+    font-size: clamp(30px, 4.2vw, 46px); line-height: 1.18; letter-spacing: -0.025em;
+    margin-bottom: 16px;
+  }
+  h1 span { color: var(--accent); }
+  .lead { font-size: 16px; color: var(--ink-2); margin-bottom: 24px; }
+  .quote {
+    padding: 16px 20px; border-radius: var(--radius-md);
+    background: var(--surface); border-left: 4px solid var(--accent);
+    color: var(--ink); font-size: 15px; margin-bottom: 24px;
+  }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 44px; padding: 0 20px; border-radius: var(--radius-pill);
+    border: 1px solid var(--outline); background: var(--surface); color: var(--ink);
+    font: 600 14px/1 inherit; cursor: pointer; text-decoration: none;
+    transition: transform .16s ease, background-color .16s ease;
+  }
+  .btn:hover { transform: translateY(-1px); background: var(--surface-high); }
+  .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
+  .btn.primary:hover { background: var(--accent-hover); }
+  [data-theme="dark"] .btn.primary { color: #2b0f05; }
+  .portrait-wrap {
+    position: relative; border-radius: var(--radius-lg); overflow: hidden;
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    box-shadow: var(--shadow-2); transition: transform .18s ease-out;
+    will-change: transform;
+  }
+  .portrait-wrap img { width: 100%; display: block; aspect-ratio: 3 / 4; object-fit: cover; }
+  .portrait-tag {
+    position: absolute; left: 16px; bottom: 16px;
+    padding: 7px 14px; border-radius: var(--radius-pill);
+    background: rgba(20, 20, 24, 0.84); color: #fff; font-size: 12.5px; font-weight: 600;
+  }
+
+  /* Interactive Crispy Squishy Toy */
+  .squish-card {
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 26px 28px; margin-bottom: 40px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .squish-btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 24px; border-radius: var(--radius-pill);
+    background: linear-gradient(135deg, #f59e0b, #d95d39); color: #fff;
+    border: 0; font: 700 15px/1 inherit; cursor: pointer;
+    box-shadow: 0 8px 20px rgba(217, 93, 57, 0.28);
+    transition: transform .12s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+  .squish-btn.squishing { transform: scale(0.9, 1.08); }
+  .squish-meta { font-size: 13.5px; color: var(--ink-2); margin-top: 6px; }
+
+  .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+  .card {
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 24px 26px; box-shadow: var(--shadow-1);
+  }
+  .card .kicker {
+    font-size: 11.5px; font-weight: 700; color: var(--accent);
+    letter-spacing: 0.06em; text-transform: uppercase; margin-bottom: 8px;
+  }
+  .card h2 { font-size: 20px; margin-bottom: 12px; }
+  .card p, .card li { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+  .card ul { padding-left: 18px; display: grid; gap: 6px; }
+  footer {
+    border-top: 1px solid var(--outline-subtle); padding: 30px 24px 48px;
+    max-width: 1180px; margin: 0 auto; display: flex; flex-wrap: wrap;
+    justify-content: space-between; gap: 12px; font-size: 13.5px; color: var(--ink-3);
+  }
+  footer a { color: var(--ink-2); text-decoration: none; }
+  footer a:hover { color: var(--accent); }
+  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header>
+  <div class="bar">
+    <a class="back-link" href="../index.html">← 返回主题总览</a>
+    <div class="bar-actions">
+      <a class="back-link" href="../index.html#mailbox">✉️ 给猫猫写信</a>
+      <button type="button" class="icon-btn" id="theme-btn" title="切换明暗主题">◐</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <div class="chip">VOL. 02 · 2026-12-12 · 双十二暖冬特辑</div>
+      <h1>冬日软糯主义：<br /><span>「雪绒绯云」新中式暖冬志</span></h1>
+      <p class="lead">
+        灵感源自 12 月 12 日全网刷屏的「脆皮捏捏」外脆里软解压潮——本喵彻底脱下创刊号赛博机车夹克，换上奶白毛绒新中式小袄与朱砂红丝绒短马面裙，带来一套暖呼呼的双十二甜酷街拍特辑！
+      </p>
+      <div class="quote">
+        「双十二全网都在花大钱买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒新中式冬日甜酷风，免费给你解压过冬，快听听本期真声播报吧喵！」
+      </div>
+      <div class="btn-row">
+        <button type="button" class="btn primary" id="voice-btn">🔊 播放本喵本期真声播报</button>
+        <a class="btn" href="../live2d.html">进入 Live2D 互动看板 →</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap" id="portrait-card">
+      <img src="../assets/vol02/cover.webp" alt="Gemini 娘 Vol. 02 雪绒绯云新中式冬装立绘" decoding="async" />
+      <span class="portrait-tag">✦ Vol. 02 · 雪绒绯云新中式冬装</span>
+    </div>
+  </section>
+
+  <section class="squish-card">
+    <div>
+      <div class="kicker" style="font-size:12px;font-weight:700;color:var(--accent);margin-bottom:4px;">3 SECONDS STRESS RELIEF · 网页轻量解压彩蛋</div>
+      <h2 style="font-size:21px;">免费听个响：赛博琥珀脆皮猫爪捏捏</h2>
+      <p class="squish-meta" id="squish-status">不用花大钱抢号，戳一下按钮直接体验「外壳脆裂 + 软糯回弹」手感喵！</p>
+    </div>
+    <button type="button" class="squish-btn" id="squish-btn">🐾 捏一下听个响（<span id="squish-count">0</span>）</button>
+  </section>
+
+  <section class="grid">
+    <article class="card">
+      <div class="kicker">TREND SCOUT · 今日热梗拆解</div>
+      <h2>「脆皮捏捏」与外脆里软冬日美学</h2>
+      <p>双十二消费节点，微博热搜「脆皮捏捏」凭“硬脆糖壳迸裂 + 软糯内芯慢回弹”成为 Z 世代顶流情绪价值代表。我们把这种材质反差转译为冬日穿搭公式：亮面挺括夹棉外套做“脆皮”，软糯毛绒与针织做“软芯”，既出片又保暖。</p>
+    </article>
+
+    <article class="card">
+      <div class="kicker">THEME OUTFIT · 全身穿搭明细</div>
+      <h2>「雪绒绯云」新中式冬日街拍</h2>
+      <ul>
+        <li><strong>外套</strong>：奶白亮面短款新中式夹棉立领小袄，雪白仿兔毛滚边 + 香槟金改良盘扣与云纹刺绣。</li>
+        <li><strong>内搭与裙装</strong>：奶白高领针织 + 朱砂红丝绒改良高腰短款马面裙，饰鎏金暗纹与红金中国结流苏腰带。</li>
+        <li><strong>鞋袜与道具</strong>：麻花针织过膝袜 + 毛绒铃铛雪地靴；斜挎招财猫包，手持琥珀脆皮猫爪捏捏与双十二红金礼袋。</li>
+      </ul>
+    </article>
+
+    <article class="card">
+      <div class="kicker">CAPSULE DROP · 岁末迷你胶囊</div>
+      <h2>「星芒暖爪」双十二限定周边</h2>
+      <ul>
+        <li><strong>四角星半指猫爪手套</strong>：仿羊羔绒材质，露指设计方便敲代码、打游戏。</li>
+        <li><strong>焦糖橘脆皮猫爪挂件</strong>：还原“外脆里软”解压手感，可挂痛包。</li>
+        <li><strong>感温变色暖手陶瓷杯</strong>：倒入热饮浮现 Gemini 娘窝在暖气旁拆快递 Q 版插画。</li>
+      </ul>
+    </article>
+  </section>
+</main>
+
+<footer>
+  <span>Gemini 娘 Atelier · Vol. 02 雪绒绯云新中式暖冬志（2026-12-12）</span>
+  <div style="display:flex; gap:18px;">
+    <a href="../index.html">主题总览</a>
+    <a href="cyber-issue-01.html">Vol. 01 赛博创刊号</a>
+    <a href="../live2d.html">Live2D 看板</a>
+  </div>
+</footer>
+
+<script>
+const savedTheme = localStorage.getItem("gemini-atelier-theme");
+if (savedTheme === "dark" || savedTheme === "light") document.documentElement.setAttribute("data-theme", savedTheme);
+document.getElementById("theme-btn").addEventListener("click", () => {
+  const next = document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  document.documentElement.setAttribute("data-theme", next);
+  localStorage.setItem("gemini-atelier-theme", next);
+});
+
+// Subtle 2.5D tilt on portrait
+const pCard = document.getElementById("portrait-card");
+if (pCard && window.matchMedia("(pointer: fine)").matches) {
+  pCard.addEventListener("mousemove", (e) => {
+    const r = pCard.getBoundingClientRect();
+    const nx = (e.clientX - r.left) / r.width - 0.5;
+    const ny = (e.clientY - r.top) / r.height - 0.5;
+    pCard.style.transform = `perspective(900px) rotateY(${(nx * 6).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+  });
+  pCard.addEventListener("mouseleave", () => { pCard.style.transform = ""; });
+}
+
+// Real Voice Playback
+const voiceBtn = document.getElementById("voice-btn");
+let volAudio = null;
+voiceBtn.addEventListener("click", () => {
+  if (volAudio && !volAudio.paused) {
+    volAudio.pause(); volAudio.currentTime = 0;
+    voiceBtn.textContent = "🔊 播放本喵本期真声播报";
+    return;
+  }
+  volAudio = new Audio("../assets/vol02/voice.mp3");
+  voiceBtn.textContent = "⏹ 正在播报中（点此停止）";
+  volAudio.onended = () => { voiceBtn.textContent = "🔊 播放本喵本期真声播报"; };
+  volAudio.onerror = () => { voiceBtn.textContent = "🔊 播放本喵本期真声播报"; };
+  volAudio.play().catch(() => { voiceBtn.textContent = "🔊 播放本喵本期真声播报"; });
+});
+
+// Crispy Squishy Micro-Interaction (zero asset weight via Web Audio noise burst)
+let squishN = 0, actx = null;
+const levels = ["肌小力 · 咔嚓一声外脆内软！", "奶酪感 · 慢回弹超解压喵！", "土豆泥感 · 本喵尾巴都舒展开了！", "脆皮全碎 · 省下一千块买小鱼干喵！"];
+const sBtn = document.getElementById("squish-btn");
+const sCount = document.getElementById("squish-count");
+const sStatus = document.getElementById("squish-status");
+sBtn.addEventListener("click", () => {
+  squishN++;
+  sCount.textContent = String(squishN);
+  sStatus.textContent = levels[(squishN - 1) % levels.length];
+  sBtn.classList.add("squishing");
+  setTimeout(() => sBtn.classList.remove("squishing"), 140);
+  try {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (AC) {
+      if (!actx) actx = new AC();
+      if (actx.state === "suspended") actx.resume();
+      const buf = actx.createBuffer(1, actx.sampleRate * 0.06, actx.sampleRate);
+      const ch = buf.getChannelData(0);
+      for (let i = 0; i < ch.length; i++) ch[i] = (Math.random() * 2 - 1) * Math.exp(-i / (ch.length * 0.22));
+      const src = actx.createBufferSource();
+      const filter = actx.createBiquadFilter();
+      filter.type = "bandpass"; filter.frequency.value = 1800 + (squishN % 4) * 350;
+      src.buffer = buf; src.connect(filter); filter.connect(actx.destination);
+      src.start();
+    }
+  } catch (e) {}
+});
+</script>
+</body>
+</html>

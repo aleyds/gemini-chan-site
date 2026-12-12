@@ -1,0 +1,13 @@
+{
+  "version": "2026.12.12-vol02",
+  "date": "2026-12-12",
+  "type": "theme",
+  "title": "Vol. 02 冬日软糯主义：脆皮捏捏解压潮与雪绒绯云新中式暖冬志",
+  "repo": "aleyds/gemini-chan-site",
+  "commit_message": "deploy: Vol. 02 雪绒绯云新中式冬日专题馆 + 全站性能优化与猫猫信箱",
+  "preserve_paths": [
+    ".git",
+    ".github",
+    "CNAME"
+  ]
+}
