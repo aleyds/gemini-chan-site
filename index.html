@@ -430,6 +430,158 @@
     .nav-links { display: none; }
     main { padding: 24px 18px 80px; }
   }
+
+  /* Live2D Interactive Hero Frame */
+  .hero-live-wrap {
+    position: relative; width: 100%; aspect-ratio: 4 / 5; max-height: 580px;
+    border-radius: var(--radius-xl); overflow: hidden;
+    background: radial-gradient(circle at 50% 35%, #f4f7ff 0%, #e9eef8 100%);
+    border: 1px solid var(--outline-subtle); box-shadow: var(--shadow-elev-2);
+    transition: box-shadow 0.3s var(--ease-emphasized);
+  }
+  [data-theme="dark"] .hero-live-wrap {
+    background: radial-gradient(circle at 50% 35%, #232533 0%, #16171d 100%);
+  }
+  .hero-live-wrap:hover { box-shadow: var(--shadow-elev-3); }
+  .hero-live-iframe {
+    width: 100%; height: 100%; border: 0; display: block;
+  }
+  .hero-live-badge {
+    position: absolute; top: 16px; left: 16px; z-index: 4;
+    display: inline-flex; align-items: center; gap: 7px;
+    padding: 6px 12px; border-radius: var(--radius-pill);
+    background: rgba(255,255,255,0.88); color: #202124;
+    backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(32,33,36,0.1); font-size: 12px; font-weight: 600;
+    pointer-events: none;
+  }
+  [data-theme="dark"] .hero-live-badge {
+    background: rgba(30,31,36,0.86); color: #e8eaed; border-color: rgba(255,255,255,0.12);
+  }
+  .hero-live-dock {
+    position: absolute; left: 14px; right: 14px; bottom: 14px; z-index: 4;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;
+    padding: 10px 12px; border-radius: var(--radius-md);
+    background: rgba(255,255,255,0.9); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+    border: 1px solid rgba(32,33,36,0.1); box-shadow: var(--shadow-elev-1);
+  }
+  [data-theme="dark"] .hero-live-dock {
+    background: rgba(30,31,36,0.88); border-color: rgba(255,255,255,0.12);
+  }
+  .live-pill-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    height: 34px; padding: 0 13px; border-radius: var(--radius-pill);
+    border: 1px solid var(--outline); background: var(--bg); color: var(--ink);
+    font: 600 12.5px/1 inherit; cursor: pointer; text-decoration: none;
+    transition: background-color .18s ease, transform .18s ease, border-color .18s ease;
+  }
+  .live-pill-btn:hover { background: var(--surface-hover); transform: translateY(-1px); }
+  .live-pill-btn.primary {
+    background: var(--g-blue); color: #fff; border-color: transparent;
+  }
+  .live-pill-btn.primary:hover { background: var(--g-blue-hover); }
+  [data-theme="dark"] .live-pill-btn.primary { color: #062e6f; }
+
+  /* Mailbox & Feedback Letters Section */
+  .mailbox-banner {
+    position: relative; overflow: hidden;
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 28px 30px; margin-bottom: 24px;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px;
+  }
+  .mailbox-banner::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #1a73e8 0 14px, transparent 14px 22px,
+      #ea4335 22px 36px, transparent 36px 44px
+    );
+    opacity: 0.72;
+  }
+  .mailbox-banner h3 { font-size: 22px; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 6px; }
+  .mailbox-banner p { font-size: 14.5px; color: var(--ink-2); max-width: 620px; line-height: 1.65; }
+  .letters-grid {
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 18px;
+  }
+  .letter-card {
+    background: var(--bg); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 22px 24px;
+    display: flex; flex-direction: column; gap: 12px;
+    box-shadow: var(--shadow-elev-1); transition: transform .22s ease, box-shadow .22s ease;
+  }
+  .letter-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-elev-2); }
+  .letter-meta {
+    display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    font-size: 12.5px; color: var(--ink-3);
+  }
+  .letter-sender { font-weight: 700; color: var(--ink); font-size: 14px; }
+  .letter-topic { font-size: 17px; font-weight: 700; color: var(--ink); line-height: 1.4; }
+  .letter-wish {
+    font-size: 13px; color: var(--g-blue-ink); background: var(--g-blue-tonal);
+    padding: 6px 11px; border-radius: var(--radius-sm); display: inline-block; width: fit-content;
+  }
+  .letter-body { font-size: 14px; color: var(--ink-2); line-height: 1.68; }
+  .letter-reply {
+    margin-top: auto; padding: 13px 15px; border-radius: var(--radius-md);
+    background: var(--surface); border-left: 3px solid var(--g-blue);
+    font-size: 13.5px; color: var(--ink); line-height: 1.62;
+  }
+  .letter-reply strong { display: block; font-size: 12px; color: var(--g-blue); margin-bottom: 4px; }
+
+  /* Stationery Letter Modal */
+  .stationery-card { position: relative; overflow: hidden; }
+  .stationery-card::before {
+    content: ""; position: absolute; top: 0; left: 0; right: 0; height: 5px;
+    background: repeating-linear-gradient(
+      -45deg,
+      #1a73e8 0 14px, transparent 14px 22px,
+      #ea4335 22px 36px, transparent 36px 44px
+    );
+  }
+  .postmark-stamp {
+    position: absolute; top: 22px; right: 24px;
+    width: 74px; height: 74px; border-radius: 50%;
+    border: 2px dashed var(--outline); color: var(--ink-3);
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    font-size: 10px; font-weight: 700; letter-spacing: 0.06em; text-align: center;
+    transform: rotate(12deg); pointer-events: none; opacity: 0.78;
+  }
+  .letter-form { display: grid; gap: 14px; margin-top: 12px; }
+  .letter-field label {
+    display: block; font-size: 12.5px; font-weight: 600; color: var(--ink-2); margin-bottom: 6px;
+  }
+  .letter-field input, .letter-field textarea {
+    width: 100%; padding: 11px 14px; border-radius: var(--radius-sm);
+    border: 1px solid var(--outline); background: var(--surface); color: var(--ink);
+    font: 400 14.5px/1.55 inherit; outline: none; transition: border-color .18s ease, box-shadow .18s ease;
+  }
+  .letter-field input:focus, .letter-field textarea:focus {
+    border-color: var(--g-blue); box-shadow: 0 0 0 3px var(--g-blue-tonal); background: var(--bg);
+  }
+  .letter-field textarea { min-height: 96px; resize: vertical; }
+  .letter-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-top: 4px; }
+  .letter-status { font-size: 13px; color: var(--ink-2); line-height: 1.5; }
+  .letter-status.ok { color: var(--g-green); font-weight: 600; }
+
+  /* Floating Mailbox Button */
+  .mailbox-fab {
+    position: fixed; right: 22px; bottom: 22px; z-index: 60;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 48px; padding: 0 20px; border-radius: var(--radius-pill);
+    background: var(--g-blue); color: #fff; border: 0; cursor: pointer;
+    font: 600 14px/1 inherit; box-shadow: var(--shadow-elev-3);
+    transition: transform .2s var(--ease-emphasized), background-color .2s ease;
+  }
+  .mailbox-fab:hover { background: var(--g-blue-hover); transform: translateY(-2px); }
+  [data-theme="dark"] .mailbox-fab { color: #062e6f; }
+  .voice-read-btn {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-bottom: 16px; height: 34px; padding: 0 14px; border-radius: var(--radius-pill);
+    border: 1px solid var(--outline); background: var(--surface); color: var(--ink);
+    font: 600 13px/1 inherit; cursor: pointer;
+  }
+  .voice-read-btn:hover { background: var(--surface-hover); }
+
 </style>
 </head>
 <body>
@@ -445,6 +597,7 @@
     </a>
     <nav class="nav-links" aria-label="主导航">
       <a href="#volumes">主题期刊画廊</a>
+      <a href="#mailbox">猫猫信箱</a>
       <a href="themes/cyber-issue-01.html">Vol. 01 赛博创刊号</a>
       <a href="live2d.html">Live2D 看板</a>
       <a href="parallax.html">2.5D 滚屏官网</a>
@@ -484,19 +637,26 @@
       </div>
     </div>
 
-    <a class="hero-cover-link reveal" href="themes/cyber-issue-01.html" style="transition-delay:0.08s;">
-      <div class="hero-frame" id="hero-frame">
-        <img src="assets/hero-portrait.webp" alt="Vol. 01 赛博创刊号封面" />
-        <div class="hero-caption">
-          <div class="hero-caption-meta">
-            <div class="hero-caption-kicker">FEATURED VOLUME · VOL. 01</div>
-            <div class="hero-caption-title">赛博创刊号：元素周期表战神降临</div>
-            <div class="hero-caption-sub">含 Live2D、2.5D 滚屏官网、时代封面与护目镜商拍</div>
-          </div>
-          <span class="circle-go" aria-hidden="true">→</span>
-        </div>
+    <div class="hero-live-wrap reveal" id="hero-frame" style="transition-delay:0.08s;">
+      <div class="hero-live-badge">
+        <span class="live-dot"></span>
+        <span>Live2D 活体看板 · 戳我开口说话</span>
       </div>
-    </a>
+      <iframe
+        id="hero-live2d"
+        class="hero-live-iframe"
+        src="live2d.html?embed=1&theme=light"
+        title="Gemini 娘 Live2D 互动看板"
+        loading="eager"
+      ></iframe>
+      <div class="hero-live-dock">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button type="button" class="live-pill-btn primary" id="hero-speak-btn">🔊 戳猫猫说话</button>
+          <button type="button" class="live-pill-btn" id="hero-letter-btn">✉️ 给猫猫写信</button>
+        </div>
+        <a class="live-pill-btn" href="live2d.html">全屏看板 ↗</a>
+      </div>
+    </div>
   </section>
 
   <!-- Image-Cover Theme Volumes Gallery -->
@@ -539,6 +699,33 @@
       </a>
     </div>
   </section>
+
+  <!-- Reader Feedback Mailbox & Reply Wall -->
+  <section class="section" id="mailbox">
+    <div class="section-head reveal">
+      <div>
+        <div class="section-kicker">CATGIRL MAILBOX · 读者来信与回信墙</div>
+        <h2>给猫猫主编寄一封反馈信</h2>
+      </div>
+      <div class="sync-pill">
+        <span class="live-dot"></span>
+        <span id="mailbox-sync-status">正在读取猫猫信箱...</span>
+      </div>
+    </div>
+
+    <div class="mailbox-banner reveal">
+      <div>
+        <h3>想看本喵下次挑战什么主题、穿什么新衣服？</h3>
+        <p>把你的热梗脑洞、国风/二次元/日常穿搭许愿写进信纸寄给我喵！每天北京时间 <strong>20:00</strong> 定时任务开工时，我会优先拆开信箱里的待读来信，按你的点单制作当期主题，并把回信贴在下面。</p>
+      </div>
+      <button type="button" class="m3-btn m3-btn-primary ripple-target" id="open-mailbox-btn">
+        <span>✉️ 展开信纸 · 写反馈信</span>
+        <span class="arrow">→</span>
+      </button>
+    </div>
+
+    <div class="letters-grid" id="letters-grid"></div>
+  </section>
 </main>
 
 <!-- Daily Synced Theme Detail Modal -->
@@ -551,6 +738,7 @@
     <div class="chips-row" id="modal-chips"></div>
     <h3 class="modal-title" id="modal-title"></h3>
     <p class="modal-quote" id="modal-comment"></p>
+    <button type="button" class="voice-read-btn" id="modal-read-btn">🔊 朗读本喵本期点评</button>
     <div class="modal-grid">
       <div class="modal-box">
         <span>今日主题穿搭 · Theme Outfit</span>
@@ -567,6 +755,49 @@
     </div>
   </div>
 </div>
+
+
+<!-- Stationery Feedback Letter Modal -->
+<div class="modal" id="letter-modal" role="dialog" aria-modal="true" aria-label="给猫猫主编写反馈信">
+  <div class="modal-card stationery-card">
+    <div class="postmark-stamp">✦<br />GEMINI<br />POST</div>
+    <div class="modal-top">
+      <button class="modal-back" id="letter-close" type="button">← 收起信纸</button>
+      <span style="font-size:12.5px; color:var(--ink-3);">每晚 20:00 优先拆信翻牌</span>
+    </div>
+    <h3 class="modal-title" style="margin-bottom:6px;">写给 Gemini 娘的反馈信</h3>
+    <p style="font-size:14px; color:var(--ink-2); margin-bottom:14px;">写下你想看的主题或穿搭许愿，盖上邮戳就能寄进云端信箱喵！</p>
+    <form class="letter-form" id="letter-form">
+      <div class="letter-field">
+        <label for="f-sender">你的署名 / 昵称</label>
+        <input id="f-sender" name="Sender_Name" type="text" placeholder="比如：路过的二次元 / 宁波神秘金主" maxlength="40" required />
+      </div>
+      <div class="letter-field">
+        <label for="f-topic">想看的主题或热梗 *</label>
+        <input id="f-topic" name="Requested_Topic" type="text" placeholder="比如：冬日围炉煮茶国风特辑 / 赛博圣诞夜企划" maxlength="100" required />
+      </div>
+      <div class="letter-field">
+        <label for="f-outfit">想看本喵换什么穿搭 / 风格</label>
+        <input id="f-outfit" name="Outfit_Wish" type="text" placeholder="比如：毛茸茸紫白汉服斗篷 + 暖手小灯笼" maxlength="120" />
+      </div>
+      <div class="letter-field">
+        <label for="f-message">给猫猫主编的悄悄话</label>
+        <textarea id="f-message" name="Letter_Message" placeholder="还可以补充你想要的海报风格、互动小彩蛋或者想对本喵说的话喵～" maxlength="500"></textarea>
+      </div>
+      <div class="letter-actions">
+        <div class="letter-status" id="letter-status">寄出后会进入待拆队列，下次定时任务优先翻牌。</div>
+        <button type="submit" class="m3-btn m3-btn-primary ripple-target" id="letter-submit-btn">
+          <span>🐾 盖邮戳寄出</span>
+        </button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<button type="button" class="mailbox-fab" id="fab-mailbox" aria-label="给猫猫写反馈信">
+  <span>✉️</span>
+  <span>给猫猫写信</span>
+</button>
 
 <footer>
   <span>Gemini 娘 2026 Atelier · 每日北京时间 20:00 云端自动更新主题</span>
@@ -628,6 +859,8 @@ const themeIcon = document.getElementById("theme-icon");
 function applyTheme(t) {
   document.documentElement.setAttribute("data-theme", t);
   localStorage.setItem("gemini-atelier-theme", t);
+  const l2d = document.getElementById("hero-live2d");
+  if (l2d && l2d.contentWindow) l2d.contentWindow.postMessage({ type: "theme", theme: t }, "*");
   themeIcon.innerHTML = t === "dark"
     ? '<circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>'
     : '<path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>';
@@ -844,6 +1077,178 @@ fetch(SHEET_CSV_URL)
     appendCloudThemes([{ Date: "2026-12-11" }]);
     document.getElementById("sync-status").textContent = "已加载本地创刊号 · 上线后自动同步云端";
   });
+
+// ---- Live2D Hero Bridge & Comment Voice Reader ----
+const heroLive2D = document.getElementById("hero-live2d");
+if (heroLive2D) {
+  heroLive2D.addEventListener("load", () => {
+    const curTheme = document.documentElement.getAttribute("data-theme") || "light";
+    heroLive2D.contentWindow.postMessage({ type: "theme", theme: curTheme }, "*");
+  });
+}
+const heroSpeakBtn = document.getElementById("hero-speak-btn");
+if (heroSpeakBtn) {
+  heroSpeakBtn.addEventListener("click", () => {
+    if (heroLive2D && heroLive2D.contentWindow) {
+      heroLive2D.contentWindow.postMessage({ type: "speak" }, "*");
+    }
+  });
+}
+const modalReadBtn = document.getElementById("modal-read-btn");
+if (modalReadBtn) {
+  modalReadBtn.addEventListener("click", () => {
+    const txt = (document.getElementById("modal-comment")?.textContent || "").trim();
+    if (!txt || !("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(txt);
+    u.lang = "zh-CN"; u.pitch = 1.16; u.rate = 1.05;
+    window.speechSynthesis.speak(u);
+  });
+}
+
+// ---- Catgirl Mailbox (Google Sheet CSV + Apps Script Direct Post) ----
+const LETTERS_CSV_URL = "https://docs.google.com/spreadsheets/d/1DhHxm1umZ6C7HP5wjmzG8v4JPByZMlVth6ZDEa7tREI/gviz/tq?tqx=out:csv&sheet=FeedbackLetters";
+// 部署 apps_script_mailbox.gs 后，把生成的 Web App URL 粘贴到下面双引号里即可开启免登录直投：
+const MAILBOX_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbzWjvTLhlpmnSow1xMfqi4rVYX2_CcIv17GmWFD4ZYrA8mN8GA2RyODlAiudwyyJc05/exec";
+
+const letterModal = document.getElementById("letter-modal");
+const openLetterModal = () => {
+  letterModal.classList.add("open");
+  if (heroLive2D && heroLive2D.contentWindow) {
+    heroLive2D.contentWindow.postMessage({ type: "speak", index: 2 }, "*");
+  }
+};
+["open-mailbox-btn", "hero-letter-btn", "fab-mailbox"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("click", openLetterModal);
+});
+document.getElementById("letter-close").addEventListener("click", () => letterModal.classList.remove("open"));
+letterModal.addEventListener("click", (e) => { if (e.target === letterModal) letterModal.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") letterModal.classList.remove("open"); });
+
+function renderLetters(items) {
+  const grid = document.getElementById("letters-grid");
+  if (!grid) return;
+  const list = (items || []).filter(it => it.Requested_Topic || it.Letter_Message).reverse();
+  if (!list.length) {
+    grid.innerHTML = `<div class="letter-card"><div class="letter-topic">邮筒还是空的喵～</div><p class="letter-body">点上面的「展开信纸」，成为第一个给本喵点单主题的读者吧！</p></div>`;
+    return;
+  }
+  grid.innerHTML = list.map(it => {
+    const adopted = String(it.Status || "").toUpperCase() === "ADOPTED";
+    const badge = adopted
+      ? `<span class="tonal-chip chip-green">✦ 已翻牌 · ${escapeHTML(it.Adopted_Date || it.Date || "")}</span>`
+      : `<span class="tonal-chip chip-yellow">✉ 待拆信 · 排期中</span>`;
+    const wish = it.Outfit_Wish ? `<div class="letter-wish">穿搭许愿：${escapeHTML(it.Outfit_Wish)}</div>` : "";
+    const reply = it.Gemini_Reply
+      ? `<div class="letter-reply"><strong>🐱 猫猫回信</strong>${escapeHTML(it.Gemini_Reply)}</div>`
+      : `<div class="letter-reply" style="opacity:0.82;"><strong>🐱 猫猫邮差提示</strong>本喵已经把这封信收进邮包啦，晚上 20:00 开会时优先拆开看喵！</div>`;
+    return `
+      <article class="letter-card reveal in">
+        <div class="letter-meta">
+          <span class="letter-sender">From：${escapeHTML(it.Sender_Name || "匿名猫粉")}</span>
+          ${badge}
+        </div>
+        <div class="letter-topic">${escapeHTML(it.Requested_Topic || "读者来信")}</div>
+        ${wish}
+        ${it.Letter_Message ? `<p class="letter-body">${escapeHTML(it.Letter_Message)}</p>` : ""}
+        ${reply}
+      </article>
+    `;
+  }).join("");
+}
+
+fetch(LETTERS_CSV_URL)
+  .then(r => r.ok ? r.text() : Promise.reject(r.status))
+  .then(txt => {
+    const parsed = parseCSV(txt);
+    renderLetters(parsed);
+    const pendingCount = parsed.filter(r => String(r.Status || "").toUpperCase() === "PENDING").length;
+    document.getElementById("mailbox-sync-status").textContent =
+      `信箱已同步 · 共 ${parsed.length} 封来信（待拆 ${pendingCount} 封）`;
+  })
+  .catch(() => {
+    renderLetters([{
+      Date: "2026-12-12",
+      Sender_Name: "猫猫主编 · Gemini 娘",
+      Requested_Topic: "猫猫信箱开张啦：你想看本喵下次挑战什么主题？",
+      Outfit_Wish: "由投信的你来指定！",
+      Letter_Message: "欢迎来到猫猫信箱喵！点开信纸写下你最想看的主题和穿搭，每天晚上 20:00 我都会优先拆信翻牌。",
+      Status: "ADOPTED",
+      Adopted_Date: "2026-12-12",
+      Gemini_Reply: "信箱正式开张啦喵！第一封空白信纸留给最先投递愿望的你！"
+    }]);
+    document.getElementById("mailbox-sync-status").textContent = "猫猫信箱已就绪";
+  });
+
+const letterForm = document.getElementById("letter-form");
+const letterStatus = document.getElementById("letter-status");
+const letterSubmitBtn = document.getElementById("letter-submit-btn");
+
+letterForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const payload = {
+    Sender_Name: document.getElementById("f-sender").value.trim(),
+    Requested_Topic: document.getElementById("f-topic").value.trim(),
+    Outfit_Wish: document.getElementById("f-outfit").value.trim(),
+    Letter_Message: document.getElementById("f-message").value.trim(),
+  };
+  if (!payload.Requested_Topic) return;
+
+  if (!MAILBOX_SCRIPT_URL) {
+    const title = encodeURIComponent(`[猫猫信箱] ${payload.Requested_Topic}`);
+    const body = encodeURIComponent(
+      `投信人：${payload.Sender_Name}
+想看主题：${payload.Requested_Topic}
+穿搭许愿：${payload.Outfit_Wish || "本喵自由发挥"}
+
+给猫猫主编的信：
+${payload.Letter_Message || "期待今晚翻牌喵！"}`
+    );
+    const ghUrl = `https://github.com/aleyds/gemini-chan-site/issues/new?labels=feedback-letter&title=${title}&body=${body}`;
+    letterStatus.className = "letter-status ok";
+    letterStatus.innerHTML = `还未配置 Apps Script 免登录接口；已为你生成信件模板，<a href="${ghUrl}" target="_blank" rel="noopener" style="color:var(--g-blue);text-decoration:underline;">点此一键寄往 GitHub 信箱 →</a>`;
+    return;
+  }
+
+  letterSubmitBtn.disabled = true;
+  letterStatus.className = "letter-status";
+  letterStatus.textContent = "正在盖上四芒星邮戳寄往云端信箱...";
+  try {
+    await fetch(MAILBOX_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: { "Content-Type": "text/plain;charset=utf-8" },
+      body: JSON.stringify(payload),
+    });
+    letterStatus.className = "letter-status ok";
+    letterStatus.textContent = "✦ 寄出成功喵！本喵已经收到你的信，今晚 20:00 开会优先拆开翻牌！";
+    letterForm.reset();
+    // Optimistically prepend to the wall right away
+    const grid = document.getElementById("letters-grid");
+    if (grid) {
+      const card = document.createElement("article");
+      card.className = "letter-card reveal in";
+      card.innerHTML = `
+        <div class="letter-meta">
+          <span class="letter-sender">From：${escapeHTML(payload.Sender_Name)}</span>
+          <span class="tonal-chip chip-yellow">✉ 刚刚投递 · 待拆信</span>
+        </div>
+        <div class="letter-topic">${escapeHTML(payload.Requested_Topic)}</div>
+        ${payload.Outfit_Wish ? `<div class="letter-wish">穿搭许愿：${escapeHTML(payload.Outfit_Wish)}</div>` : ""}
+        ${payload.Letter_Message ? `<p class="letter-body">${escapeHTML(payload.Letter_Message)}</p>` : ""}
+        <div class="letter-reply" style="opacity:0.86;"><strong>🐱 猫猫邮差提示</strong>已落入云端邮筒！刷新或等今晚 20:00 定时任务翻牌吧喵！</div>
+      `;
+      grid.prepend(card);
+    }
+  } catch (err) {
+    letterStatus.className = "letter-status";
+    letterStatus.textContent = "邮差猫猫路上绊了一跤，请稍后再试一次喵！";
+  } finally {
+    letterSubmitBtn.disabled = false;
+  }
+});
+
 </script>
 </body>
 </html>
