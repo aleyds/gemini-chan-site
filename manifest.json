@@ -1,28 +1,25 @@
 {
-  "version": "2026.12.13-vol02-final-unify",
-  "generated_at": "2026-12-12T09:32:00-08:00",
+  "version": "2026.12.13-vol02-defringe-v7",
+  "generated_at": "2026-12-12T10:35:00-08:00",
   "repo": "aleyds/gemini-chan-site",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
   "deploy_mode": "overlay_merge",
-  "summary": "Vol. 02 全站画风统一与 Vol. 01 同规格收尾上线：保留满分锁头 Live2D 拆层不动，仅将全屏台词气泡抬高至 bottom:90px 防遮挡；双参考图统一重绘滚屏第 1-3 幕人物（s1-mid/s2-mid/s3-char）、3:4 竖版封面（cover-portrait.webp）、16:9 横版封面（cover.webp）及混入冬夜 BGM 副歌的有声 2.5D 动态海报（poster-25d.mp4）；专题页补齐 Vol. 01 同款底部横向通栏有声动态封面播放器与商拍总览展开弹窗，修复竖卡切脸、展品卡斩首/空白并全站统一防缓存戳 v=20261213-1。",
-  "zip_filename": "vol-02-final-unify-2026-12-13.zip",
+  "summary": "Vol. 02 纯黑底零白边零白孔精修与双视口终版上线（v=20261213-2）：完成 s1-mid/s2-mid/s3-char 与 Live2D 10 层发丝内孔抠穿、边缘去白溢色、灯笼去残月与左腿白渣清理，同步重渲含冬夜 BGM 的有声 poster-25d.mp4（0.69 MB）；校准 parallax-vol02.html 在 980px/1440px 双视口左文右人分栏与护字暗角；修复专题页四大展品卡不斩首；修复 live2d-vol02.html 默认全中文、980px 窄屏台词气泡居中零遮挡与零禁用词；经两轮 4 路对抗子代理全票零瑕疵 PASS。",
+  "zip_filename": "vol-02-defringe-v7-2026-12-13.zip",
   "added_or_updated_files": [
     "index.html",
-    "live2d-vol02.html",
-    "parallax.html",
     "parallax-vol02.html",
+    "live2d-vol02.html",
     "themes/vol-02-snow-crimson.html",
-    "manifest.json",
     "assets/vol02/cover.webp",
     "assets/vol02/cover-portrait.webp",
     "assets/vol02/live2d-poster.webp",
+    "assets/vol02/thumb-parallax.webp",
+    "assets/vol02/thumb-live2d.webp",
     "assets/vol02/poster-25d.mp4",
     "assets/vol02/parallax/s1-mid.webp",
     "assets/vol02/parallax/s2-mid.webp",
-    "assets/vol02/parallax/s3-char.webp",
-    "assets/vol02/parallax/s5-near.webp",
-    "assets/vol01/parallax/s1-near.webp",
-    "assets/vol01/parallax/s3-near.webp"
+    "assets/vol02/parallax/s3-char.webp"
   ]
 }

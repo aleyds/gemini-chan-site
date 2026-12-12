@@ -427,6 +427,59 @@
     .dock-pill { padding: 8px 13px; font-size: 12px; }
     .progress-rail { right: 10px; }
   }
+
+    /* Strict dual-viewport (980px & 1440px) Left-Copy (0-44%) / Right-Character (48-96%) lock */
+    .spread-scrim {
+      background: linear-gradient(90deg, rgba(10, 12, 24, 0.84) 0%, rgba(10, 12, 24, 0.66) 34%, rgba(10, 12, 24, 0.22) 52%, rgba(10, 12, 24, 0.0) 68%) !important;
+    }
+    .hero-editorial, .spread-copy {
+      max-width: min(43vw, 540px) !important;
+      left: clamp(28px, 4.5vw, 72px) !important;
+      z-index: 12 !important;
+    }
+    .layer.char-layer {
+      inset: 0 !important;
+      width: 100% !important;
+      height: 100% !important;
+      display: flex;
+      align-items: flex-end;
+      justify-content: flex-end;
+      padding-right: clamp(24px, 4.5vw, 76px);
+      padding-bottom: 10px;
+      box-sizing: border-box;
+    }
+    .layer.char-layer img {
+      width: auto !important;
+      height: 89% !important;
+      max-width: 48vw !important;
+      max-height: 90vh !important;
+      object-fit: contain !important;
+      object-position: right bottom !important;
+    }
+
+  
+  .scene[data-scene="0"] .hero-scrim,
+  .scene[data-scene="0"] .spread-scrim {
+    z-index: 8 !important;
+    background: linear-gradient(90deg, rgba(10, 12, 22, 0.90) 0%, rgba(10, 12, 22, 0.70) 36%, rgba(10, 12, 22, 0.24) 56%, transparent 74%) !important;
+  }
+  .scene[data-scene="0"] .hero-editorial,
+  .scene[data-scene="0"] .spread-copy {
+    z-index: 12 !important;
+  }
+  .scene[data-scene="0"] .layer[style*="z-index:7"],
+  .scene[data-scene="0"] .layer[style*="z-index: 7"] {
+    z-index: 5 !important;
+    opacity: 0.72 !important;
+  }
+  .topbar-brand, .brand-pill, .top-brand, .chrome-brand {
+    background: rgba(10, 12, 22, 0.68) !important;
+    backdrop-filter: blur(8px);
+    padding: 5px 14px !important;
+    border-radius: 999px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+  }
+
 </style>
 </head>
 <body>
@@ -496,8 +549,8 @@
         <img src="assets/vol02/parallax/s1-scene.webp" alt="暮雪红灯古街" fetchpriority="high" />
       </div>
       <div class="spread-scrim" aria-hidden="true"></div>
-      <div class="layer" data-depth="0.58" data-scale="1.03" style="z-index:6;">
-        <img src="assets/vol02/parallax/s1-mid.webp?v=20261213-1" alt="Gemini 娘雪绒绯云冬夜提灯立绘" fetchpriority="high" />
+      <div class="layer char-layer" data-depth="0.35" data-scale="1.00" style="z-index:6;">
+        <img src="assets/vol02/parallax/s1-mid.webp?v=20261213-2" alt="Gemini 娘雪绒绯云冬夜提灯立绘" fetchpriority="high" />
       </div>
       <div class="layer" data-depth="1.08" data-scale="1.07" style="z-index:7;">
         <img src="assets/vol02/parallax/s1-near.webp" alt="雪松与朱红宫灯前景" fetchpriority="high" />
@@ -518,8 +571,8 @@
         <img src="assets/vol02/parallax/s2-scene.webp" alt="暖阁木窗赏雪" loading="lazy" />
       </div>
       <div class="spread-scrim" aria-hidden="true"></div>
-      <div class="layer" data-depth="0.62" data-scale="1.03" style="z-index:6;">
-        <img src="assets/vol02/parallax/s2-mid.webp?v=20261213-1" alt="Gemini 娘手捧绯红暖杯微笑立绘" loading="lazy" />
+      <div class="layer char-layer" data-depth="0.62" data-scale="1.00" style="z-index:6;">
+        <img src="assets/vol02/parallax/s2-mid.webp?v=20261213-2" alt="Gemini 娘手捧绯红暖杯微笑立绘" loading="lazy" />
       </div>
       <div class="layer" data-depth="1.05" data-scale="1.07" style="z-index:7;">
         <img src="assets/vol02/parallax/s2-near.webp" alt="雪松枝与暖红纸灯前景" loading="lazy" />
@@ -543,11 +596,8 @@
         <img src="assets/vol02/parallax/s3-scene.webp" alt="朱红回廊与雪庭" loading="lazy" />
       </div>
       <div class="spread-scrim" aria-hidden="true"></div>
-      <div class="layer" data-depth="0.6" data-scale="1.03" style="z-index:6;">
-        <img src="assets/vol02/parallax/s3-char.webp?v=20261213-1" alt="Gemini 娘雪庭回眸提猫爪挂件立绘" loading="lazy" />
-      </div>
-      <div class="layer" data-depth="1.12" data-scale="1.07" style="z-index:7;">
-        <img src="assets/vol02/parallax/s3-mid.webp" alt="朱红漆柱与流苏宫灯前景" loading="lazy" />
+      <div class="layer char-layer" data-depth="0.35" data-scale="1.00" style="z-index:6;">
+        <img src="assets/vol02/parallax/s3-char.webp?v=20261213-2" alt="Gemini 娘雪庭回眸提猫爪挂件立绘" loading="lazy" />
       </div>
       <article class="spread-copy" data-copy="2">
         <span class="spread-chapter">CHAPTER 02 · 绯云游廊</span>
