@@ -98,21 +98,22 @@
     display: inline-flex; align-items: center; gap: 10px;
     text-decoration: none; color: var(--ink);
     font-weight: 500; font-size: 18px; letter-spacing: -0.02em;
+    white-space: nowrap; flex-shrink: 0;
   }
   .brand-sparkle { width: 22px; height: 22px; transition: transform 0.6s var(--ease-decel); }
   .brand:hover .brand-sparkle { transform: rotate(90deg) scale(1.08); }
   .brand-sub { color: var(--ink-2); font-weight: 400; }
 
-  .nav-links { display: flex; align-items: center; gap: 6px; }
+  .nav-links { display: flex; align-items: center; gap: 6px; flex-wrap: nowrap; white-space: nowrap; min-width: 0; }
   .nav-links a {
     text-decoration: none; color: var(--ink-2); font-size: 14px; font-weight: 500;
-    padding: 8px 14px; border-radius: var(--radius-pill);
+    padding: 8px 14px; border-radius: var(--radius-pill); white-space: nowrap; flex-shrink: 0;
     transition: background-color 0.2s var(--ease-emphasized), color 0.2s var(--ease-emphasized);
   }
   .nav-links a:hover { background: var(--surface-high); color: var(--ink); }
 
   .icon-btn {
-    width: 40px; height: 40px; border-radius: var(--radius-pill);
+    width: 40px; height: 40px; flex-shrink: 0; border-radius: var(--radius-pill);
     border: 1px solid var(--outline-subtle); background: var(--bg); color: var(--ink-2);
     display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
     transition: background-color 0.2s var(--ease-emphasized), color 0.2s var(--ease-emphasized), transform 0.2s var(--ease-decel);
@@ -415,6 +416,11 @@
   footer a { color: var(--ink-2); text-decoration: none; }
   footer a:hover { color: var(--g-blue); }
 
+  @media (max-width: 1040px) {
+    .topbar-inner { padding: 0 18px; gap: 10px; }
+    .nav-links { gap: 2px; }
+    .nav-links a { padding: 7px 10px; font-size: 13.5px; }
+  }
   @media (max-width: 960px) {
     .hero { grid-template-columns: 1fr; gap: 36px; padding-bottom: 52px; }
     .hero-frame { max-height: 500px; }
@@ -669,7 +675,7 @@
       <iframe
         id="hero-live2d"
         class="hero-live-iframe"
-        src="live2d.html?embed=1&theme=light"
+        src="live2d.html?embed=1&v=20261212-4&theme=light"
         title="Gemini 娘 Live2D 互动看板"
         loading="eager"
       ></iframe>
@@ -1138,9 +1144,9 @@ const HERO_WARDROBE = [
     label: "Vol. 01 赛博机车",
     badge: "Live2D 活体看板 · Vol. 01 赛博机车",
     type: "live2d",
-    src: "live2d.html?embed=1",
+    src: "live2d.html?embed=1&v=20261212-4",
     poster: "assets/hero-portrait.webp",
-    fullHref: "live2d.html",
+    fullHref: "live2d.html?v=20261212-4",
     fullLabel: "全屏 ↗"
   },
   {
@@ -1148,9 +1154,9 @@ const HERO_WARDROBE = [
     label: "Vol. 02 雪绒绯云",
     badge: "Live2D 活体看板 · Vol. 02 雪绒绯云",
     type: "live2d",
-    src: "live2d-vol02.html?embed=1",
+    src: "live2d-vol02.html?embed=1&v=20261212-4",
     poster: "assets/vol02/live2d-poster.webp",
-    fullHref: "live2d-vol02.html",
+    fullHref: "live2d-vol02.html?v=20261212-4",
     fullLabel: "全屏 ↗"
   }
 ];
@@ -1189,6 +1195,9 @@ function applyWardrobe(idx) {
       const targetSrc = `${item.src}&theme=${curTheme}`;
       const posterEl = document.getElementById("hero-live-poster");
       if (!heroLive2D.getAttribute("src") || !heroLive2D.getAttribute("src").startsWith(item.src)) {
+        if (heroLive2D.contentWindow) {
+          try { heroLive2D.contentWindow.postMessage({ type: "stop" }, "*"); } catch (e) {}
+        }
         if (posterEl && item.poster) { posterEl.src = item.poster; posterEl.classList.remove("hidden"); }
         heroLive2D.src = targetSrc;
       }
@@ -1240,9 +1249,9 @@ if (heroLive2D) {
   });
 }
 const heroSpeakBtn = document.getElementById("hero-speak-btn");
-if (heroSpeakBtn) heroSpeakBtn.addEventListener("click", triggerHeroSpeak);
-if (hero25DVideo) hero25DVideo.addEventListener("click", triggerHeroSpeak);
-if (heroSwitchBtn) heroSwitchBtn.addEventListener("click", () => applyWardrobe(wardrobeIdx + 1));
+if (heroSpeakBtn) heroSpeakBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerHeroSpeak(); });
+if (hero25DVideo) hero25DVideo.addEventListener("click", (e) => { e.stopPropagation(); triggerHeroSpeak(); });
+if (heroSwitchBtn) heroSwitchBtn.addEventListener("click", (e) => { e.stopPropagation(); applyWardrobe(wardrobeIdx + 1); });
 const modalReadBtn = document.getElementById("modal-read-btn");
 if (modalReadBtn) {
   modalReadBtn.addEventListener("click", () => {
@@ -1266,7 +1275,7 @@ const openLetterModal = () => {
 };
 ["open-mailbox-btn", "hero-letter-btn", "fab-mailbox"].forEach(id => {
   const el = document.getElementById(id);
-  if (el) el.addEventListener("click", openLetterModal);
+  if (el) el.addEventListener("click", (e) => { e.stopPropagation(); openLetterModal(); });
 });
 document.getElementById("letter-close").addEventListener("click", () => letterModal.classList.remove("open"));
 letterModal.addEventListener("click", (e) => { if (e.target === letterModal) letterModal.classList.remove("open"); });
@@ -1401,6 +1410,11 @@ window.addEventListener("message", (ev) => {
   if (ev.data && ev.data.type === "live2d-ready") {
     const poster = document.getElementById("hero-live-poster");
     if (poster) poster.classList.add("hidden");
+    if (heroLive2D && heroLive2D.contentWindow) {
+      const curTheme = document.documentElement.getAttribute("data-theme") || "light";
+      heroLive2D.contentWindow.postMessage({ type: "theme", theme: curTheme }, "*");
+      heroLive2D.contentWindow.postMessage({ type: "pause", paused: !heroInView }, "*");
+    }
   }
 });
 const heroWrapEl = document.getElementById("hero-frame");

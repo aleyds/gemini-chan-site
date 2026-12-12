@@ -1,12 +1,12 @@
 {
-  "version": "2026.12.12-rules-v2-rework",
-  "generated_at": "2026-12-12T23:42:00+08:00",
+  "version": "2026.12.12-vol02-headlock-v5",
+  "generated_at": "2026-12-12T09:03:00-08:00",
   "repo": "aleyds/gemini-chan-site",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
   "deploy_mode": "overlay_merge",
-  "summary": "严格对照 SITE_RULES.md 与原始双基准图完成全站返工修复：按三视图重做蓝紫粉渐变长卷发与左粉右金异色瞳 Vol.02 Live2D；清理专题页全部工程术语与拆层中间图；重构 Vol.02 滚屏页为左字右人杂志跨页美学且每幕均有主体；拆离 Vol.01 滚屏页 11 张内联 base64 大图降至 38.7 KB 并统一首页导航与页脚。",
-  "zip_filename": "site-rules-v2-rework-2026-12-12.zip",
+  "summary": "Vol. 02 终版返工上线：以云盘 REFERENCE_TURNAROUND.jpg 正面站姿锁头原位换装「雪绒绯云」（双丸子头+幻彩四角星+深蓝紫渐变大卷发+左粉右金异色瞳+奶白短袄与朱砂红鎏金马面裙），完成 10 层法医级透明拆层（A1-A7 audit PASS，默认中文 UI、全套 postMessage/语音口型联动与防缓存戳 v=20261212-4），替换新版 poster-25d.mp4 并全站 WebP ≤ 250 KB、BGM ≤ 300 KB、HTML ≤ 120 KB。",
+  "zip_filename": "vol-02-headlock-v5-2026-12-12.zip",
   "added_or_updated_files": [
     "index.html",
     "live2d-vol02.html",
@@ -18,6 +18,7 @@
     "assets/vol01/parallax/*.webp",
     "assets/vol02/cover.webp",
     "assets/vol02/live2d-poster.webp",
+    "assets/vol02/poster-25d.mp4",
     "assets/vol02/parallax/*.webp",
     "assets/vol02/parallax/bgm-vol02.mp3"
   ]
