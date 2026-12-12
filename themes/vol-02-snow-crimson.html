@@ -24,6 +24,8 @@
     --radius-pill: 9999px;
     --shadow-1: 0 1px 3px rgba(60, 64, 67, 0.12);
     --shadow-2: 0 8px 26px rgba(60, 64, 67, 0.12);
+    --checker-a: #eceff4;
+    --checker-b: #ffffff;
   }
   [data-theme="dark"] {
     --bg: #131314;
@@ -38,6 +40,8 @@
     --accent-hover: #ffab91;
     --accent-tonal: #3b231c;
     --accent-ink: #ffccbc;
+    --checker-a: #24262b;
+    --checker-b: #1a1b1f;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
@@ -68,7 +72,7 @@
   main { max-width: 1180px; margin: 0 auto; padding: 40px 24px 88px; }
   .hero {
     display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 44px; align-items: center;
-    margin-bottom: 56px;
+    margin-bottom: 52px;
   }
   .chip {
     display: inline-flex; align-items: center; gap: 6px;
@@ -99,18 +103,69 @@
   .btn.primary { background: var(--accent); color: #fff; border-color: transparent; }
   .btn.primary:hover { background: var(--accent-hover); }
   [data-theme="dark"] .btn.primary { color: #2b0f05; }
+
   .portrait-wrap {
     position: relative; border-radius: var(--radius-lg); overflow: hidden;
     background: var(--surface); border: 1px solid var(--outline-subtle);
     box-shadow: var(--shadow-2); transition: transform .18s ease-out;
-    will-change: transform;
+    will-change: transform; aspect-ratio: 3 / 4;
   }
-  .portrait-wrap img { width: 100%; display: block; aspect-ratio: 3 / 4; object-fit: cover; }
+  .portrait-wrap video, .portrait-wrap img {
+    width: 100%; height: 100%; display: block; object-fit: cover;
+  }
   .portrait-tag {
     position: absolute; left: 16px; bottom: 16px;
     padding: 7px 14px; border-radius: var(--radius-pill);
     background: rgba(20, 20, 24, 0.84); color: #fff; font-size: 12.5px; font-weight: 600;
   }
+  .mode-switch {
+    position: absolute; top: 14px; right: 14px; z-index: 3;
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 13px; border-radius: var(--radius-pill);
+    background: rgba(20, 20, 24, 0.82); color: #fff;
+    border: 1px solid rgba(255,255,255,0.2);
+    font: 600 12px/1 inherit; cursor: pointer;
+    transition: background-color .15s ease, transform .15s ease;
+  }
+  .mode-switch:hover { background: rgba(20, 20, 24, 0.94); transform: translateY(-1px); }
+
+  /* 2.5D Layer Breakdown Showcase */
+  .layers-section {
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 28px; margin-bottom: 40px;
+  }
+  .layers-head {
+    display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between;
+    gap: 12px; margin-bottom: 22px;
+  }
+  .layers-head h2 { font-size: 22px; margin-top: 4px; }
+  .layers-head p { font-size: 14px; color: var(--ink-2); max-width: 520px; }
+  .layers-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+  }
+  .layer-card {
+    background: var(--bg); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-md); overflow: hidden;
+    display: flex; flex-direction: column;
+  }
+  .layer-thumb {
+    aspect-ratio: 3 / 4; overflow: hidden; position: relative;
+    background: var(--surface-high);
+  }
+  .layer-thumb.rgba-bg {
+    background-image:
+      linear-gradient(45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(-45deg, var(--checker-a) 25%, transparent 25%),
+      linear-gradient(45deg, transparent 75%, var(--checker-a) 75%),
+      linear-gradient(-45deg, transparent 75%, var(--checker-a) 75%);
+    background-size: 16px 16px;
+    background-position: 0 0, 0 8px, 8px -8px, -8px 0;
+    background-color: var(--checker-b);
+  }
+  .layer-thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .layer-info { padding: 12px 14px; }
+  .layer-info strong { display: block; font-size: 13.5px; color: var(--ink); margin-bottom: 2px; }
+  .layer-info span { font-size: 12px; color: var(--ink-2); }
 
   /* Interactive Crispy Squishy Toy */
   .squish-card {
@@ -148,7 +203,10 @@
   }
   footer a { color: var(--ink-2); text-decoration: none; }
   footer a:hover { color: var(--accent); }
-  @media (max-width: 860px) { .hero { grid-template-columns: 1fr; } }
+  @media (max-width: 900px) {
+    .hero { grid-template-columns: 1fr; }
+    .layers-grid { grid-template-columns: repeat(2, 1fr); }
+  }
 </style>
 </head>
 <body>
@@ -165,23 +223,65 @@
 <main>
   <section class="hero">
     <div>
-      <div class="chip">VOL. 02 · 2026-12-12 · 双十二暖冬特辑</div>
+      <div class="chip">VOL. 02 · 2026-12-12 · 2.5D 原生分层动态特辑</div>
       <h1>冬日软糯主义：<br /><span>「雪绒绯云」新中式暖冬志</span></h1>
       <p class="lead">
-        灵感源自 12 月 12 日全网刷屏的「脆皮捏捏」外脆里软解压潮——本喵彻底脱下创刊号赛博机车夹克，换上奶白毛绒新中式小袄与朱砂红丝绒短马面裙，带来一套暖呼呼的双十二甜酷街拍特辑！
+        灵感源自 12 月 12 日全网刷屏的「脆皮捏捏」外脆里软解压潮——本喵彻底脱下创刊号赛博机车夹克，换上奶白毛绒新中式小袄与朱砂红丝绒短马面裙，并用原生四层透明通道 + 深度图管线渲染成丝滑的 2.5D 立体动态海报！
       </p>
       <div class="quote">
-        「双十二全网都在花大钱买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒新中式冬日甜酷风，免费给你解压过冬，快听听本期真声播报吧喵！」
+        「双十二全网都在花大钱买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒新中式冬日甜酷风，还拆了四层 2.5D 立体视差给你免费解压过冬，快听听本期真声播报吧喵！」
       </div>
       <div class="btn-row">
         <button type="button" class="btn primary" id="voice-btn">🔊 播放本喵本期真声播报</button>
-        <a class="btn" href="../live2d.html">进入 Live2D 互动看板 →</a>
+        <a class="btn" href="../index.html">回首页切换看板穿搭 →</a>
       </div>
     </div>
 
     <div class="portrait-wrap" id="portrait-card">
-      <img src="../assets/vol02/cover.webp" alt="Gemini 娘 Vol. 02 雪绒绯云新中式冬装立绘" decoding="async" />
-      <span class="portrait-tag">✦ Vol. 02 · 雪绒绯云新中式冬装</span>
+      <button type="button" class="mode-switch" id="poster-mode-btn">✨ 2.5D 动态 · 切静态原画</button>
+      <video id="poster-video" src="../assets/vol02/poster-25d.mp4" poster="../assets/vol02/cover.webp" autoplay muted loop playsinline></video>
+      <img id="poster-static" src="../assets/vol02/cover.webp" alt="Gemini 娘 Vol. 02 雪绒绯云新中式冬装立绘" decoding="async" style="display:none;" />
+      <span class="portrait-tag" id="portrait-tag">✦ 2.5D 立体动态海报 · 雪绒绯云新中式</span>
+    </div>
+  </section>
+
+  <section class="layers-section">
+    <div class="layers-head">
+      <div>
+        <div class="kicker" style="font-size:12px;font-weight:700;color:var(--accent);">2.5D PARALLAX PIPELINE · 原生四层资产拆解</div>
+        <h2>一图拆四层：怎么让「雪绒绯云」立体动起来？</h2>
+      </div>
+      <p>整支 2.5D 动态海报由底板补全、RGBA 透明主体抠层、灰度深度视差图与近景透明飘雪四层合成，单支循环视频压缩仅 1.0 MB，手机端也能秒开流畅播。</p>
+    </div>
+    <div class="layers-grid">
+      <div class="layer-card">
+        <div class="layer-thumb"><img loading="lazy" decoding="async" src="../assets/vol02/layer-l1.webp" alt="L1 实景雪街背景底板" /></div>
+        <div class="layer-info">
+          <strong>L1 · 无人物雪街底板</strong>
+          <span>补全人物遮挡区，做后景微距推拉</span>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-thumb rgba-bg"><img loading="lazy" decoding="async" src="../assets/vol02/layer-l2.webp" alt="L2 透明通道 Gemini 娘主体" /></div>
+        <div class="layer-info">
+          <strong>L2 · 原生透明主体层</strong>
+          <span>RGBA 透明通道完整保留猫尾与发丝</span>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-thumb"><img loading="lazy" decoding="async" src="../assets/vol02/layer-depth.webp" alt="Depth 灰度深度图" /></div>
+        <div class="layer-info">
+          <strong>Depth · 灰度深度视差图</strong>
+          <span>驱动近大远小的真实景深位移</span>
+        </div>
+      </div>
+      <div class="layer-card">
+        <div class="layer-thumb rgba-bg"><img loading="lazy" decoding="async" src="../assets/vol02/layer-fg.webp" alt="FG 透明飘雪与暖光前景" /></div>
+        <div class="layer-info">
+          <strong>FG · 近景飘雪光斑层</strong>
+          <span>前景快速飘移，拉满空间立体感</span>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -241,6 +341,39 @@ document.getElementById("theme-btn").addEventListener("click", () => {
   localStorage.setItem("gemini-atelier-theme", next);
 });
 
+// Toggle 2.5D motion video vs static cover
+const posterVideo = document.getElementById("poster-video");
+const posterStatic = document.getElementById("poster-static");
+const modeBtn = document.getElementById("poster-mode-btn");
+const portraitTag = document.getElementById("portrait-tag");
+let is25D = true;
+modeBtn.addEventListener("click", () => {
+  is25D = !is25D;
+  if (is25D) {
+    posterStatic.style.display = "none";
+    posterVideo.style.display = "block";
+    posterVideo.play().catch(() => {});
+    modeBtn.textContent = "✨ 2.5D 动态 · 切静态原画";
+    portraitTag.textContent = "✦ 2.5D 立体动态海报 · 雪绒绯云新中式";
+  } else {
+    posterVideo.pause();
+    posterVideo.style.display = "none";
+    posterStatic.style.display = "block";
+    modeBtn.textContent = "🖼 静态原画 · 切 2.5D 动态";
+    portraitTag.textContent = "✦ Vol. 02 原画 · 雪绒绯云新中式";
+  }
+});
+
+// Off-screen video auto-pause
+if (posterVideo && "IntersectionObserver" in window) {
+  const vObs = new IntersectionObserver((entries) => {
+    if (!is25D) return;
+    if (entries[0]?.isIntersecting) posterVideo.play().catch(() => {});
+    else posterVideo.pause();
+  }, { threshold: 0.05 });
+  vObs.observe(posterVideo);
+}
+
 // Subtle 2.5D tilt on portrait
 const pCard = document.getElementById("portrait-card");
 if (pCard && window.matchMedia("(pointer: fine)").matches) {
@@ -248,7 +381,7 @@ if (pCard && window.matchMedia("(pointer: fine)").matches) {
     const r = pCard.getBoundingClientRect();
     const nx = (e.clientX - r.left) / r.width - 0.5;
     const ny = (e.clientY - r.top) / r.height - 0.5;
-    pCard.style.transform = `perspective(900px) rotateY(${(nx * 6).toFixed(2)}deg) rotateX(${(-ny * 6).toFixed(2)}deg)`;
+    pCard.style.transform = `perspective(900px) rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
   });
   pCard.addEventListener("mouseleave", () => { pCard.style.transform = ""; });
 }

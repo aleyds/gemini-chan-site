@@ -1,13 +1,19 @@
 {
-  "version": "2026.12.12-vol02",
-  "date": "2026-12-12",
-  "type": "theme",
-  "title": "Vol. 02 冬日软糯主义：脆皮捏捏解压潮与雪绒绯云新中式暖冬志",
-  "repo": "aleyds/gemini-chan-site",
-  "commit_message": "deploy: Vol. 02 雪绒绯云新中式冬日专题馆 + 全站性能优化与猫猫信箱",
-  "preserve_paths": [
-    ".git",
-    ".github",
-    "CNAME"
+  "version": "2026.12.12-vol02-25d",
+  "zip_name": "vol-02-25d-2026-12-12.zip",
+  "target_repo": "aleyds/gemini-chan-site",
+  "target_branch": "main",
+  "commit_message": "feat: Vol. 02 2.5D 原生分层动态海报升级 + 首页看板穿搭切换",
+  "summary": "用 nano-banana-25d-poster 完整四层管线（L1 背景底板 + L2 透明主体 + 深度图 + FG 透明飘雪）渲染 Vol. 02 雪绒绯云 2.5D 动态海报（1.0 MB），并在首页 Live2D 看板加入「👗 换穿搭」一键切换功能，支持 Vol. 01 Live2D 与 Vol. 02 2.5D 动态真声看板无缝轮换。",
+  "updated_at": "2026-12-12T21:40:00+08:00",
+  "deploy_mode": "overlay_merge",
+  "verify_urls": [
+    "https://aleyds.github.io/gemini-chan-site/",
+    "https://aleyds.github.io/gemini-chan-site/themes/vol-02-snow-crimson.html",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/poster-25d.mp4",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-l1.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-l2.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-depth.webp",
+    "https://aleyds.github.io/gemini-chan-site/assets/vol02/layer-fg.webp"
   ]
 }

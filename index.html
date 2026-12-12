@@ -586,6 +586,25 @@
   .topbar { background: rgba(255, 255, 255, 0.96) !important; }
   [data-theme="dark"] .topbar { background: rgba(19, 19, 20, 0.96) !important; }
 
+
+  .hero-25d-video {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; object-position: center 15%; z-index: 3;
+    display: none; background: #14151a; cursor: pointer;
+  }
+  .hero-25d-bubble {
+    position: absolute; left: 16px; right: 16px; bottom: 78px; z-index: 5;
+    padding: 12px 15px; border-radius: 16px;
+    background: rgba(255,255,255,0.95); color: #202124;
+    border: 1px solid rgba(32,33,36,0.12); box-shadow: var(--shadow-elev-2);
+    font-size: 13px; line-height: 1.55; opacity: 0; transform: translateY(8px);
+    pointer-events: none; transition: opacity .22s ease, transform .22s ease;
+  }
+  [data-theme="dark"] .hero-25d-bubble {
+    background: rgba(30,31,36,0.94); color: #e8eaed; border-color: rgba(255,255,255,0.14);
+  }
+  .hero-25d-bubble.show { opacity: 1; transform: translateY(0); }
+
 </style>
 </head>
 <body>
@@ -642,9 +661,9 @@
     </div>
 
     <div class="hero-live-wrap reveal" id="hero-frame" style="transition-delay:0.08s;">
-      <div class="hero-live-badge">
+      <div class="hero-live-badge" id="hero-live-badge">
         <span class="live-dot"></span>
-        <span>Live2D 活体看板 · 戳我开口说话</span>
+        <span id="hero-badge-text">Live2D 活体看板 · Vol. 01 赛博机车</span>
       </div>
       <img src="assets/hero-portrait.webp" alt="Gemini 娘看板预览" class="hero-live-poster" id="hero-live-poster" decoding="async" />
       <iframe
@@ -654,12 +673,15 @@
         title="Gemini 娘 Live2D 互动看板"
         loading="eager"
       ></iframe>
+      <video id="hero-25d-video" class="hero-25d-video" muted loop playsinline preload="none" poster="assets/vol02/cover.webp"></video>
+      <div class="hero-25d-bubble" id="hero-25d-bubble"></div>
       <div class="hero-live-dock">
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="live-pill-btn primary" id="hero-speak-btn">🔊 戳猫猫说话</button>
-          <button type="button" class="live-pill-btn" id="hero-letter-btn">✉️ 给猫猫写信</button>
+          <button type="button" class="live-pill-btn" id="hero-switch-btn" title="切换首页看板穿搭">👗 换穿搭 (1/2)</button>
+          <button type="button" class="live-pill-btn" id="hero-letter-btn">✉️ 写信</button>
         </div>
-        <a class="live-pill-btn" href="live2d.html">全屏看板 ↗</a>
+        <a class="live-pill-btn" id="hero-full-link" href="live2d.html">全屏 ↗</a>
       </div>
     </div>
   </section>
@@ -694,7 +716,7 @@
               <span class="tonal-chip chip-neutral">雪绒绯云新中式</span>
             </div>
             <h3>冬日软糯主义：脆皮捏捏解压潮与「雪绒绯云」暖冬志</h3>
-            <p>全新奶白毛绒新中式小袄 + 朱砂红马面短裙立绘、真声猫娘播报与免费「脆皮猫爪捏捏」解压彩蛋。</p>
+            <p>原生四层透明通道 2.5D 立体动态海报 + 分层拆解、真声猫娘播报与免费「脆皮猫爪捏捏」解压彩蛋。</p>
           </div>
           <div class="theme-footer">
             <span>进入 Vol. 02 暖冬专题馆</span>
@@ -1106,8 +1128,108 @@ fetch(SHEET_CSV_URL)
     document.getElementById("sync-status").textContent = "已加载本地创刊号 · 上线后自动同步云端";
   });
 
-// ---- Live2D Hero Bridge & Comment Voice Reader ----
+// ---- Hero Wardrobe Switcher (Live2D + 2.5D Motion Posters) ----
+const HERO_WARDROBE = [
+  {
+    id: "vol01-live2d",
+    label: "Vol. 01 赛博机车",
+    badge: "Live2D 活体看板 · Vol. 01 赛博机车",
+    type: "live2d",
+    src: "live2d.html?embed=1",
+    poster: "assets/hero-portrait.webp",
+    fullHref: "live2d.html",
+    fullLabel: "全屏 ↗"
+  },
+  {
+    id: "vol02-25d",
+    label: "Vol. 02 雪绒绯云",
+    badge: "2.5D 动态看板 · Vol. 02 雪绒绯云",
+    type: "video25d",
+    src: "assets/vol02/poster-25d.mp4",
+    poster: "assets/vol02/cover.webp",
+    voice: "assets/vol02/voice.mp3",
+    bubble: "双十二全网都在买脆皮捏捏听个响喵？本喵直接穿成外脆里软的雪绒绯云新中式，拆了四层 2.5D 立体视差陪你过冬啦！",
+    fullHref: "themes/vol-02-snow-crimson.html",
+    fullLabel: "专题 ↗"
+  }
+];
+let wardrobeIdx = 0;
+let heroVoiceAudio = null;
+let heroBubbleTimer = null;
+let heroInView = true;
+
 const heroLive2D = document.getElementById("hero-live2d");
+const hero25DVideo = document.getElementById("hero-25d-video");
+const hero25DBubble = document.getElementById("hero-25d-bubble");
+const heroBadgeText = document.getElementById("hero-badge-text");
+const heroSwitchBtn = document.getElementById("hero-switch-btn");
+const heroFullLink = document.getElementById("hero-full-link");
+
+function stopHero25DVoice() {
+  if (heroVoiceAudio) { heroVoiceAudio.pause(); heroVoiceAudio.currentTime = 0; }
+  if (heroBubbleTimer) { clearTimeout(heroBubbleTimer); heroBubbleTimer = null; }
+  if (hero25DBubble) hero25DBubble.classList.remove("show");
+}
+
+function applyWardrobe(idx) {
+  wardrobeIdx = ((idx % HERO_WARDROBE.length) + HERO_WARDROBE.length) % HERO_WARDROBE.length;
+  const item = HERO_WARDROBE[wardrobeIdx];
+  stopHero25DVoice();
+  if (heroBadgeText) heroBadgeText.textContent = item.badge;
+  if (heroSwitchBtn) heroSwitchBtn.textContent = `👗 换穿搭 (${wardrobeIdx + 1}/${HERO_WARDROBE.length})`;
+  if (heroFullLink) {
+    heroFullLink.href = item.fullHref;
+    heroFullLink.textContent = item.fullLabel;
+  }
+  const curTheme = document.documentElement.getAttribute("data-theme") || "light";
+  if (item.type === "live2d") {
+    if (hero25DVideo) { hero25DVideo.pause(); hero25DVideo.style.display = "none"; }
+    if (heroLive2D) {
+      const targetSrc = `${item.src}&theme=${curTheme}`;
+      if (!heroLive2D.getAttribute("src") || !heroLive2D.getAttribute("src").startsWith(item.src)) {
+        heroLive2D.src = targetSrc;
+      }
+      heroLive2D.style.display = "block";
+      if (heroLive2D.contentWindow) {
+        heroLive2D.contentWindow.postMessage({ type: "pause", paused: !heroInView }, "*");
+      }
+    }
+  } else if (item.type === "video25d") {
+    if (heroLive2D && heroLive2D.contentWindow) {
+      heroLive2D.contentWindow.postMessage({ type: "pause", paused: true }, "*");
+    }
+    if (hero25DVideo) {
+      if (hero25DVideo.getAttribute("src") !== item.src) {
+        hero25DVideo.poster = item.poster;
+        hero25DVideo.src = item.src;
+      }
+      hero25DVideo.style.display = "block";
+      if (heroInView) hero25DVideo.play().catch(() => {});
+    }
+  }
+}
+
+function triggerHeroSpeak() {
+  const item = HERO_WARDROBE[wardrobeIdx];
+  if (item.type === "live2d") {
+    if (heroLive2D && heroLive2D.contentWindow) {
+      heroLive2D.contentWindow.postMessage({ type: "speak" }, "*");
+    }
+  } else if (item.type === "video25d" && item.voice) {
+    stopHero25DVoice();
+    if (hero25DBubble && item.bubble) {
+      hero25DBubble.textContent = item.bubble;
+      hero25DBubble.classList.add("show");
+    }
+    heroVoiceAudio = new Audio(item.voice);
+    heroVoiceAudio.onended = () => { if (hero25DBubble) hero25DBubble.classList.remove("show"); };
+    heroVoiceAudio.play().catch(() => {});
+    heroBubbleTimer = setTimeout(() => {
+      if (hero25DBubble) hero25DBubble.classList.remove("show");
+    }, 9000);
+  }
+}
+
 if (heroLive2D) {
   heroLive2D.addEventListener("load", () => {
     const curTheme = document.documentElement.getAttribute("data-theme") || "light";
@@ -1115,13 +1237,9 @@ if (heroLive2D) {
   });
 }
 const heroSpeakBtn = document.getElementById("hero-speak-btn");
-if (heroSpeakBtn) {
-  heroSpeakBtn.addEventListener("click", () => {
-    if (heroLive2D && heroLive2D.contentWindow) {
-      heroLive2D.contentWindow.postMessage({ type: "speak" }, "*");
-    }
-  });
-}
+if (heroSpeakBtn) heroSpeakBtn.addEventListener("click", triggerHeroSpeak);
+if (hero25DVideo) hero25DVideo.addEventListener("click", triggerHeroSpeak);
+if (heroSwitchBtn) heroSwitchBtn.addEventListener("click", () => applyWardrobe(wardrobeIdx + 1));
 const modalReadBtn = document.getElementById("modal-read-btn");
 if (modalReadBtn) {
   modalReadBtn.addEventListener("click", () => {
@@ -1285,9 +1403,16 @@ window.addEventListener("message", (ev) => {
 const heroWrapEl = document.getElementById("hero-frame");
 if (heroWrapEl && "IntersectionObserver" in window) {
   const l2dPauseObs = new IntersectionObserver((entries) => {
-    const visible = entries[0]?.isIntersecting ?? true;
-    const f = document.getElementById("hero-live2d");
-    if (f && f.contentWindow) f.contentWindow.postMessage({ type: "pause", paused: !visible }, "*");
+    heroInView = entries[0]?.isIntersecting ?? true;
+    const item = HERO_WARDROBE[wardrobeIdx];
+    if (item.type === "live2d") {
+      if (heroLive2D && heroLive2D.contentWindow) {
+        heroLive2D.contentWindow.postMessage({ type: "pause", paused: !heroInView }, "*");
+      }
+    } else if (item.type === "video25d" && hero25DVideo) {
+      if (heroInView) hero25DVideo.play().catch(() => {});
+      else hero25DVideo.pause();
+    }
   }, { threshold: 0.05 });
   l2dPauseObs.observe(heroWrapEl);
 }
