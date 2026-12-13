@@ -612,7 +612,7 @@
   .hero-25d-bubble.show { opacity: 1; transform: translateY(0); }
 
 
-  .hero-live-poster { object-position: center 6% !important; padding-bottom: 64px; box-sizing: border-box; background: var(--surface-dim); }
+  .hero-live-poster { object-position: center 6% !important; padding-bottom: 0; box-sizing: border-box; background: var(--bg); }
   .hero-live-dock { flex-wrap: nowrap !important; gap: 5px !important; padding: 8px 10px !important; align-items: center; }
   .hero-live-dock > div { flex-wrap: nowrap !important; gap: 5px !important; }
   .hero-live-dock .live-pill-btn { white-space: nowrap; padding: 6px 9px !important; font-size: 12px !important; }
@@ -681,7 +681,7 @@
       <iframe
         id="hero-live2d"
         class="hero-live-iframe"
-        src="live2d.html?embed=1&v=20261213-3&theme=light"
+        src="live2d-vol03.html?embed=1&v=20261213-3&theme=light"
         title="Gemini 娘 Live2D 互动看板"
         loading="eager"
       ></iframe>
@@ -913,18 +913,6 @@ const revealObs = new IntersectionObserver((entries) => {
   entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); revealObs.unobserve(e.target); } });
 }, { threshold: 0.08 });
 document.querySelectorAll(".reveal").forEach(el => revealObs.observe(el));
-
-// Subtle pointer tilt on Hero Frame
-const heroFrame = document.getElementById("hero-frame");
-if (heroFrame && window.matchMedia("(pointer: fine)").matches) {
-  heroFrame.addEventListener("mousemove", (e) => {
-    const r = heroFrame.getBoundingClientRect();
-    const nx = (e.clientX - r.left) / r.width - 0.5;
-    const ny = (e.clientY - r.top) / r.height - 0.5;
-    heroFrame.style.transform = `rotateY(${(nx * 5).toFixed(2)}deg) rotateX(${(-ny * 5).toFixed(2)}deg)`;
-  });
-  heroFrame.addEventListener("mouseleave", () => { heroFrame.style.transform = "rotateY(0deg) rotateX(0deg)"; });
-}
 
 // Material Ripple
 document.querySelectorAll(".ripple-target").forEach(btn => {
@@ -1163,7 +1151,13 @@ function applyCategoryFilter() {
   if (emptyBox) emptyBox.classList.toggle("show", visible === 0);
 }
 
-fetch(SHEET_CSV_URL)
+function fetchWithTimeout(url, ms) {
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), ms);
+  return fetch(url, { signal: controller.signal }).finally(() => clearTimeout(timer));
+}
+
+fetchWithTimeout(SHEET_CSV_URL, 4000)
   .then(r => r.ok ? r.text() : Promise.reject(r.status))
   .then(txt => {
     const parsed = parseCSV(txt);
@@ -1290,16 +1284,60 @@ function triggerHeroSpeak() {
   }
 }
 
+let heroPosterFallbackTimer = null;
+let heroSwitchRestoreTimer = null;
+
+function wardrobeButtonLabel() {
+  return `👗 换穿搭 (${wardrobeIdx + 1}/${HERO_WARDROBE.length})`;
+}
+
+function restoreHeroSwitchBtn() {
+  if (heroSwitchRestoreTimer) {
+    clearTimeout(heroSwitchRestoreTimer);
+    heroSwitchRestoreTimer = null;
+  }
+  if (heroSwitchBtn) {
+    heroSwitchBtn.disabled = false;
+    heroSwitchBtn.textContent = wardrobeButtonLabel();
+  }
+}
+
+function hideHeroPosterSoon() {
+  if (heroPosterFallbackTimer) clearTimeout(heroPosterFallbackTimer);
+  heroPosterFallbackTimer = setTimeout(() => {
+    const posterEl = document.getElementById("hero-live-poster");
+    if (posterEl) posterEl.classList.add("hidden");
+    heroPosterFallbackTimer = null;
+  }, 350);
+}
+
 if (heroLive2D) {
   heroLive2D.addEventListener("load", () => {
     const curTheme = document.documentElement.getAttribute("data-theme") || "light";
     heroLive2D.contentWindow.postMessage({ type: "theme", theme: curTheme }, "*");
+    hideHeroPosterSoon();
+    restoreHeroSwitchBtn();
   });
 }
 const heroSpeakBtn = document.getElementById("hero-speak-btn");
 if (heroSpeakBtn) heroSpeakBtn.addEventListener("click", (e) => { e.stopPropagation(); triggerHeroSpeak(); });
 if (hero25DVideo) hero25DVideo.addEventListener("click", (e) => { e.stopPropagation(); triggerHeroSpeak(); });
-if (heroSwitchBtn) heroSwitchBtn.addEventListener("click", (e) => { e.stopPropagation(); applyWardrobe(wardrobeIdx + 1); });
+if (heroSwitchBtn) heroSwitchBtn.addEventListener("click", (e) => {
+  e.stopPropagation();
+  if (heroSwitchBtn.disabled) return;
+  const prevSrc = heroLive2D ? heroLive2D.getAttribute("src") : "";
+  applyWardrobe(wardrobeIdx + 1);
+  heroSwitchBtn.textContent = "切换中...";
+  heroSwitchBtn.disabled = true;
+  const item = HERO_WARDROBE[wardrobeIdx];
+  const nextSrc = heroLive2D ? heroLive2D.getAttribute("src") : "";
+  if (!item || item.type !== "live2d" || nextSrc === prevSrc) {
+    restoreHeroSwitchBtn();
+  } else {
+    if (heroSwitchRestoreTimer) clearTimeout(heroSwitchRestoreTimer);
+    heroSwitchRestoreTimer = setTimeout(restoreHeroSwitchBtn, 4000);
+  }
+});
 const modalReadBtn = document.getElementById("modal-read-btn");
 if (modalReadBtn) {
   modalReadBtn.addEventListener("click", () => {
@@ -1361,7 +1399,7 @@ function renderLetters(items) {
   }).join("");
 }
 
-fetch(LETTERS_CSV_URL)
+fetchWithTimeout(LETTERS_CSV_URL, 4000)
   .then(r => r.ok ? r.text() : Promise.reject(r.status))
   .then(txt => {
     const parsed = parseCSV(txt);
@@ -1458,6 +1496,11 @@ window.addEventListener("message", (ev) => {
   if (ev.data && ev.data.type === "live2d-ready") {
     const poster = document.getElementById("hero-live-poster");
     if (poster) poster.classList.add("hidden");
+    if (heroPosterFallbackTimer) {
+      clearTimeout(heroPosterFallbackTimer);
+      heroPosterFallbackTimer = null;
+    }
+    restoreHeroSwitchBtn();
     if (heroLive2D && heroLive2D.contentWindow) {
       const curTheme = document.documentElement.getAttribute("data-theme") || "light";
       heroLive2D.contentWindow.postMessage({ type: "theme", theme: curTheme }, "*");
