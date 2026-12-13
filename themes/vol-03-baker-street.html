@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vol. 03 · 雾都星辉侦探录 | Gemini 娘 Atelier</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8f9fa;
+    --surface-high: #f1f3f4;
+    --surface-hover: #e8eaed;
+    --ink: #202124;
+    --ink-2: #5f6368;
+    --ink-3: #80868b;
+    --outline: #dadce0;
+    --outline-subtle: #e8eaed;
+
+    --accent: #8c5a2b;
+    --accent-hover: #6e4520;
+    --accent-tonal: #f6ebe0;
+    --accent-ink: #5c3818;
+    --g-blue: #1a73e8;
+    --g-blue-tonal: #e8f0fe;
+    --g-blue-ink: #174ea6;
+    --g-green-tonal: #e6f4ea;
+    --g-green-ink: #137333;
+    --g-yellow-tonal: #fef7e0;
+    --g-yellow-ink: #b06000;
+
+    --ease-emphasized: cubic-bezier(0.2, 0.0, 0, 1.0);
+    --ease-decel: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+    --radius-sm: 12px;
+    --radius-md: 20px;
+    --radius-lg: 28px;
+    --radius-xl: 36px;
+    --radius-pill: 9999px;
+    --shadow-1: 0 1px 3px rgba(60,64,67,.10);
+    --shadow-2: 0 6px 20px rgba(60,64,67,.10);
+    --shadow-3: 0 14px 36px rgba(60,64,67,.14);
+  }
+  [data-theme="dark"] {
+    --bg: #131314;
+    --surface: #1e1f20;
+    --surface-high: #282a2c;
+    --surface-hover: #333537;
+    --ink: #e3e3e3;
+    --ink-2: #c4c7c5;
+    --ink-3: #8e918f;
+    --outline: #444746;
+    --outline-subtle: #2d2f31;
+    --accent: #d4a373;
+    --accent-hover: #e2b88d;
+    --accent-tonal: #35281c;
+    --accent-ink: #f3d7b8;
+    --g-blue: #8ab4f8;
+    --g-blue-tonal: #1f3352;
+    --g-blue-ink: #d2e3fc;
+    --g-green-tonal: #1d3625;
+    --g-green-ink: #ceead6;
+    --g-yellow-tonal: #3c3018;
+    --g-yellow-ink: #fde293;
+    --shadow-1: 0 1px 3px rgba(0,0,0,.35);
+    --shadow-2: 0 6px 20px rgba(0,0,0,.42);
+    --shadow-3: 0 16px 40px rgba(0,0,0,.55);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    background: var(--bg); color: var(--ink); line-height: 1.65;
+    transition: background-color .3s var(--ease-emphasized), color .3s var(--ease-emphasized);
+    overflow-x: hidden;
+  }
+  .scroll-progress {
+    position: fixed; top: 0; left: 0; height: 2.5px; width: 0%;
+    background: var(--accent); z-index: 120; transition: width .08s linear;
+  }
+  .topbar {
+    position: sticky; top: 0; z-index: 90;
+    background: color-mix(in srgb, var(--bg) 94%, transparent);
+    border-bottom: 1px solid var(--outline-subtle);
+  }
+  .topbar-inner {
+    max-width: 1240px; margin: 0 auto; height: 64px; padding: 0 24px;
+    display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  }
+  .topbar-left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+  .back-pill {
+    display: inline-flex; align-items: center; gap: 6px; height: 36px; padding: 0 14px 0 12px;
+    border-radius: var(--radius-pill); background: var(--surface-high); color: var(--ink);
+    border: 1px solid var(--outline-subtle); text-decoration: none; font-size: 13.5px; font-weight: 500;
+    white-space: nowrap; transition: background-color .2s, transform .2s var(--ease-decel);
+  }
+  .back-pill:hover { background: var(--surface-hover); transform: translateX(-2px); }
+  .crumb { font-size: 13.5px; color: var(--ink-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .crumb strong { color: var(--ink); font-weight: 600; }
+  .icon-btn {
+    width: 38px; height: 38px; border-radius: var(--radius-pill);
+    border: 1px solid var(--outline-subtle); background: var(--bg); color: var(--ink-2);
+    display: inline-flex; align-items: center; justify-content: center; cursor: pointer;
+  }
+  .icon-btn:hover { background: var(--surface-high); color: var(--ink); }
+
+  main { max-width: 1240px; margin: 0 auto; padding: 36px 24px 96px; }
+  .tonal-chip {
+    display: inline-flex; align-items: center; padding: 4px 12px;
+    border-radius: var(--radius-pill); font-size: 12px; font-weight: 500;
+  }
+  .chip-accent { background: var(--accent-tonal); color: var(--accent-ink); }
+  .chip-blue { background: var(--g-blue-tonal); color: var(--g-blue-ink); }
+  .chip-green { background: var(--g-green-tonal); color: var(--g-green-ink); }
+  .chip-yellow { background: var(--g-yellow-tonal); color: var(--g-yellow-ink); }
+  .chip-neutral { background: var(--surface-high); color: var(--ink-2); }
+
+  /* Section 1: Magazine Hero */
+  .issue-hero {
+    display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, 0.92fr);
+    gap: 44px; align-items: center; padding: 8px 0 64px;
+  }
+  .issue-hero h1 {
+    font-size: clamp(2rem, 4vw, 3.3rem); font-weight: 600; line-height: 1.16;
+    letter-spacing: -0.025em; margin: 16px 0 16px;
+  }
+  .issue-lead { font-size: 15.5px; color: var(--ink-2); line-height: 1.75; margin-bottom: 18px; }
+  .quote-note {
+    font-size: 14.5px; color: var(--ink); background: var(--surface);
+    border-left: 3px solid var(--accent); border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+    padding: 14px 18px; margin-bottom: 22px; line-height: 1.7;
+  }
+  .outfit-box {
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-md); padding: 16px 18px; margin-bottom: 26px;
+  }
+  .outfit-box span {
+    display: block; font-size: 11.5px; font-weight: 600; color: var(--accent);
+    letter-spacing: .05em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .outfit-box p { font-size: 13.8px; color: var(--ink); line-height: 1.65; }
+  .cta-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .m3-btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 44px; padding: 0 20px;
+    border-radius: var(--radius-pill); font-size: 14px; font-weight: 500;
+    text-decoration: none; cursor: pointer; border: none;
+    transition: background-color .2s, transform .2s var(--ease-decel), box-shadow .2s;
+  }
+  .m3-btn-primary { background: var(--accent); color: #fff; }
+  [data-theme="dark"] .m3-btn-primary { color: #241508; }
+  .m3-btn-primary:hover { background: var(--accent-hover); box-shadow: var(--shadow-2); transform: translateY(-1px); }
+  .m3-btn-tonal { background: var(--surface-high); color: var(--ink); border: 1px solid var(--outline-subtle); }
+  .m3-btn-tonal:hover { background: var(--surface-hover); transform: translateY(-1px); }
+
+  .hero-portrait {
+    border-radius: var(--radius-xl); overflow: hidden;
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    aspect-ratio: 3 / 4; max-height: 580px; width: 100%;
+    box-shadow: var(--shadow-2);
+  }
+  .hero-portrait img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center top; display: block;
+    transition: transform .7s var(--ease-decel);
+  }
+  .hero-portrait:hover img { transform: scale(1.025); }
+
+  /* Section 2: 4-Card Symmetric Gallery + Live2D Preview */
+  .section { padding: 52px 0; border-top: 1px solid var(--outline-subtle); }
+  .section-kicker {
+    font-size: 12px; font-weight: 600; color: var(--accent);
+    letter-spacing: .06em; text-transform: uppercase; margin-bottom: 6px;
+  }
+  .section h2 {
+    font-size: clamp(1.55rem, 2.6vw, 2.1rem); font-weight: 600;
+    letter-spacing: -0.02em; margin-bottom: 26px;
+  }
+  .exhibits-4 {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px;
+    margin-bottom: 36px;
+  }
+  .ex-card {
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-md); overflow: hidden;
+    display: flex; flex-direction: column; text-decoration: none; color: inherit;
+    transition: transform .3s var(--ease-decel), box-shadow .3s, border-color .2s;
+  }
+  .ex-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-3); border-color: var(--outline); }
+  .ex-thumb { aspect-ratio: 4 / 3; overflow: hidden; background: var(--surface-high); }
+  .ex-thumb img {
+    width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block;
+    transition: transform .6s var(--ease-decel);
+  }
+  .ex-card:hover .ex-thumb img { transform: scale(1.045); }
+  .ex-body { padding: 16px 18px 18px; display: flex; flex-direction: column; gap: 6px; flex: 1; }
+  .ex-num { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: .05em; }
+  .ex-body h3 { font-size: 16.5px; font-weight: 600; }
+  .ex-body p { font-size: 13px; color: var(--ink-2); line-height: 1.55; }
+
+  /* Embedded Live2D Lookbook Split */
+  .live2d-split {
+    display: grid; grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.05fr);
+    gap: 28px; align-items: stretch;
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 24px;
+  }
+  .live2d-stage {
+    border-radius: var(--radius-md); overflow: hidden;
+    background: #14161f; border: 1px solid var(--outline-subtle);
+    min-height: 440px; position: relative;
+  }
+  .live2d-stage iframe { width: 100%; height: 100%; min-height: 440px; border: 0; display: block; }
+  .live2d-info { display: flex; flex-direction: column; justify-content: center; gap: 14px; padding: 8px 6px; }
+  .live2d-info h3 { font-size: 22px; font-weight: 600; letter-spacing: -0.02em; }
+  .live2d-info p { font-size: 14.5px; color: var(--ink-2); line-height: 1.7; }
+  .notes-list { list-style: none; display: grid; gap: 10px; margin: 4px 0 8px; }
+  .notes-list li {
+    font-size: 13.8px; color: var(--ink); background: var(--bg);
+    border: 1px solid var(--outline-subtle); border-radius: var(--radius-sm);
+    padding: 10px 14px;
+  }
+
+  /* Section 3: Bottom Full-Width Horizontal Audio 2.5D Poster & Merch Overview Card */
+  .feature-banner {
+    display: grid; grid-template-columns: 320px 1fr; gap: 32px; align-items: center;
+    background: var(--surface); border: 1px solid var(--outline-subtle);
+    border-radius: var(--radius-lg); padding: 26px;
+  }
+  .poster-video-box {
+    border-radius: var(--radius-md); overflow: hidden;
+    background: #10131d; border: 1px solid var(--outline-subtle);
+    box-shadow: var(--shadow-1);
+  }
+  .poster-video-box video { width: 100%; display: block; aspect-ratio: 3 / 4; object-fit: cover; }
+  .feature-copy { display: flex; flex-direction: column; gap: 14px; }
+  .feature-copy h3 { font-size: 24px; font-weight: 600; letter-spacing: -0.02em; }
+  .feature-copy p { font-size: 14.8px; color: var(--ink-2); line-height: 1.72; max-width: 580px; }
+
+  /* Lightbox Modal for Merch Overview */
+  .modal {
+    position: fixed; inset: 0; z-index: 200; background: rgba(20,22,28,.76);
+    display: none; align-items: center; justify-content: center; padding: 24px;
+  }
+  .modal.open { display: flex; }
+  .modal-card {
+    background: var(--bg); border-radius: var(--radius-lg);
+    max-width: 1100px; max-height: 90vh; width: 100%; overflow: auto; padding: 20px;
+    box-shadow: var(--shadow-3);
+  }
+  .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+  .modal-card img { width: 100%; border-radius: var(--radius-sm); display: block; }
+
+  footer {
+    border-top: 1px solid var(--outline-subtle);
+    padding: 32px 24px 44px; max-width: 1240px; margin: 0 auto;
+    display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px;
+    font-size: 13.5px; color: var(--ink-3);
+  }
+  footer a { color: var(--accent); text-decoration: none; font-weight: 500; }
+
+  @media (max-width: 1024px) {
+    .exhibits-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .live2d-split { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 820px) {
+    .issue-hero { grid-template-columns: 1fr; gap: 28px; }
+    .feature-banner { grid-template-columns: 1fr; }
+    .crumb { display: none; }
+  }
+  @media (max-width: 540px) {
+    .exhibits-4 { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="scroll-progress" id="scroll-progress"></div>
+
+<header class="topbar">
+  <div class="topbar-inner">
+    <div class="topbar-left">
+      <a class="back-pill" href="../index.html">← 返回首页总览</a>
+      <span class="crumb">Gemini 娘 Atelier / <strong>Vol. 03 雾都星辉侦探录</strong></span>
+    </div>
+    <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">◐</button>
+  </div>
+</header>
+
+<main>
+  <!-- Section 1: Editorial Hero -->
+  <section class="issue-hero">
+    <div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <span class="tonal-chip chip-accent">VOL. 03 · 2026-12-13</span>
+        <span class="tonal-chip chip-green">读者点单翻牌 · 侦探先生</span>
+        <span class="tonal-chip chip-neutral">MYSTERY EDITORIAL</span>
+      </div>
+      <h1>雾都星辉侦探录：<br />福尔摩斯猫娘与苹果糖失踪案</h1>
+      <p class="issue-lead">
+        应读者「侦探先生」来信委托，本期 Gemini 娘换上经典英伦驼棕格纹福尔摩斯短斗篷与星芒领结，手执复古黄铜放大镜步入十二月的贝克街雾夜，顺手破解全网热议的「初雪苹果糖离奇失踪案」。
+      </p>
+      <div class="quote-note">
+        「侦探先生的委托信本喵已经拆封啦喵！换上福尔摩斯格子斗篷、拿起星芒放大镜，今晚的雾都苹果糖失踪案，真相永远只有一个，那就是本喵最可爱喵！」
+      </div>
+      <div class="outfit-box">
+        <span>本期主题穿搭 · Baker Street Lookbook</span>
+        <p>英伦驼棕苏格兰格纹短款福尔摩斯斗篷外套（黄铜双排扣+荷叶边白衬衫领）+ 深海蓝金边领结与四角星胸针 + 高腰百褶格纹短裙配皮质腰带与黄铜放大镜腰链 + 深咖金边过膝袜与维多利亚绑带厚底短靴（延续蓝紫粉渐变大卷发、猫耳猫尾与左粉右金异色瞳）。</p>
+      </div>
+      <div class="cta-row">
+        <a class="m3-btn m3-btn-primary" href="../parallax-vol03.html">进入雾都滚屏特辑 →</a>
+        <a class="m3-btn m3-btn-tonal" href="../live2d-vol03.html?v=20261213-3">全屏互动 Live2D ↗</a>
+        <button class="m3-btn m3-btn-tonal" id="play-voice-btn" type="button">🔊 播放本期语音</button>
+      </div>
+      <audio id="issue-voice" src="../assets/vol03/voice.mp3?v=20261213-3" preload="metadata"></audio>
+    </div>
+
+    <div class="hero-portrait">
+      <img src="../assets/vol03/cover-portrait.webp?v=20261213-3" alt="Vol. 03 雾都星辉侦探录 竖版主视觉封面" />
+    </div>
+  </section>
+
+  <!-- Section 2: 4-Card Symmetric Gallery + Interactive Live2D Preview -->
+  <section class="section">
+    <div class="section-kicker">ISSUE HIGHLIGHTS · 本期策展导览</div>
+    <h2>四大主题展品一览</h2>
+
+    <div class="exhibits-4">
+      <a class="ex-card" href="../parallax-vol03.html">
+        <div class="ex-thumb">
+          <img src="../assets/vol03/cover.webp?v=20261213-3" alt="雾都滚屏特辑" />
+        </div>
+        <div class="ex-body">
+          <span class="ex-num">01 · EDITORIAL STORY</span>
+          <h3>雾都滚屏特辑</h3>
+          <p>伴随原创维多利亚拨弦与单簧管轻推理配乐，漫步贝克街煤气灯与 221B 暖炉书房。</p>
+        </div>
+      </a>
+
+      <a class="ex-card" href="../live2d-vol03.html?v=20261213-3">
+        <div class="ex-thumb">
+          <img src="../assets/vol03/live2d-poster.webp?v=20261213-3" alt="雾都侦探 Live2D" />
+        </div>
+        <div class="ex-body">
+          <span class="ex-num">02 · INTERACTIVE AVATAR</span>
+          <h3>雾都星辉侦探 Live2D</h3>
+          <p>支持视线跟随、表情动作切换、发丝微风摆动与本期猫娘真声语音互动。</p>
+        </div>
+      </a>
+
+      <a class="ex-card" href="#poster-showcase">
+        <div class="ex-thumb">
+          <img src="../assets/vol03/cover-portrait.webp?v=20261213-3" alt="有声动态封面" />
+        </div>
+        <div class="ex-body">
+          <span class="ex-num">03 · MOTION COVER</span>
+          <h3>有声杂志动态封面</h3>
+          <p>金框刊头与贝克街雾夜灯火交错，内嵌本期专属侦探主题轻快配乐。</p>
+        </div>
+      </a>
+
+      <a class="ex-card" href="#poster-showcase">
+        <div class="ex-thumb">
+          <img src="../assets/vol03/ecom-overview.webp?v=20261213-3" alt="贝克街星辉限定周边" />
+        </div>
+        <div class="ex-body">
+          <span class="ex-num">04 · CAPSULE COLLECTION</span>
+          <h3>「贝克街星辉」周边</h3>
+          <p>星芒雕花黄铜放大镜、猫耳怀表、烫金侦探手账与焦糖苹果糖挂件三件套。</p>
+        </div>
+      </a>
+    </div>
+
+    <div class="live2d-split">
+      <div class="live2d-stage">
+        <iframe src="../live2d-vol03.html?embed=1&v=20261213-3" title="Gemini 娘 雾都星辉侦探 Live2D 互动预览" loading="lazy"></iframe>
+      </div>
+      <div class="live2d-info">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tonal-chip chip-accent">INTERACTIVE LOOKBOOK</span>
+          <span class="tonal-chip chip-neutral">实时互动看板</span>
+        </div>
+        <h3>贝克街 221B · 实时互动预览</h3>
+        <p>在完整保留 Gemini 娘标志性的蓝紫冰蓝粉紫渐变大卷发、双丸子头四角星发饰与左粉右金异色瞳的基础上，将造型切换为利落精致的维多利亚福尔摩斯格纹侦探装。</p>
+        <ul class="notes-list">
+          <li><strong>视线互动：</strong>移动鼠标即可吸引侦探猫猫注视与轻巧歪头跟随。</li>
+          <li><strong>语音播报：</strong>点击看板或上方按钮，即可收听本期福尔摩斯翻牌语音。</li>
+          <li><strong>衣橱联动：</strong>已同步收录进首页换装列表，可与赛博创刊、雪绒绯云随时切换。</li>
+        </ul>
+        <div class="cta-row">
+          <a class="m3-btn m3-btn-primary" href="../live2d-vol03.html?v=20261213-3">打开全屏互动看板 ↗</a>
+          <a class="m3-btn m3-btn-tonal" href="../index.html">回首页切换三套穿搭</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: Bottom Full-Width Horizontal Audio 2.5D Poster & Capsule Merch Card -->
+  <section class="section" id="poster-showcase">
+    <div class="section-kicker">MOTION COVER &amp; CAPSULE · 动态封面与限定周边</div>
+    <h2>有声杂志动态封面 &amp; 贝克街星辉胶囊</h2>
+
+    <div class="feature-banner">
+      <div class="poster-video-box">
+        <video src="../assets/vol03/poster-25d.mp4?v=20261213-3" poster="../assets/vol03/cover-portrait.webp?v=20261213-3" controls loop playsinline preload="metadata"></video>
+      </div>
+      <div class="feature-copy">
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <span class="tonal-chip chip-accent">ATELIER VOL. 03 · 有声动态封面</span>
+          <span class="tonal-chip chip-yellow">BAKER ST. STARLIGHT 胶囊</span>
+        </div>
+        <h3>雾都星辉动态封面 &amp; 贝克街侦探限定套组</h3>
+        <p>金色刊头藏于猫耳后方的立体景深杂志封面，混入本期 120 BPM 维多利亚拨弦与单簧管侦探主题副歌；同期推出「贝克街星辉」三件套周边——复古黄铜星芒放大镜、猫耳表冠镂空怀表、以及呼应近期全网热梗的焦糖苹果糖钥匙扣与皮质星芒手账。</p>
+        <div class="cta-row">
+          <button class="m3-btn m3-btn-primary" type="button" id="open-ecom-modal">展开本期周边全套商拍总览图 ↗</button>
+          <a class="m3-btn m3-btn-tonal" href="../parallax-vol03.html">进入雾都滚屏特辑 →</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<div class="modal" id="ecom-modal" role="dialog" aria-modal="true" aria-label="贝克街星辉周边全套商拍总览">
+  <div class="modal-card">
+    <div class="modal-head">
+      <strong>BAKER ST. STARLIGHT · 雾都星辉侦探限定周边总览</strong>
+      <button class="icon-btn" id="close-ecom-modal" type="button" aria-label="关闭弹窗">✕</button>
+    </div>
+    <img src="../assets/vol03/ecom-overview.webp?v=20261213-3" alt="贝克街星辉侦探限定周边全套商拍总览" />
+  </div>
+</div>
+
+<footer>
+  <span>Vol. 03 · 雾都星辉侦探录（2026-12-13 · 读者来信翻牌特辑）</span>
+  <div style="display:flex; gap:18px; flex-wrap:wrap;">
+    <a href="../index.html">← 返回主题总览首页</a>
+    <a href="../parallax-vol03.html">Vol. 03 滚屏特辑</a>
+    <a href="../live2d-vol03.html?v=20261213-3">Vol. 03 Live2D</a>
+  </div>
+</footer>
+
+<script>
+const progressEl = document.getElementById("scroll-progress");
+window.addEventListener("scroll", () => {
+  const max = document.documentElement.scrollHeight - window.innerHeight;
+  progressEl.style.width = (max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0) + "%";
+}, { passive: true });
+
+const themeBtn = document.getElementById("theme-toggle");
+function applyTheme(t) {
+  document.documentElement.setAttribute("data-theme", t);
+  localStorage.setItem("gemini-atelier-theme", t);
+}
+const saved = localStorage.getItem("gemini-atelier-theme");
+if (saved === "dark" || saved === "light") applyTheme(saved);
+themeBtn.addEventListener("click", () => applyTheme((document.documentElement.getAttribute("data-theme") || "light") === "light" ? "dark" : "light"));
+
+const voiceAudio = document.getElementById("issue-voice");
+const voiceBtn = document.getElementById("play-voice-btn");
+voiceBtn.addEventListener("click", () => {
+  if (voiceAudio.paused) {
+    voiceAudio.currentTime = 0;
+    voiceAudio.play().catch(() => {});
+    voiceBtn.textContent = "⏹ 停止语音";
+  } else {
+    voiceAudio.pause();
+    voiceBtn.textContent = "🔊 播放本期语音";
+  }
+});
+voiceAudio.addEventListener("ended", () => { voiceBtn.textContent = "🔊 播放本期语音"; });
+
+const modal = document.getElementById("ecom-modal");
+document.getElementById("open-ecom-modal").addEventListener("click", () => modal.classList.add("open"));
+document.getElementById("close-ecom-modal").addEventListener("click", () => modal.classList.remove("open"));
+modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+document.addEventListener("keydown", (e) => { if (e.key === "Escape") modal.classList.remove("open"); });
+</script>
+</body>
+</html>

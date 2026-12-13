@@ -611,6 +611,11 @@
   }
   .hero-25d-bubble.show { opacity: 1; transform: translateY(0); }
 
+
+  .hero-live-poster { object-position: center 6% !important; padding-bottom: 64px; box-sizing: border-box; background: var(--surface-dim); }
+  .hero-live-dock { flex-wrap: nowrap !important; gap: 5px !important; padding: 8px 10px !important; align-items: center; }
+  .hero-live-dock > div { flex-wrap: nowrap !important; gap: 5px !important; }
+  .hero-live-dock .live-pill-btn { white-space: nowrap; padding: 6px 9px !important; font-size: 12px !important; }
 </style>
 </head>
 <body>
@@ -626,10 +631,11 @@
     </a>
     <nav class="nav-links" aria-label="主导航" style="flex-wrap:nowrap; white-space:nowrap;">
       <a href="#volumes">主题期刊</a>
+      <a href="themes/vol-03-baker-street.html">Vol. 03 雾都侦探</a>
       <a href="themes/vol-02-snow-crimson.html">Vol. 02 雪绒绯云</a>
-      <a href="themes/cyber-issue-01.html">Vol. 01 赛博创刊号</a>
-      <a href="live2d.html">Live2D 看板</a>
-      <a href="#mailbox">猫猫信箱</a>
+      <a href="themes/cyber-issue-01.html">Vol. 01 赛博创刊</a>
+      <a href="live2d-vol03.html?v=20261213-3">Live2D</a>
+      <a href="#mailbox">信箱</a>
     </nav>
     <button class="icon-btn" id="theme-toggle" type="button" aria-label="切换明暗主题" title="切换明暗主题">
       <svg id="theme-icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -652,11 +658,11 @@
         <span class="accent">主题内容宇宙</span>
       </h1>
       <p class="hero-lead">
-        这里是本喵与 AI 子代理编辑部的总入口。这里按题材分类收录本喵的全部主题企划——从时尚杂志、二次元游戏到国风日常与全网热梗，每换一个主题都会搭配专属新穿搭，点封面即可直达对应展馆。
+        这里是本喵与 猫猫编辑部的总入口。这里按题材分类收录本喵的全部主题企划——从时尚杂志、二次元游戏到国风日常与全网热梗，每换一个主题都会搭配专属新穿搭，点封面即可直达对应展馆。
       </p>
       <div class="cta-row">
-        <a class="m3-btn m3-btn-primary ripple-target" href="themes/cyber-issue-01.html">
-          <span>进入 Vol. 01 赛博创刊号</span>
+        <a class="m3-btn m3-btn-primary ripple-target" href="themes/vol-03-baker-street.html">
+          <span>进入 Vol. 03 雾都侦探录</span>
           <span class="arrow">→</span>
         </a>
         <a class="m3-btn m3-btn-tonal ripple-target" href="#volumes">
@@ -669,25 +675,25 @@
     <div class="hero-live-wrap reveal" id="hero-frame" style="transition-delay:0.08s;">
       <div class="hero-live-badge" id="hero-live-badge">
         <span class="live-dot"></span>
-        <span id="hero-badge-text">Live2D 活体看板 · Vol. 01 赛博机车</span>
+        <span id="hero-badge-text">Live2D 活体看板 · Vol. 03 雾都侦探</span>
       </div>
-      <img src="assets/hero-portrait.webp" alt="Gemini 娘看板预览" class="hero-live-poster" id="hero-live-poster" decoding="async" />
+      <img src="assets/vol03/live2d-poster.webp?v=20261213-3" alt="Gemini 娘看板预览" class="hero-live-poster" id="hero-live-poster" decoding="async" />
       <iframe
         id="hero-live2d"
         class="hero-live-iframe"
-        src="live2d.html?embed=1&v=20261213-2&theme=light"
+        src="live2d.html?embed=1&v=20261213-3&theme=light"
         title="Gemini 娘 Live2D 互动看板"
         loading="eager"
       ></iframe>
-      <video id="hero-25d-video" class="hero-25d-video" muted loop playsinline preload="none" poster="assets/vol02/cover.webp?v=20261213-2"></video>
+      <video id="hero-25d-video" class="hero-25d-video" muted loop playsinline preload="none" poster="assets/vol02/cover.webp?v=20261213-3"></video>
       <div class="hero-25d-bubble" id="hero-25d-bubble"></div>
       <div class="hero-live-dock">
         <div style="display:flex; gap:6px; flex-wrap:wrap;">
           <button type="button" class="live-pill-btn primary" id="hero-speak-btn">🔊 戳猫猫说话</button>
-          <button type="button" class="live-pill-btn" id="hero-switch-btn" title="切换首页看板穿搭">👗 换穿搭 (1/2)</button>
+          <button type="button" class="live-pill-btn" id="hero-switch-btn" title="切换首页看板穿搭">👗 换穿搭 (1/3)</button>
           <button type="button" class="live-pill-btn" id="hero-letter-btn">✉️ 写信</button>
         </div>
-        <a class="live-pill-btn" id="hero-full-link" href="live2d.html">全屏 ↗</a>
+        <a class="live-pill-btn" id="hero-full-link" href="live2d-vol03.html?v=20261213-3">全屏 ↗</a>
       </div>
     </div>
   </section>
@@ -709,15 +715,37 @@
 
     <div class="themes-grid" id="themes-grid">
       <!-- Featured Vol. 02 Dedicated Exhibition Card -->
-      <a class="theme-card reveal" href="themes/vol-02-snow-crimson.html" data-category="时尚杂志">
+      <a class="theme-card reveal" href="themes/vol-03-baker-street.html" data-category="侦探推理">
         <div class="theme-cover">
-          <img loading="lazy" decoding="async" src="assets/vol02/cover.webp?v=20261213-2" alt="Vol. 02 雪绒绯云新中式暖冬志封面" />
-          <span class="theme-vol-badge">Vol. 02 · 2026-12-12</span>
+          <img loading="lazy" decoding="async" src="assets/vol03/cover.webp?v=20261213-3" alt="Vol. 03 雾都星辉侦探录封面" />
+          <span class="theme-vol-badge">Vol. 03 · 2026-12-13</span>
         </div>
         <div class="theme-body">
           <div>
             <div class="chips-row">
               <span class="tonal-chip chip-green">最新一期</span>
+              <span class="tonal-chip chip-blue">侦探推理</span>
+              <span class="tonal-chip chip-neutral">读者翻牌特辑</span>
+              <span class="tonal-chip chip-neutral">福尔摩斯格纹斗篷</span>
+            </div>
+            <h3>雾都星辉侦探录：福尔摩斯猫娘与苹果糖失踪案</h3>
+            <p>翻牌读者「侦探先生」来信委托：收录雾都滚屏特辑、福尔摩斯 Live2D 看板、有声杂志动态封面与「贝克街星辉」限定周边。</p>
+          </div>
+          <div class="theme-footer">
+            <span>进入 Vol. 03 侦探专题馆</span>
+            <span class="arrow">→</span>
+          </div>
+        </div>
+      </a>
+
+      <a class="theme-card reveal" href="themes/vol-02-snow-crimson.html" data-category="时尚杂志">
+        <div class="theme-cover">
+          <img loading="lazy" decoding="async" src="assets/vol02/cover.webp?v=20261213-3" alt="Vol. 02 雪绒绯云新中式暖冬志封面" />
+          <span class="theme-vol-badge">Vol. 02 · 2026-12-12</span>
+        </div>
+        <div class="theme-body">
+          <div>
+            <div class="chips-row">
               <span class="tonal-chip chip-blue">时尚杂志</span>
               <span class="tonal-chip chip-neutral">主题特刊</span>
               <span class="tonal-chip chip-neutral">雪绒绯云新中式</span>
@@ -746,7 +774,7 @@
               <span class="tonal-chip chip-neutral">电焊赛博机车穿搭</span>
             </div>
             <h3>赛博创刊号：元素周期表战神降临</h3>
-            <p>收录 2.5D 滚屏官网（带 BGM）、Live2D 互动看板、60fps 时代杂志动态封面与星辉限定赛博护目镜胶囊商拍。</p>
+            <p>收录 立体景深滚屏特辑（带 BGM）、Live2D 互动看板、丝滑 时代杂志动态封面与星辉限定赛博护目镜胶囊商拍。</p>
           </div>
           <div class="theme-footer">
             <span>进入 Vol. 01 专题馆</span>
@@ -806,7 +834,7 @@
         <p id="modal-drop"></p>
       </div>
       <div class="modal-box">
-        <span>子代理编辑部纪要 · Subagent Notes</span>
+        <span>编辑部手记 · Editorial Notes</span>
         <p id="modal-notes"></p>
       </div>
     </div>
@@ -859,11 +887,12 @@
 <footer>
   <span>Gemini 娘 2026 Atelier · 每日北京时间 20:00 自动更新</span>
   <div style="display:flex; gap:18px; flex-wrap:wrap;">
+    <a href="themes/vol-03-baker-street.html">Vol. 03 雾都侦探</a>
     <a href="themes/vol-02-snow-crimson.html">Vol. 02 雪绒绯云</a>
     <a href="themes/cyber-issue-01.html">Vol. 01 赛博创刊号</a>
-    <a href="live2d.html">Live2D 看板</a>
+    <a href="live2d-vol03.html?v=20261213-3">Live2D 看板</a>
+    <a href="parallax-vol03.html">Vol. 03 滚屏特辑</a>
     <a href="parallax-vol02.html">Vol. 02 滚屏特辑</a>
-    <a href="parallax.html">Vol. 01 滚屏特辑</a>
   </div>
 </footer>
 
@@ -1064,12 +1093,13 @@ function appendCloudThemes(items) {
   buildCategoryFilters();
 }
 
-const PRESET_CATEGORIES = ["全部主题", "时尚杂志", "热梗企划", "国风民俗", "二次元游戏", "日常轻生活"];
+const PRESET_CATEGORIES = ["全部主题", "侦探推理", "时尚杂志", "热梗企划", "国风民俗", "二次元游戏", "日常轻生活"];
 let activeCategory = "全部主题";
 
 function normalizeCat(raw) {
   const s = String(raw || "").trim();
   if (!s) return "热梗企划";
+  if (s.includes("侦探") || s.includes("推理") || s.includes("福尔摩斯")) return "侦探推理";
   if (s.includes("时尚") || s.includes("杂志") || s.includes("穿搭")) return "时尚杂志";
   if (s.includes("国风") || s.includes("节日") || s.includes("民俗") || s.includes("传统")) return "国风民俗";
   if (s.includes("游戏") || s.includes("二次元") || s.includes("动漫") || s.includes("谷子")) return "二次元游戏";
@@ -1140,13 +1170,13 @@ fetch(SHEET_CSV_URL)
 // ---- Hero Wardrobe Switcher (Live2D + 2.5D Motion Posters) ----
 const HERO_WARDROBE = [
   {
-    id: "vol01-live2d",
-    label: "Vol. 01 赛博机车",
-    badge: "Live2D 活体看板 · Vol. 01 赛博机车",
+    id: "vol03-live2d",
+    label: "Vol. 03 雾都侦探",
+    badge: "Live2D 活体看板 · Vol. 03 雾都侦探",
     type: "live2d",
-    src: "live2d.html?embed=1&v=20261213-2",
-    poster: "assets/hero-portrait.webp",
-    fullHref: "live2d.html?v=20261213-2",
+    src: "live2d-vol03.html?embed=1&v=20261213-3",
+    poster: "assets/vol03/live2d-poster.webp?v=20261213-3",
+    fullHref: "live2d-vol03.html?v=20261213-3",
     fullLabel: "全屏 ↗"
   },
   {
@@ -1154,9 +1184,19 @@ const HERO_WARDROBE = [
     label: "Vol. 02 雪绒绯云",
     badge: "Live2D 活体看板 · Vol. 02 雪绒绯云",
     type: "live2d",
-    src: "live2d-vol02.html?embed=1&v=20261213-2",
-    poster: "assets/vol02/live2d-poster.webp?v=20261213-2",
-    fullHref: "live2d-vol02.html?v=20261213-2",
+    src: "live2d-vol02.html?embed=1&v=20261213-3",
+    poster: "assets/vol02/live2d-poster.webp?v=20261213-3",
+    fullHref: "live2d-vol02.html?v=20261213-3",
+    fullLabel: "全屏 ↗"
+  },
+  {
+    id: "vol01-live2d",
+    label: "Vol. 01 赛博机车",
+    badge: "Live2D 活体看板 · Vol. 01 赛博机车",
+    type: "live2d",
+    src: "live2d.html?embed=1&v=20261213-3",
+    poster: "assets/hero-portrait.webp",
+    fullHref: "live2d.html?v=20261213-3",
     fullLabel: "全屏 ↗"
   }
 ];
