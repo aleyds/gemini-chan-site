@@ -3,30 +3,11 @@
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
   "deploy_mode": "overlay_merge",
-  "version": "2026.12.13-vol03-baker-street",
+  "version": "2026.12.13-vol03-dedupe-fix",
   "date": "2026-12-13",
-  "zip_filename": "vol-03-baker-street-2026-12-13.zip",
-  "theme_title": "Vol. 03 · 雾都星辉侦探录：福尔摩斯猫娘与初雪苹果糖失踪案",
-  "adopted_letter_id": "LTR-002",
-  "adopted_sender": "侦探先生",
-  "cache_stamp": "20261213-3",
-  "commit_message": "feat(vol03): publish Vol.03 Baker Street Detective issue & adopt LTR-002 (4/4 QA PASS)",
+  "zip_filename": "vol-03-dedupe-fix-2026-12-13.zip",
+  "commit_message": "fix(index): dynamically deduplicate cloud themes via staticDates instead of hardcoded dates",
   "added_or_updated_files": [
-    "assets/vol03/cover-portrait.webp",
-    "assets/vol03/cover.webp",
-    "assets/vol03/ecom-overview.webp",
-    "assets/vol03/live2d-poster.webp",
-    "assets/vol03/parallax/bgm-vol03.mp3",
-    "assets/vol03/parallax/s1-mid.webp",
-    "assets/vol03/parallax/s1-scene.webp",
-    "assets/vol03/parallax/s2-mid.webp",
-    "assets/vol03/parallax/s2-scene.webp",
-    "assets/vol03/poster-25d.mp4",
-    "assets/vol03/voice.mp3",
-    "index.html",
-    "live2d-vol03.html",
-    "parallax-vol03.html",
-    "themes/vol-03-baker-street.html"
-  ],
-  "qa_verdict": "4/4 UNANIMOUS PASS (Art Style, Live2D/Cutout Forensics, Dual-Viewport Frontend, Red Team Judge)"
+    "index.html"
+  ]
 }

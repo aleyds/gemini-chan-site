@@ -1015,13 +1015,16 @@ function escapeHTML(str) {
 
 function appendCloudThemes(items) {
   const grid = document.getElementById("themes-grid");
-  // Skip the inaugural 2026-12-11 row since Vol. 01 already has its dedicated full page card
+  // Dynamically deduplicate against all static theme cards already present in #themes-grid
   const staticDates = new Set(
     Array.from(document.querySelectorAll("#themes-grid .theme-vol-badge"))
       .map((el) => (el.textContent.match(/\d{4}-\d{2}-\d{2}/) || [""])[0])
       .filter(Boolean)
   );
-  const extra = items.filter((it) => !staticDates.has((it.Date || "").trim())).reverse();
+  const extra = items.filter((it) => {
+    const d = String(it.Date || "").trim();
+    return d && !staticDates.has(d);
+  }).reverse();
 
   extra.forEach((it, idx) => {
     const volNum = String(items.length - idx).padStart(2, "0");
@@ -1063,7 +1066,7 @@ function appendCloudThemes(items) {
   });
 
   // Always show a clean upcoming slot card so visitors see how future themes land here
-  const nextNum = String(items.length + 1).padStart(2, "0");
+  const nextNum = String(Math.max(items.length, staticDates.size) + 1).padStart(2, "0");
   const upcoming = document.createElement("div");
   upcoming.className = "theme-card upcoming reveal in";
   upcoming.innerHTML = `
