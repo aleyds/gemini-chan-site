@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Vol. 05 · 莓果手搓志 | 滚屏互动特辑</title>
+<link rel="preload" as="audio" href="assets/vol05/parallax/bgm-vol05.mp3?v=20261215-1" fetchpriority="high" />
+<style>
+  :root {
+    --obsidian: #0d1018;
+    --gold: #9ec5e8;
+    --cream: #f7f3e9;
+    --muted: rgba(247, 243, 233, 0.78);
+    --ease: cubic-bezier(0.05, 0.7, 0.1, 1.0);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    background: var(--obsidian); color: var(--cream);
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+    overflow-x: hidden; line-height: 1.65;
+  }
+
+  /* Instant-Visible BGM Toggle (Top of Body) */
+  #bgm-toggle {
+    position: fixed; right: 22px; bottom: 22px; z-index: 10000;
+    display: inline-flex; align-items: center; gap: 8px;
+    height: 42px; padding: 0 18px; border-radius: 9999px;
+    background: rgba(16, 20, 30, 0.90); color: var(--gold);
+    border: 1px solid rgba(158, 197, 232, 0.45);
+    font-size: 13.5px; font-weight: 500; cursor: pointer;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+    transition: transform .2s var(--ease), background-color .2s;
+  }
+  #bgm-toggle:hover { background: rgba(30, 36, 52, 0.96); transform: translateY(-1px); }
+
+  /* Always-Visible Back Dock at scroll=0 */
+  .back-dock {
+    position: fixed; left: 22px; bottom: 22px; z-index: 10000;
+    opacity: 1;
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 5px; border-radius: 9999px;
+    background: rgba(255, 255, 255, 0.94);
+    border: 1px solid rgba(32, 33, 36, 0.15);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.34);
+  }
+  .back-dock a {
+    display: inline-flex; align-items: center; height: 32px; padding: 0 12px;
+    border-radius: 9999px; text-decoration: none; font-size: 13px; font-weight: 500;
+    color: #202124; white-space: nowrap; transition: background-color .18s;
+  }
+  .back-dock a:hover { background: #e8eaed; }
+  .back-dock a.primary { background: #f7e4ee; color: #6d1b46; }
+  .back-dock a.primary:hover { background: #ecd8c2; }
+
+  /* Top Minimal Header */
+  .top-strip {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 80;
+    padding: 18px 28px; display: flex; justify-content: space-between; align-items: center;
+    pointer-events: none;
+  }
+  .top-tag {
+    pointer-events: auto;
+    font-size: 12px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+    color: var(--gold); background: rgba(13, 16, 24, 0.72);
+    border: 1px solid rgba(158, 197, 232, 0.32); padding: 6px 14px; border-radius: 9999px;
+  }
+  .act-dots {
+    pointer-events: auto; display: flex; gap: 8px;
+    background: rgba(13, 16, 24, 0.72); padding: 7px 12px; border-radius: 9999px;
+    border: 1px solid rgba(255,255,255,.12);
+  }
+  .act-dots a {
+    width: 8px; height: 8px; border-radius: 50%; background: rgba(255,255,255,.35);
+    display: block; transition: background-color .25s, transform .25s;
+  }
+  .act-dots a.active { background: var(--gold); transform: scale(1.3); }
+
+  /* Full-Viewport Editorial Acts with Strict Dual-Viewport Safe Zones (980px & 1440px) */
+  .act {
+    position: relative; width: 100%; min-height: 100vh;
+    overflow: hidden; display: flex; align-items: center;
+    border-bottom: 1px solid rgba(158, 197, 232, 0.14);
+  }
+  .act-bg {
+    position: absolute; inset: -4%; width: 108%; height: 108%;
+    object-fit: cover; object-position: center;
+    transform: translate3d(0, var(--py, 0px), 0) scale(1.03);
+    transition: transform .12s linear;
+    filter: brightness(0.76) contrast(1.04);
+    z-index: 1;
+  }
+  /* Soft Editorial Left Protective Gradient (Zero Cheap Box!) */
+  .act-scrim {
+    position: absolute; inset: 0; z-index: 2; pointer-events: none;
+    background: linear-gradient(
+      90deg,
+      rgba(10, 12, 20, 0.90) 0%,
+      rgba(10, 12, 20, 0.78) 36%,
+      rgba(10, 12, 20, 0.35) 54%,
+      rgba(10, 12, 20, 0.08) 78%,
+      rgba(10, 12, 20, 0.25) 100%
+    );
+  }
+
+  /* Strict Left Copy Safe Zone: 0% - 44% */
+  .act-copy {
+    position: relative; z-index: 5;
+    margin-left: 5%; width: 39%; max-width: 520px; min-width: 320px;
+    padding: 88px 0 96px;
+  }
+  .act-kicker {
+    font-size: 12px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+    color: var(--gold); margin-bottom: 14px;
+  }
+  .act-copy h1, .act-copy h2 {
+    font-size: clamp(2rem, 3.6vw, 3.25rem); font-weight: 600; line-height: 1.16;
+    letter-spacing: -0.02em; margin-bottom: 18px;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.55);
+  }
+  .act-copy p {
+    font-size: clamp(0.95rem, 1.15vw, 1.08rem); color: var(--muted);
+    line-height: 1.8; margin-bottom: 22px;
+    text-shadow: 0 1px 10px rgba(0, 0, 0, 0.65);
+  }
+  .act-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 24px; }
+  .act-pills span {
+    font-size: 12.5px; color: var(--gold);
+    background: rgba(158, 197, 232, 0.14); border: 1px solid rgba(158, 197, 232, 0.34);
+    padding: 5px 12px; border-radius: 9999px;
+  }
+  .act-cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .act-btn {
+    display: inline-flex; align-items: center; gap: 8px; height: 42px; padding: 0 20px;
+    border-radius: 9999px; font-size: 14px; font-weight: 500; text-decoration: none;
+    transition: transform .2s var(--ease), background-color .2s;
+  }
+  .act-btn.gold { background: var(--gold); color: #0d1b2a; }
+  .act-btn.gold:hover { background: #f2d291; transform: translateY(-1px); }
+  .act-btn.ghost {
+    background: rgba(255,255,255,.10); color: var(--cream);
+    border: 1px solid rgba(255,255,255,.28);
+  }
+  .act-btn.ghost:hover { background: rgba(255,255,255,.18); transform: translateY(-1px); }
+
+  /* Strict Right Subject Safe Zone: 48% - 96% (Zero Face/Ear/Arm Clipping at 980px & 1440px) */
+  .act-visual {
+    position: absolute; z-index: 4;
+    left: 48%; right: 4%; top: 6%; bottom: 6%;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .act-char {
+    max-width: 100%; max-height: 100%; width: auto; height: auto;
+    object-fit: contain;
+    filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.55));
+    transform: translate3d(0, var(--cy, 0px), 0);
+    transition: transform .15s linear;
+  }
+  .act-frame-card {
+    max-width: 96%; max-height: 82%; width: auto; height: auto;
+    object-fit: contain;
+    border-radius: 22px;
+    border: 1.5px solid rgba(158, 197, 232, 0.45);
+    box-shadow: 0 22px 48px rgba(0, 0, 0, 0.62);
+    pointer-events: auto;
+  }
+
+  @media (max-width: 820px) {
+    .act { flex-direction: column; justify-content: flex-start; padding-top: 72px; }
+    .act-copy { margin: 0 auto; width: 90%; min-width: 0; padding: 16px 0 24px; }
+    .act-visual { position: relative; left: auto; right: auto; top: auto; bottom: auto; width: 90%; height: 54vh; margin: 0 auto 84px; }
+  }
+</style>
+</head>
+<body>
+<button id="bgm-toggle" type="button" aria-label="播放或暂停莓果手搓暖冬配乐">♫ 暖冬配乐 · 点击播放</button>
+<audio id="bgm-audio" src="assets/vol05/parallax/bgm-vol05.mp3?v=20261215-1" loop preload="auto"></audio>
+
+<nav class="back-dock" aria-label="返回导航">
+  <a class="primary" href="themes/vol-05-berry-atelier.html">← 返回莓果手搓特辑</a>
+  <a href="index.html">总览首页</a>
+</nav>
+
+<div class="top-strip">
+  <div class="top-tag">GEMINI 娘 · VOL. 05 · BERRY ATELIER</div>
+  <div class="act-dots" aria-label="章节导航">
+    <a href="#act-1" class="active" title="第一幕 · 莓果雪夜甜品屋"></a>
+    <a href="#act-2" title="第二幕 · 老艺术家手搓沙龙"></a>
+    <a href="#act-3" title="第三幕 · 莓果手搓礼盒三件套"></a>
+    <a href="#act-4" title="终幕 · 爱你老己"></a>
+  </div>
+</div>
+
+<!-- Act 1: Frost Metropolis Street Walk -->
+<section class="act" id="act-1">
+  <img class="act-bg" src="assets/vol05/parallax/s1-scene.webp?v=20261215-1" alt="冬日巴黎莓果紫丝绒甜品屋雪夜街景背景" />
+  <div class="act-scrim"></div>
+  <div class="act-copy">
+    <div class="act-kicker">VOL. 05 · URBAN WINTER · 2026</div>
+    <h1>莓果手搓志</h1>
+    <p>细雪飘过十二月的巴黎风情甜品屋，暖黄橱窗与莓果紫丝绒雨棚映出温柔冬夜。Gemini 娘换上 2026 最火的莓果紫丝绒小香风短外套与奶油薄纱荷叶领，带着「爱你老己」的松弛笑意步入冬日沙龙。</p>
+    <div class="act-pills">
+      <span>✦ 莓果紫丝绒小香风</span>
+      <span>✦ 蓝紫粉渐变卷发 · 左粉右金异瞳</span>
+    </div>
+  </div>
+  <div class="act-visual">
+    <img class="act-char" src="assets/vol05/parallax/s1-mid.webp?v=20261215-1" alt="Gemini 娘 莓果紫丝绒日常高定造型" />
+  </div>
+</section>
+
+<!-- Act 2: Berry Atelier Craft Salon -->
+<section class="act" id="act-2">
+  <img class="act-bg" src="assets/vol05/parallax/s2-scene.webp?v=20261215-1" alt="冬日暖光丝绒手作茶歇沙龙背景" />
+  <div class="act-scrim"></div>
+  <div class="act-copy">
+    <div class="act-kicker">CHAPTER 01 · 莓果手搓沙龙</div>
+    <h2>没有 AI 的年代，<br />老艺术家努力手搓！</h2>
+    <p>在丝绒暖光的手作沙龙里，热茶与奶油香气漫过针线桌。顺着年底爆火的「没有 AI 的年代老艺术家努力手搓」热梗，Gemini 娘托起亲手缝制的四角星芒吧唧胸针与莓果丝绒束口袋，把精致仪式感一点一滴手搓进日常。</p>
+    <div class="act-pills">
+      <span>✦ 手搓柔粉缎带星芒吧唧</span>
+      <span>✦ 莓果紫丝绒猫耳束口袋</span>
+    </div>
+  </div>
+  <div class="act-visual">
+    <img class="act-char" src="assets/vol05/parallax/s2-mid.webp?v=20261215-1" alt="Gemini 娘 展示手搓星芒吧唧与丝绒束口袋造型" />
+  </div>
+</section>
+
+<!-- Act 3: Berry Atelier Capsule Collection -->
+<section class="act" id="act-3">
+  <img class="act-bg" src="assets/vol05/parallax/s2-scene.webp?v=20261215-1" alt="冬日丝绒手作沙龙周边展示背景" />
+  <div class="act-scrim"></div>
+  <div class="act-copy">
+    <div class="act-kicker">CHAPTER 02 · CAPSULE COLLECTION</div>
+    <h2>「莓果手搓礼盒」<br />暖冬限定三件套</h2>
+    <p>把「爱你老己」的冬日仪式感装进一只礼盒：莓果紫丝绒猫耳刺绣零钱包、复古柔粉缎带手工星芒吧唧胸针，以及带奶油猫耳硅胶盖的莓果陶瓷热饮马克杯。</p>
+    <div class="act-pills">
+      <span>✦ 丝绒猫耳刺绣零钱包</span>
+      <span>✦ 手搓星芒吧唧 &amp; 猫耳马克杯</span>
+    </div>
+  </div>
+  <div class="act-visual">
+    <img class="act-frame-card" src="assets/vol05/ecom-overview.webp?v=20261215-1" alt="莓果手搓礼盒限定周边全套商拍总览" />
+  </div>
+</section>
+
+<!-- Act 4: Finale -->
+<section class="act" id="act-4">
+  <img class="act-bg" src="assets/vol05/parallax/s1-scene.webp?v=20261215-1" alt="冬日甜品屋雪夜终章背景" />
+  <div class="act-scrim"></div>
+  <div class="act-copy">
+    <div class="act-kicker">FINALE · 日常高定，爱你老己</div>
+    <h2>冬夜微甜，<br />记得好好「爱你老己」</h2>
+    <p>走出飘雪的莓果甜品屋，这场关于「日常高定与爱你老己」的暖冬特辑告一段落。去和换上莓果紫丝绒的 Gemini 娘实时听听三条独立真声语音，或回专题馆继续翻阅有声动态封面吧。</p>
+    <div class="act-cta">
+      <a class="act-btn gold" href="live2d-vol05.html?v=20261215-1">✦ 进入莓果手搓 Live2D</a>
+      <a class="act-btn ghost" href="themes/vol-05-berry-atelier.html">返回 Vol. 05 专题馆</a>
+      <a class="act-btn ghost" href="index.html">回到首页总览</a>
+    </div>
+  </div>
+  <div class="act-visual">
+    <img class="act-frame-card" src="assets/vol05/cover-portrait.webp?v=20261215-1" alt="Vol. 05 莓果手搓志 竖版封面" />
+  </div>
+</section>
+
+<script>
+const bgm = document.getElementById("bgm-audio");
+const bgmBtn = document.getElementById("bgm-toggle");
+bgmBtn.addEventListener("click", () => {
+  if (bgm.paused) {
+    bgm.volume = 0.55;
+    bgm.play().then(() => { bgmBtn.textContent = "♫ 暖冬配乐 · 播放中"; }).catch(() => {});
+  } else {
+    bgm.pause();
+    bgmBtn.textContent = "♫ 暖冬配乐 · 点击播放";
+  }
+});
+
+const acts = Array.from(document.querySelectorAll(".act"));
+const dots = Array.from(document.querySelectorAll(".act-dots a"));
+function onScroll() {
+  const vh = window.innerHeight || 900;
+  acts.forEach((sec, idx) => {
+    const r = sec.getBoundingClientRect();
+    const prog = (vh * 0.5 - (r.top + r.height * 0.5)) / vh;
+    const bg = sec.querySelector(".act-bg");
+    const ch = sec.querySelector(".act-char");
+    if (bg) bg.style.setProperty("--py", (prog * -28).toFixed(1) + "px");
+    if (ch) ch.style.setProperty("--cy", (prog * 18).toFixed(1) + "px");
+    if (r.top <= vh * 0.45 && r.bottom >= vh * 0.45) {
+      dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+    }
+  });
+}
+window.addEventListener("scroll", onScroll, { passive: true });
+onScroll();
+</script>
+</body>
+</html>
