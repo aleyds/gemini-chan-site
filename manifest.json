@@ -1,13 +1,28 @@
 {
+  "version": "2026.12.14-vol04-frost-metropolis",
+  "date": "2026-12-14",
   "repo": "aleyds/gemini-chan-site",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
   "deploy_mode": "overlay_merge",
-  "version": "2026.12.13-vol03-dedupe-fix",
-  "date": "2026-12-13",
-  "zip_filename": "vol-03-dedupe-fix-2026-12-13.zip",
-  "commit_message": "fix(index): dynamically deduplicate cloud themes via staticDates instead of hardcoded dates",
+  "zip_filename": "vol-04-frost-metropolis-2026-12-14.zip",
+  "theme_title": "Vol. 04 · 霜境冷都录：柏林蓝极简大衣与清醒猫娘",
+  "commit_message": "feat(vol04): add Vol. 04 Frost Metropolis theme, Live2D, parallax, 2.5D audio poster and update index",
   "added_or_updated_files": [
-    "index.html"
+    "assets/vol04/cover-portrait.webp",
+    "assets/vol04/cover.webp",
+    "assets/vol04/ecom-overview.webp",
+    "assets/vol04/live2d-poster.webp",
+    "assets/vol04/parallax/bgm-vol04.mp3",
+    "assets/vol04/parallax/s1-mid.webp",
+    "assets/vol04/parallax/s1-scene.webp",
+    "assets/vol04/parallax/s2-mid.webp",
+    "assets/vol04/parallax/s2-scene.webp",
+    "assets/vol04/poster-25d.mp4",
+    "assets/vol04/voice.mp3",
+    "index.html",
+    "live2d-vol04.html",
+    "parallax-vol04.html",
+    "themes/vol-04-frost-metropolis.html"
   ]
 }
