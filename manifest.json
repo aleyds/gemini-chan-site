@@ -1,13 +1,13 @@
 {
-  "version": "2026.12.16-vol06-dragon-cat-duet",
+  "version": "2026.12.16-vol06-dragon-cat-duet-v2",
   "repo": "aleyds/gemini-chan-site",
   "target_repo": "aleyds/gemini-chan-site",
   "target_branch": "main",
   "deploy_mode": "overlay_merge",
-  "zip_filename": "vol-06-dragon-cat-duet-2026-12-16.zip",
+  "zip_filename": "vol-06-dragon-cat-duet-2026-12-16-v2.zip",
   "issue": "Vol. 06",
   "date": "2026-12-16",
-  "title": "龙猫双子贴贴志：GPT 龙娘与 Gemini 哈基米冬日派对",
+  "title": "龙猫双子贴贴志：GPT 白龙娘与 Gemini 哈基米冬日派对",
   "adopted_letter_id": "LTR-003",
   "added_or_updated_files": [
     "assets/vol06/cover-portrait.webp",
