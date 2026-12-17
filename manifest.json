@@ -1,10 +1,10 @@
 {
-  "version": "2026.12.17-vol07-solo-studio",
+  "version": "2026.12.17-vol07-grid-fix",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "mode": "overlay_merge",
   "date": "2026-12-17",
   "volume": "Vol. 07",
-  "title": "Vol. 07 · 一人公司开箱志：不烧心「大结果」与琥珀冬日工坊",
-  "commit_message": "feat(vol07): add Vol. 07 Solo Studio & China Haul editorial, 10-layer Live2D (3 voices), dual-viewport parallax & 2.5D audio poster"
+  "title": "Hotfix: unify Vol. 07 / Vol. 06 / Vol. 05 homepage theme-card cover aspect-ratio (16:10) & layout",
+  "commit_message": "fix(index): unify Vol. 07/06/05 theme cards to canonical .theme-cover (16:10) and .theme-body structure"
 }
