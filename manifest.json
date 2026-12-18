@@ -1,12 +1,8 @@
 {
-  "version": "2026.12.18-vol08-moss-poetcore",
+  "version": "2026.12.18-vol08-neck-align-fix",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
   "date": "2026-12-18",
-  "volume": "Vol. 08",
-  "slug": "vol-08-moss-poetcore",
-  "title": "Vol. 08 · 苔藓诗人志：Poetcore 书卷冬日与「奥德赛时期」慢行猫娘",
-  "cache_bust": "20261218-1",
-  "accent_color": "#4D6B45"
+  "description": "Align Live2D body neck/collar centerlines to headPivot.x=600 (±0.5px) across Vol. 05-08 and bump cache bust to 20261218-2"
 }
