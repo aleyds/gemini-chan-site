@@ -1,10 +1,12 @@
 {
-  "version": "2026.12.17-vol07-grid-fix",
+  "version": "2026.12.18-vol08-moss-poetcore",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
-  "mode": "overlay_merge",
-  "date": "2026-12-17",
-  "volume": "Vol. 07",
-  "title": "Hotfix: unify Vol. 07 / Vol. 06 / Vol. 05 homepage theme-card cover aspect-ratio (16:10) & layout",
-  "commit_message": "fix(index): unify Vol. 07/06/05 theme cards to canonical .theme-cover (16:10) and .theme-body structure"
+  "deploy_mode": "overlay_merge",
+  "date": "2026-12-18",
+  "volume": "Vol. 08",
+  "slug": "vol-08-moss-poetcore",
+  "title": "Vol. 08 · 苔藓诗人志：Poetcore 书卷冬日与「奥德赛时期」慢行猫娘",
+  "cache_bust": "20261218-1",
+  "accent_color": "#4D6B45"
 }
