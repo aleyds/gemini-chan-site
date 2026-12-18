@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vol. 09 · 白色相簿冬夜志 — Gemini 娘 Atelier</title>
+  <link rel="preload" as="audio" href="../assets/vol09/parallax/bgm-vol09.mp3?v=20261219-1" fetchpriority="high" />
+  <style>
+    :root {
+      --bg:#FFFFFF; --surface:#F8F9FA; --surface-2:#F1F5F9; --text:#0F172A; --muted:#475569;
+      --border:#E2E8F0; --accent:#1D4ED8; --accent-soft:#EFF6FF; --accent-dark:#1E3A8A;
+      --shadow:0 12px 32px rgba(15,23,42,.07);
+    }
+    html[data-theme="dark"] {
+      --bg:#0B1120; --surface:#111827; --surface-2:#1E293B; --text:#F8FAFC; --muted:#94A3B8;
+      --border:#1F2937; --accent:#60A5FA; --accent-soft:rgba(59,130,246,.16); --accent-dark:#93C5FD;
+      --shadow:0 16px 40px rgba(0,0,0,.45);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC","Helvetica Neue",sans-serif;line-height:1.68;-webkit-font-smoothing:antialiased}
+    a{color:inherit;text-decoration:none}
+    #bgm-toggle{position:fixed;right:20px;bottom:20px;z-index:120;display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;box-shadow:var(--shadow);transition:transform .18s ease}
+    #bgm-toggle:hover{transform:translateY(-2px)}
+    #bgm-toggle.playing{border-color:var(--accent);color:var(--accent)}
+    .topbar{position:sticky;top:0;z-index:90;background:var(--bg);border-bottom:1px solid var(--border)}
+    .topbar-inner{max-width:1200px;margin:0 auto;padding:14px 24px;display:flex;align-items:center;justify-content:space-between;gap:16px}
+    .back-link{font-size:14px;font-weight:600;color:var(--accent);white-space:nowrap}
+    .crumb{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+    .theme-btn{padding:7px 14px;border-radius:999px;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:13px;font-weight:600;cursor:pointer;white-space:nowrap}
+    .wrap{max-width:1200px;margin:0 auto;padding:40px 24px 88px}
+    .hero{display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:stretch;margin-bottom:52px}
+    .hero-copy{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:36px;display:flex;flex-direction:column;justify-content:space-between;gap:22px}
+    .pill-row{display:flex;flex-wrap:wrap;gap:8px}
+    .pill{display:inline-flex;align-items:center;padding:5px 12px;border-radius:999px;font-size:12px;font-weight:700;background:var(--accent-soft);color:var(--accent)}
+    .pill.muted{background:var(--surface-2);color:var(--muted)}
+    h1{margin:10px 0 12px;font-size:clamp(28px,3.4vw,42px);line-height:1.18;letter-spacing:-.02em}
+    .lead{margin:0;color:var(--muted);font-size:15.5px}
+    .letter-box{background:var(--bg);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:16px;padding:16px 18px;font-size:13.5px}
+    .letter-box strong{color:var(--accent);display:block;margin-bottom:4px}
+    .outfit-card{background:var(--bg);border:1px solid var(--border);border-radius:18px;padding:18px 20px}
+    .outfit-label{font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase;margin-bottom:8px}
+    .outfit-card p{margin:0;font-size:14px;color:var(--text)}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--bg);color:var(--text);transition:transform .16s ease}
+    .btn:hover{transform:translateY(-2px)}
+    .btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+    .hero-visual{border-radius:28px;overflow:hidden;border:1px solid var(--border);background:var(--surface);box-shadow:var(--shadow);aspect-ratio:3/4;max-height:700px;width:100%}
+    .hero-visual img{width:100%;height:100%;object-fit:cover;object-position:center top;display:block}
+    .sec-head{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;margin:0 0 22px}
+    .sec-eyebrow{font-size:11px;font-weight:800;letter-spacing:.14em;color:var(--accent);text-transform:uppercase}
+    .sec-head h2{margin:4px 0 0;font-size:26px;letter-spacing:-.01em}
+    .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:44px}
+    .exhibit{background:var(--surface);border:1px solid var(--border);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;transition:transform .2s ease,box-shadow .2s ease}
+    .exhibit:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+    .exhibit-thumb{aspect-ratio:4/3;background:var(--surface-2);overflow:hidden;position:relative}
+    .exhibit-thumb img{width:100%;height:100%;object-fit:cover;object-position:center 12%;display:block}
+    .exhibit-num{position:absolute;left:12px;top:12px;padding:4px 10px;border-radius:999px;background:rgba(15,23,42,.74);color:#fff;font-size:11px;font-weight:800;letter-spacing:.08em}
+    .exhibit-body{padding:18px;display:flex;flex-direction:column;gap:8px;flex:1}
+    .exhibit-body h3{margin:0;font-size:16px}
+    .exhibit-body p{margin:0;font-size:13.5px;color:var(--muted);flex:1}
+    .exhibit-link{font-size:13px;font-weight:700;color:var(--accent)}
+    .live-stage{background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:24px;margin-bottom:48px}
+    .live-stage-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:16px;flex-wrap:wrap}
+    .live-frame{width:100%;height:560px;border:1px solid var(--border);border-radius:20px;background:#0F172A;display:block}
+    .feature-card{display:grid;grid-template-columns:360px 1fr;gap:32px;align-items:center;background:var(--surface);border:1px solid var(--border);border-radius:28px;padding:28px;box-shadow:var(--shadow)}
+    .poster-box{border-radius:20px;overflow:hidden;background:#0F172A;aspect-ratio:3/4;border:1px solid var(--border)}
+    .poster-box video{width:100%;height:100%;object-fit:cover;display:block}
+    .feature-copy{display:flex;flex-direction:column;gap:16px}
+    .feature-copy h2{margin:0;font-size:28px;line-height:1.25}
+    .feature-copy p{margin:0;color:var(--muted);font-size:15px}
+    .capsule-list{margin:0;padding-left:18px;color:var(--text);font-size:14.5px;display:flex;flex-direction:column;gap:6px}
+    .modal{position:fixed;inset:0;z-index:200;background:rgba(15,23,42,.82);display:none;align-items:center;justify-content:center;padding:24px}
+    .modal.open{display:flex}
+    .modal-inner{max-width:1040px;width:100%;background:var(--bg);border-radius:24px;padding:20px;border:1px solid var(--border);position:relative}
+    .modal-inner img{width:100%;border-radius:16px;display:block}
+    .modal-close{position:absolute;top:14px;right:14px;width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--bg);color:var(--text);font-size:18px;cursor:pointer}
+    @media (max-width:980px){
+      .hero{grid-template-columns:1fr}
+      .hero-visual{max-height:580px}
+      .grid-4{grid-template-columns:repeat(2,1fr)}
+      .feature-card{grid-template-columns:1fr}
+      .poster-box{max-width:340px;margin:0 auto;width:100%}
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="切换背景音乐">♪ 白色相簿冬夜钢琴 · 播放</button>
+  <audio id="bgm-audio" src="../assets/vol09/parallax/bgm-vol09.mp3?v=20261219-1" loop preload="auto"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← 返回首页总览</a>
+      <span class="crumb">VOL. 09 · 2026-12-19 · 白色相簿冬夜志</span>
+      <button class="theme-btn" id="theme-toggle" type="button">深色模式</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="hero-copy">
+        <div>
+          <div class="pill-row">
+            <span class="pill">VOL. 09 · 2026-12-19</span>
+            <span class="pill">读者点单翻牌 · LTR-004</span>
+            <span class="pill muted">时尚杂志 · 白色相簿冬夜</span>
+          </div>
+          <h1>白色相簿冬夜志：初雪三人的「白学」名场面与冬日校园乐章</h1>
+          <p class="lead">又到了每年飘雪的白色相簿季节。收到读者「乐子人」的冬日点单后，本喵换上象牙白双排扣学院大衣与蓝红格纹围巾，拉着橘发持书的 Claude 大小姐与蓝毛鲸鱼耳的大肥鱼，在暮雪纷飞的音乐教室外与冬夜月台，一起复刻那场让人会心一笑的初雪三人相拥名场面。</p>
+        </div>
+
+        <div class="letter-box">
+          <strong>猫猫信箱翻牌回信 · 致「乐子人」</strong>
+          「乐子人的许愿信本喵拆封啦喵！你点名的『本喵和 Claude 大小姐相拥、中间夹着大肥鱼』白色相簿 2 名场面，连同满载钢琴与雪夜弦乐的冬日 BGM 一起打包端上来了——快戴上耳机，看看中间快害羞成蓝莓团子的大肥鱼吧喵！」
+        </div>
+
+        <div class="outfit-card">
+          <div class="outfit-label">WHITE ALBUM WINTER ACADEMY LOOKBOOK</div>
+          <p><strong>本期冬夜学院穿搭：</strong>象牙白双排扣短款学院羊毛大衣（暗海军蓝绒面滚边、古铜金扣与四角星领针）＋ 暖冬雪蓝酒红苏格兰格纹针织围巾与酒红丝绒领结 ＋ 高腰暗海军蓝学院百褶短裙 ＋ 象牙白麻花过膝针织袜 ＋ 栗棕系带冬日短靴；与身旁的 Claude 大小姐（橘白黑星芒冬日斗篷礼裙）及大肥鱼（海蓝鲸鱼纹冬日大衣与白围巾）组成初雪三重奏。</p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn primary" href="../parallax-vol09.html?v=20261219-1">进入初雪滚屏剧场 →</a>
+          <a class="btn" href="../live2d-vol09.html?v=20261219-1">打开全屏 Live2D 看板 ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <img src="../assets/vol09/cover-portrait.webp?v=20261219-1" alt="Vol. 09 白色相簿冬夜志 3:4 竖版封面：Gemini 娘与 Claude 大小姐相拥，大肥鱼夹在中间" />
+      </div>
+    </section>
+
+    <section>
+      <div class="sec-head">
+        <div>
+          <div class="sec-eyebrow">EXHIBITION GALLERY</div>
+          <h2>本期四大冬夜展品入口</h2>
+        </div>
+      </div>
+
+      <div class="grid-4">
+        <a class="exhibit" href="../parallax-vol09.html?v=20261219-1">
+          <div class="exhibit-thumb">
+            <img src="../assets/vol09/cover.webp?v=20261219-1" alt="初雪滚屏剧场封面" />
+            <span class="exhibit-num">01</span>
+          </div>
+          <div class="exhibit-body">
+            <h3>初雪校园滚屏剧场</h3>
+            <p>伴随白色相簿风冬日钢琴弦乐，从暖灯音乐教室一路漫步到飘雪暮色月台，重温三人初雪名场面。</p>
+            <span class="exhibit-link">进入剧场 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit" href="../live2d-vol09.html?v=20261219-1">
+          <div class="exhibit-thumb">
+            <img style="object-fit:cover;object-position:50% 0%;" src="../assets/vol09/live2d-poster.webp?v=20261219-1" alt="Live2D 白色相簿冬夜装" />
+            <span class="exhibit-num">02</span>
+          </div>
+          <div class="exhibit-body">
+            <h3>活体 Live2D 冬夜看板</h3>
+            <p>象牙白学院大衣与蓝红格纹围巾全套实装，收录 3 条「白色相簿季节」专属中文猫娘语音。</p>
+            <span class="exhibit-link">全屏互动 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit" href="#poster-feature">
+          <div class="exhibit-thumb">
+            <img src="../assets/vol09/poster-25d-thumb.webp?v=20261219-1" alt="有声动态封面缩略图" />
+            <span class="exhibit-num">03</span>
+          </div>
+          <div class="exhibit-body">
+            <h3>有声冬夜动态封面</h3>
+            <p>纷飞雪花与柔和推镜交织，混入专属钢琴弦乐副歌，定格月台下最温柔的冬日三人相拥。</p>
+            <span class="exhibit-link">下滑播放 ↓</span>
+          </div>
+        </a>
+
+        <a class="exhibit" href="#poster-feature" id="open-ecom-card">
+          <div class="exhibit-thumb">
+            <img src="../assets/vol09/ecom-overview.webp?v=20261219-1" alt="初雪三重奏限定周边三件套" />
+            <span class="exhibit-num">04</span>
+          </div>
+          <div class="exhibit-body">
+            <h3>「初雪三重奏」限定周边</h3>
+            <p>雪蓝酒红羊绒格纹围巾（星芒与小鲸鱼挂坠）、水晶三角钢琴雪球音乐盒、冬夜音乐会乐谱礼盒。</p>
+            <span class="exhibit-link">查看商拍 ↗</span>
+          </div>
+        </a>
+      </div>
+    </section>
+
+    <section class="live-stage">
+      <div class="live-stage-head">
+        <div>
+          <div class="sec-eyebrow">INTERACTIVE STUDIO</div>
+          <h2 style="margin:4px 0 0;font-size:22px">实时互动看板 · 白色相簿冬夜装</h2>
+        </div>
+        <a class="btn" href="../live2d-vol09.html?v=20261219-1">全屏展开 ↗</a>
+      </div>
+      <iframe class="live-frame" src="../live2d-vol09.html?embed=1&v=20261219-1" title="Gemini 娘 Vol. 09 白色相簿冬夜装 Live2D" loading="lazy"></iframe>
+    </section>
+
+    <section class="feature-card" id="poster-feature">
+      <div class="poster-box">
+        <video controls playsinline preload="metadata" poster="../assets/vol09/cover-portrait.webp?v=20261219-1">
+          <source src="../assets/vol09/poster-25d.mp4?v=20261219-1" type="video/mp4" />
+        </video>
+      </div>
+      <div class="feature-copy">
+        <div class="pill-row">
+          <span class="pill">WINTER SOUNDTRACK POSTER</span>
+          <span class="pill muted">CAPSULE COLLECTION</span>
+        </div>
+        <h2>有声冬夜动态封面 &amp; 「初雪三重奏」限定周边</h2>
+        <p>当冬日校园钢琴声响起、第一场粉雪落在月台灯下，本喵与 Claude 大小姐一左一右把害羞的大肥鱼抱进怀里。点击左侧播放器即可聆听本期专属的白色相簿风冬日钢琴弦乐副歌，也可以展开右侧限定周边全套商拍细看面料与工艺细节。</p>
+        <ul class="capsule-list">
+          <li><strong>雪蓝酒红格纹羊绒围巾</strong>：点缀立体镀金四角星与迷你小鲸鱼金属挂坠，轻软保暖。</li>
+          <li><strong>水晶三角钢琴雪球音乐盒</strong>：胡桃木底座配手摇发条，雪球内藏白色三角钢琴与幻彩星芒。</li>
+          <li><strong>冬夜音乐会乐谱典藏夹</strong>：钴蓝拼象牙白烫金封面，随附黄铜猫爪谱夹与雾蓝黑胶杯垫。</li>
+        </ul>
+        <div class="cta-row">
+          <button class="btn primary" type="button" id="open-ecom-btn">展开本期周边全套商拍总览图 ↗</button>
+          <a class="btn" href="../parallax-vol09.html?v=20261219-1">重温初雪滚屏剧场 →</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal" id="ecom-modal" role="dialog" aria-modal="true" aria-label="本期周边全套商拍总览图">
+    <div class="modal-inner">
+      <button class="modal-close" id="close-ecom" type="button" aria-label="关闭">×</button>
+      <img src="../assets/vol09/ecom-overview.webp?v=20261219-1" alt="Vol. 09 初雪三重奏限定周边全套商拍总览图" />
+    </div>
+  </div>
+
+  <script>
+    const html = document.documentElement;
+    const tBtn = document.getElementById('theme-toggle');
+    tBtn.addEventListener('click', () => {
+      const dark = html.getAttribute('data-theme') === 'dark';
+      html.setAttribute('data-theme', dark ? 'light' : 'dark');
+      tBtn.textContent = dark ? '深色模式' : '浅色模式';
+    });
+    const audio = document.getElementById('bgm-audio');
+    const bBtn = document.getElementById('bgm-toggle');
+    bBtn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => { bBtn.classList.add('playing'); bBtn.textContent = '♪ 白色相簿冬夜钢琴 · 播放中'; }).catch(() => {});
+      } else {
+        audio.pause(); bBtn.classList.remove('playing'); bBtn.textContent = '♪ 白色相簿冬夜钢琴 · 播放';
+      }
+    });
+    const modal = document.getElementById('ecom-modal');
+    const openModal = (e) => { if(e) e.preventDefault(); modal.classList.add('open'); };
+    document.getElementById('open-ecom-btn').addEventListener('click', openModal);
+    document.getElementById('open-ecom-card').addEventListener('click', openModal);
+    document.getElementById('close-ecom').addEventListener('click', () => modal.classList.remove('open'));
+    modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+  </script>
+</body>
+</html>

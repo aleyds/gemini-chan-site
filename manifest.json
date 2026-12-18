@@ -1,8 +1,9 @@
 {
-  "version": "2026.12.18-vol08-neck-align-fix",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
-  "date": "2026-12-18",
-  "description": "Align Live2D body neck/collar centerlines to headPivot.x=600 (±0.5px) across Vol. 05-08 and bump cache bust to 20261218-2"
+  "version": "2026.12.19-vol09-white-album",
+  "date": "2026-12-19",
+  "title": "Vol. 09 · 白色相簿冬夜志：初雪三人的「白学」名场面与冬日校园乐章",
+  "letter_adopted": "LTR-004"
 }

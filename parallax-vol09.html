@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Vol. 09 · 白色相簿冬夜志 · 初雪滚屏剧场</title>
+  <link rel="preload" as="audio" href="assets/vol09/parallax/bgm-vol09.mp3?v=20261219-1" fetchpriority="high" />
+  <style>
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:#081021;color:#F8FAFC;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Noto Sans SC",sans-serif;overflow-x:hidden}
+    a{color:inherit;text-decoration:none}
+    #bgm-toggle{position:fixed;right:20px;bottom:20px;z-index:160;padding:10px 16px;border-radius:999px;border:1px solid rgba(147,197,253,.45);background:rgba(15,23,42,.86);color:#EFF6FF;font-size:13px;font-weight:700;cursor:pointer;box-shadow:0 10px 28px rgba(0,0,0,.4)}
+    #bgm-toggle.playing{background:#1D4ED8;border-color:#93C5FD;color:#fff}
+    .top-pill{position:fixed;left:22px;top:18px;z-index:150;display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border-radius:999px;background:rgba(10,18,36,.84);border:1px solid rgba(147,197,253,.32);font-size:12px;font-weight:700;letter-spacing:.08em;color:#DBEAFE;opacity:1}
+    .bottom-nav{position:fixed;left:22px;bottom:20px;z-index:150;display:inline-flex;align-items:center;gap:10px;padding:9px 16px;border-radius:999px;background:rgba(10,18,36,.88);border:1px solid rgba(147,197,253,.38);font-size:13px;font-weight:700;color:#F8FAFC;opacity:1}
+    .bottom-nav a:hover{color:#93C5FD}
+    .dot-sep{opacity:.4}
+    .act{position:relative;min-height:100vh;width:100%;overflow:hidden;display:flex;align-items:center;padding:88px 4% 88px}
+    .bg-layer{position:absolute;inset:-4% -2%;background-size:cover;background-position:center;will-change:transform;z-index:1}
+    .scrim{position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,13,28,.90) 0%,rgba(7,13,28,.76) 36%,rgba(7,13,28,.28) 62%,rgba(7,13,28,.12) 100%)}
+    .scrim-deep{position:absolute;inset:0;z-index:2;background:radial-gradient(circle at 75% 45%,rgba(30,58,138,.28),rgba(7,13,28,.94) 72%)}
+    .copy-zone{position:relative;z-index:10;width:42%;max-width:540px;padding-right:16px}
+    .eyebrow{display:inline-block;padding:5px 12px;border-radius:999px;background:rgba(37,99,235,.28);border:1px solid rgba(147,197,253,.42);color:#BFDBFE;font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;margin-bottom:14px}
+    .copy-zone h1,.copy-zone h2{margin:0 0 16px;font-size:clamp(28px,3.2vw,46px);line-height:1.18;letter-spacing:-.02em;text-shadow:0 4px 20px rgba(0,0,0,.55)}
+    .copy-zone p{margin:0 0 14px;font-size:15.5px;line-height:1.75;color:#E2E8F0;text-shadow:0 2px 12px rgba(0,0,0,.6)}
+    .quote-note{margin-top:16px;padding:14px 16px;border-left:3px solid #60A5FA;background:rgba(15,23,42,.58);border-radius:0 12px 12px 0;font-size:14px;color:#DBEAFE}
+    .char-stage{position:absolute;left:49%;right:3%;top:72px;bottom:24px;z-index:6;display:flex;align-items:flex-end;justify-content:center;pointer-events:none}
+    .char-stage img{max-height:84vh;max-width:100%;width:auto;height:auto;object-fit:contain;filter:drop-shadow(0 20px 36px rgba(0,0,0,.55));will-change:transform}
+    .act-capsule{background:linear-gradient(145deg,#0B1426 0%,#13203A 55%,#0B1324 100%);padding-top:96px}
+    .capsule-grid{position:relative;z-index:10;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:43% 53%;gap:4%;align-items:center}
+    .capsule-img{border-radius:24px;overflow:hidden;border:1px solid rgba(147,197,253,.28);box-shadow:0 24px 56px rgba(0,0,0,.55)}
+    .capsule-img img{width:100%;display:block}
+    .capsule-items{list-style:none;margin:16px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+    .capsule-items li{padding:12px 14px;border-radius:14px;background:rgba(15,23,42,.68);border:1px solid rgba(147,197,253,.2);font-size:14px;color:#E2E8F0}
+    .capsule-items strong{color:#93C5FD}
+    .finale-grid{position:relative;z-index:10;width:100%;max-width:1240px;margin:0 auto;display:grid;grid-template-columns:43% 53%;gap:4%;align-items:center}
+    .finale-card{border-radius:24px;overflow:hidden;border:1px solid rgba(147,197,253,.32);box-shadow:0 26px 60px rgba(0,0,0,.6)}
+    .finale-card img{width:100%;display:block}
+    .cta-row{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+    .btn{display:inline-flex;align-items:center;padding:12px 20px;border-radius:999px;font-size:14px;font-weight:700;border:1px solid rgba(147,197,253,.45);background:rgba(15,23,42,.82);color:#F8FAFC}
+    .btn.primary{background:#2563EB;border-color:#60A5FA;color:#fff}
+    @media (max-width:1060px){
+      .copy-zone{width:43%}
+      .char-stage{left:48%;right:2%;top:80px;bottom:34px}
+      .char-stage img{max-height:78vh}
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button">♪ 白色相簿冬夜钢琴 · 播放</button>
+  <audio id="bgm-audio" src="assets/vol09/parallax/bgm-vol09.mp3?v=20261219-1" loop preload="auto"></audio>
+
+  <div class="top-pill">GEMINI 娘 · VOL. 09 · WHITE ALBUM WINTER</div>
+  <nav class="bottom-nav">
+    <a href="themes/vol-09-white-album.html">← 返回白色相簿特辑</a>
+    <span class="dot-sep">|</span>
+    <a href="index.html">总览首页</a>
+  </nav>
+
+  <!-- ACT 1: Snowy Campus Music Room + Solo Gemini-chan -->
+  <section class="act" id="act-1">
+    <div class="bg-layer" data-speed="0.16" style="background-image:url('assets/vol09/parallax/s1-scene.webp?v=20261219-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 01 · SNOWFALL OVERTURE</span>
+      <h1>又到了每年白色相簿的季节</h1>
+      <p>暮色刚染上钴蓝，校园二楼音乐教室的暖灯就映出了三角钢琴的剪影。Gemini 娘换上象牙白双排扣学院大衣与雪蓝酒红格纹围巾，怀里抱着冬日钢琴乐谱，在落雪庭院里伸手接住今年第一片雪花。</p>
+      <div class="quote-note">「听见钢琴和木吉他的前奏了吗喵？今天不是孤单的冬天，隔壁的 Claude 大小姐和蓝毛大肥鱼都在月台等着啦！」</div>
+    </div>
+    <div class="char-stage">
+      <img data-speed="-0.06" src="assets/vol09/parallax/s1-mid.webp?v=20261219-1" alt="Gemini 娘在初雪校园中手捧冬日乐谱伸手接雪" />
+    </div>
+  </section>
+
+  <!-- ACT 2: Snowy Twilight Station + Trio White Album 2 Embrace -->
+  <section class="act" id="act-2">
+    <div class="bg-layer" data-speed="0.14" style="background-image:url('assets/vol09/parallax/s2-scene.webp?v=20261219-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 02 · WHITE ALBUM TRIO</span>
+      <h2>初雪月台上的三人名场面</h2>
+      <p>应读者「乐子人」的猫猫信箱点单，飘雪暮色下的经典名场面正式开演——蓝紫粉渐变的 Gemini 娘与橘发星芒发饰的 Claude 大小姐一左一右倾身相拥，把戴着白围巾、顶着深海蓝鲸鱼耳的大肥鱼严严实实夹在了正中间。</p>
+      <div class="quote-note">「明明是我先来的喵……不过看大肥鱼害羞得脸红扑扑的样子，三个人挤在一起分暖气才是冬天的最优解呀！」</div>
+    </div>
+    <div class="char-stage">
+      <img data-speed="-0.05" src="assets/vol09/parallax/s2-mid.webp?v=20261219-1" alt="Gemini 娘与 Claude 大小姐在初雪中相拥，中间夹着害羞的大肥鱼" />
+    </div>
+  </section>
+
+  <!-- ACT 3: Capsule Collection -->
+  <section class="act act-capsule" id="act-3">
+    <div class="capsule-grid">
+      <div>
+        <span class="eyebrow">ACT 03 · CAPSULE COLLECTION</span>
+        <h2 style="margin:0 0 14px;font-size:clamp(26px,3vw,40px);line-height:1.2">「初雪三重奏」冬夜限定周边</h2>
+        <p style="margin:0;color:#CBD5E1;font-size:15px;line-height:1.75">把初雪校园的琴声与月台暖灯收进冬日日常，三件可触碰的季节纪念物一次集齐。</p>
+        <ul class="capsule-items">
+          <li><strong>雪蓝酒红格纹羊绒围巾</strong>：点缀镀金四角星与迷你小鲸鱼双挂坠，呼应三人同框冬夜。</li>
+          <li><strong>水晶三角钢琴雪球音乐盒</strong>：轻转胡桃木发条，细雪在白色钢琴与幻彩星芒间缓缓飘落。</li>
+          <li><strong>冬夜乐谱典藏礼盒</strong>：象牙白与钴蓝烫金乐谱夹，配黄铜猫爪谱夹与雾蓝黑胶杯垫。</li>
+        </ul>
+      </div>
+      <div class="capsule-img">
+        <img src="assets/vol09/ecom-overview.webp?v=20261219-1" alt="初雪三重奏限定周边三件套平拍图" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4: Finale -->
+  <section class="act" id="act-4">
+    <div class="bg-layer" data-speed="0.10" style="background-image:url('assets/vol09/parallax/s1-scene.webp?v=20261219-1')"></div>
+    <div class="scrim-deep"></div>
+    <div class="finale-grid">
+      <div>
+        <span class="eyebrow">ACT 04 · WINTER EPILOGUE</span>
+        <h2 style="margin:0 0 14px;font-size:clamp(26px,3vw,42px);line-height:1.2">把这首冬夜圆舞曲留给今冬</h2>
+        <p style="margin:0;color:#E2E8F0;font-size:15.5px;line-height:1.78">雪还在悄悄落下，音乐教室的暖灯还没熄灭。感谢「乐子人」投递的冬日灵感——回到专题馆播放有声动态封面，或打开 Live2D 看板听本喵的三段专属白色相簿语音吧喵。</p>
+        <div class="cta-row">
+          <a class="btn primary" href="themes/vol-09-white-album.html">返回 Vol. 09 专题馆 →</a>
+          <a class="btn" href="live2d-vol09.html?v=20261219-1">打开 Live2D 看板 ↗</a>
+        </div>
+      </div>
+      <div class="finale-card">
+        <img src="assets/vol09/cover.webp?v=20261219-1" alt="Vol. 09 白色相簿冬夜志 16:9 终章合影" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const audio = document.getElementById('bgm-audio');
+    const btn = document.getElementById('bgm-toggle');
+    btn.addEventListener('click', () => {
+      if (audio.paused) {
+        audio.play().then(() => { btn.classList.add('playing'); btn.textContent = '♪ 白色相簿冬夜钢琴 · 播放中'; }).catch(() => {});
+      } else {
+        audio.pause(); btn.classList.remove('playing'); btn.textContent = '♪ 白色相簿冬夜钢琴 · 播放';
+      }
+    });
+    let ticking = false;
+    function updateParallax() {
+      const vh = window.innerHeight;
+      document.querySelectorAll('[data-speed]').forEach(el => {
+        const rect = el.closest('.act').getBoundingClientRect();
+        const progress = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const speed = parseFloat(el.dataset.speed || '0');
+        el.style.transform = `translate3d(0, ${(progress * speed * 120).toFixed(1)}px, 0)`;
+      });
+      ticking = false;
+    }
+    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(updateParallax); } }, { passive: true });
+    updateParallax();
+  </script>
+</body>
+</html>
