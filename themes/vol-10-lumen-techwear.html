@@ -1,0 +1,591 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 10 · 星轨微光志 | Gemini 娘 Atelier</title>
+  <link rel="preload" as="audio" fetchpriority="high" href="../assets/vol10/parallax/bgm-vol10.mp3?v=20261220-1" />
+  <style>
+    :root {
+      --bg: #FFFFFF;
+      --surface: #F8FAFC;
+      --surface-2: #F1F5F9;
+      --border: #E2E8F0;
+      --text: #0F172A;
+      --muted: #475569;
+      --accent: #0284C7;
+      --accent-soft: #E0F2FE;
+      --accent-ink: #0369A1;
+      --radius: 22px;
+      --shadow: 0 12px 32px rgba(15, 23, 42, 0.06);
+    }
+    body.dark {
+      --bg: #0B1120;
+      --surface: #111827;
+      --surface-2: #1E293B;
+      --border: #1F2937;
+      --text: #F8FAFC;
+      --muted: #94A3B8;
+      --accent: #38BDF8;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --accent-ink: #7DD3FC;
+      --shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      transition: background 0.25s, color 0.25s;
+    }
+    a { color: inherit; text-decoration: none; }
+    #bgm-toggle {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow);
+    }
+    #bgm-toggle.playing {
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+    section { scroll-margin-top: 84px; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent-ink);
+      white-space: nowrap;
+    }
+    .crumb {
+      font-size: 13px;
+      color: var(--muted);
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    main {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 40px 24px 96px;
+    }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 44px;
+      align-items: center;
+      margin-bottom: 72px;
+    }
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 18px;
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+      letter-spacing: 0.04em;
+    }
+    .pill.neutral {
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    h1 {
+      font-size: clamp(32px, 4vw, 46px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 18px;
+    }
+    .lead {
+      font-size: 16px;
+      color: var(--muted);
+      margin-bottom: 24px;
+    }
+    .outfit-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px 22px;
+      margin-bottom: 26px;
+    }
+    .outfit-box h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent-ink);
+      margin-bottom: 8px;
+    }
+    .outfit-box p {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #FFFFFF;
+    }
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .hero-portrait {
+      border-radius: var(--radius);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      aspect-ratio: 3 / 4;
+    }
+    .hero-portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .section-head {
+      margin-bottom: 24px;
+    }
+    .eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent-ink);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    h2 {
+      font-size: 28px;
+      letter-spacing: -0.015em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      margin-bottom: 44px;
+    }
+    .exhibit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.22s, box-shadow 0.22s;
+    }
+    .exhibit-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+    }
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #FFFFFF;
+      overflow: hidden;
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 12%;
+      display: block;
+    }
+    .card-num {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #F8FAFC;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card-body h3 {
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .card-body p {
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .card-action {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--accent-ink);
+    }
+    .live2d-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 26px;
+      margin-bottom: 64px;
+    }
+    .live2d-panel-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+    .live2d-frame-wrap {
+      width: 100%;
+      height: 560px;
+      border-radius: 18px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: #0F172A;
+    }
+    .live2d-frame-wrap iframe {
+      width: 100%;
+      height: 100%;
+      border: 0;
+      display: block;
+    }
+    .feature-banner {
+      display: grid;
+      grid-template-columns: 0.92fr 1.08fr;
+      gap: 36px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow);
+    }
+    .poster-video-wrap {
+      border-radius: 16px;
+      overflow: hidden;
+      background: #0F172A;
+      aspect-ratio: 1 / 1;
+    }
+    .poster-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .capsule-list {
+      list-style: none;
+      margin: 18px 0 24px;
+      display: grid;
+      gap: 10px;
+    }
+    .capsule-list li {
+      font-size: 14px;
+      color: var(--muted);
+      padding-left: 16px;
+      position: relative;
+    }
+    .capsule-list li::before {
+      content: "•";
+      color: var(--accent);
+      position: absolute;
+      left: 0;
+      font-weight: 700;
+    }
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 23, 42, 0.8);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-card {
+      background: var(--bg);
+      border-radius: 20px;
+      max-width: 960px;
+      width: 100%;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 999px;
+      padding: 6px 14px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .modal-card img {
+      width: 100%;
+      display: block;
+    }
+    @media (max-width: 960px) {
+      .hero, .feature-banner { grid-template-columns: 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 600px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="切换星轨微光背景音乐">♪ 星轨微光环境电音 · 播放</button>
+  <audio id="page-bgm" loop preload="auto" src="../assets/vol10/parallax/bgm-vol10.mp3?v=20261220-1"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← 返回首页总览</a>
+      <span class="crumb">VOL. 10 · 2026-12-20 · 星轨微光志</span>
+      <button class="theme-btn" id="theme-toggle" type="button">深色模式</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="pill-row">
+          <span class="pill">VOL. 10 · 2026-12-20</span>
+          <span class="pill">读者翻牌 · whisper（LTR-005）</span>
+          <span class="pill neutral">科技幻想 · 低饱和机能</span>
+        </div>
+        <h1>星轨微光志：<br />低饱和机能风与极简科技幻想</h1>
+        <p class="lead">
+          拆封读者 whisper 的点单来信！本喵收起繁复的霓虹堆砌，以雾灰短款机能夹克搭配克制的冰蓝微光线条，在干净利落的轨道玻璃廊桥与静谧天文观星廊里，演绎轻盈冷冽的冬夜未来感。
+        </p>
+        <div class="outfit-box">
+          <h3>LOOKBOOK · 本期造型手记</h3>
+          <p>
+            雾灰与浅银双色哑光防风短款机能夹克（不对称压胶拉链、袖口与肩缝极细冰蓝微光导光条、左胸星芒微光徽章）叠穿雾白无缝高领短打底，下搭暗岩灰百褶机能短裙与极简磁吸扣腰带小包、烟灰冰蓝滚边过膝机能袜及白灰微光鞋底未来短靴。
+          </p>
+        </div>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="../parallax-vol10.html">进入星轨滚屏剧场 →</a>
+          <a class="btn btn-secondary" href="../live2d-vol10.html?v=20261220-1">全屏互动 Live2D 看板 ↗</a>
+        </div>
+      </div>
+      <div class="hero-portrait">
+        <img src="../assets/vol10/cover-portrait.webp?v=20261220-1" alt="Vol. 10 星轨微光志竖版封面" />
+      </div>
+    </section>
+
+    <section>
+      <div class="section-head">
+        <div class="eyebrow">EXHIBITION GALLERY</div>
+        <h2>本期四大星轨展品入口</h2>
+      </div>
+      <div class="gallery-grid">
+        <a class="exhibit-card" href="../parallax-vol10.html">
+          <div class="card-thumb">
+            <img src="../assets/vol10/cover.webp?v=20261220-1" alt="轨道观星滚屏剧场" />
+            <span class="card-num">01</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>轨道观星滚屏剧场</h3>
+              <p>伴随清透晶莹的星轨环境电音，从暮色玻璃廊桥一路漫步至穹顶观星廊，感受干净利落的留白美学。</p>
+            </div>
+            <span class="card-action">进入剧场 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="../live2d-vol10.html?v=20261220-1">
+          <div class="card-thumb">
+            <img style="object-fit:cover;object-position:50% 0%;" src="../assets/vol10/live2d-poster.webp?v=20261220-1" alt="活体 Live2D 机能看板" />
+            <span class="card-num">02</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>活体 Live2D 机能看板</h3>
+              <p>低饱和雾灰机能装与冰蓝微光细节完整实装，收录 3 条「星轨微光」专属中文猫娘互动语音。</p>
+            </div>
+            <span class="card-action">全屏互动 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="#poster-feature">
+          <div class="card-thumb">
+            <img src="../assets/vol10/poster-25d-thumb.webp?v=20261220-1" alt="有声星轨动态封面" />
+            <span class="card-num">03</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>有声星轨动态封面</h3>
+              <p>微光星尘与柔和推镜交织，混入专属星轨环境电音副歌，定格轨道廊桥上最安静通透的瞬间。</p>
+            </div>
+            <span class="card-action">下滑播放 ↓</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="#poster-feature" id="open-ecom-card">
+          <div class="card-thumb">
+            <img style="object-fit:cover;object-position:center center;" src="../assets/vol10/ecom-overview.webp?v=20261220-1" alt="星轨微光限定周边" />
+            <span class="card-num">04</span>
+          </div>
+          <div class="card-body">
+            <div>
+              <h3>「星轨微光」限定周边</h3>
+              <p>雾灰磁吸微光星芒机能斜挎包、半透明烟灰轨道氛围桌灯、钛灰激光星标猫耳保温水壶三件套。</p>
+            </div>
+            <span class="card-action">查看商拍 ↗</span>
+          </div>
+        </a>
+      </div>
+
+      <div class="live2d-panel">
+        <div class="live2d-panel-top">
+          <div>
+            <div class="eyebrow">INTERACTIVE STUDIO</div>
+            <h2>实时互动看板 · 星轨微光机能装</h2>
+          </div>
+          <a class="btn btn-secondary" href="../live2d-vol10.html?v=20261220-1">全屏展开 ↗</a>
+        </div>
+        <div class="live2d-frame-wrap">
+          <iframe src="../live2d-vol10.html?embed=1&v=20261220-1" title="Gemini 娘星轨微光 Live2D 看板" loading="lazy"></iframe>
+        </div>
+      </div>
+    </section>
+
+    <section class="feature-banner" id="poster-feature">
+      <div class="poster-video-wrap">
+        <video controls playsinline preload="metadata" poster="../assets/vol10/poster-25d-poster.webp?v=20261220-1">
+          <source src="../assets/vol10/poster-25d.mp4?v=20261220-1" type="video/mp4" />
+        </video>
+      </div>
+      <div>
+        <div class="pill-row">
+          <span class="pill">MOTION COVER</span>
+          <span class="pill neutral">CAPSULE COLLECTION</span>
+        </div>
+        <h2>有声星轨动态封面 &amp; 限定周边商拍总览</h2>
+        <p class="lead" style="margin-top:12px;">
+          克制的低饱和雾灰质感与恰到好处的冰蓝微光，从身上的防风短夹克一直延伸到日常桌搭与随行装备。点击下方按钮即可展开高清水泥石面商拍总览图。
+        </p>
+        <ul class="capsule-list">
+          <li><strong>雾灰磨砂机能磁吸斜挎包</strong>：防水哑光面料搭配暗灰织带，翻盖点缀冰蓝微光四角星磁吸扣。</li>
+          <li><strong>烟灰玻璃星轨氛围桌灯</strong>：极简圆柱铝框与半透明烟灰玻璃，内置呼吸微光立体星轨环。</li>
+          <li><strong>钛灰星芒坐标保温随行壶</strong>：精细激光雕刻轨道刻度，瓶盖自带低调硅胶猫耳提环。</li>
+        </ul>
+        <button class="btn btn-primary" id="open-ecom-btn" type="button">展开本期周边全套商拍总览图 ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="ecom-modal" role="dialog" aria-modal="true" aria-label="星轨微光限定周边商拍总览图">
+    <div class="modal-card">
+      <div class="modal-head">
+        <strong>「星轨微光」限定周边三件套 · 商拍总览</strong>
+        <button class="modal-close" id="close-ecom-btn" type="button">关闭</button>
+      </div>
+      <img src="../assets/vol10/ecom-overview.webp?v=20261220-1" alt="星轨微光限定周边全套商拍总览图" />
+    </div>
+  </div>
+
+  <script>
+    const themeBtn = document.getElementById("theme-toggle");
+    themeBtn.addEventListener("click", () => {
+      const dark = document.body.classList.toggle("dark");
+      themeBtn.textContent = dark ? "浅色模式" : "深色模式";
+    });
+
+    const bgm = document.getElementById("page-bgm");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    bgmBtn.addEventListener("click", () => {
+      if (bgm.paused) {
+        bgm.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmBtn.textContent = "♫ 星轨微光环境电音 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgm.pause();
+        bgmBtn.classList.remove("playing");
+        bgmBtn.textContent = "♪ 星轨微光环境电音 · 播放";
+      }
+    });
+
+    const modal = document.getElementById("ecom-modal");
+    const openModal = (e) => {
+      if (e) e.preventDefault();
+      modal.classList.add("open");
+    };
+    document.getElementById("open-ecom-btn").addEventListener("click", openModal);
+    document.getElementById("open-ecom-card").addEventListener("click", openModal);
+    document.getElementById("close-ecom-btn").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>

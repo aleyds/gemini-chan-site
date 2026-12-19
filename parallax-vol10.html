@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>星轨微光志 · 轨道观星滚屏剧场 | Gemini 娘 Vol. 10</title>
+  <link rel="preload" as="audio" fetchpriority="high" href="assets/vol10/parallax/bgm-vol10.mp3?v=20261220-1" />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Segoe UI", sans-serif;
+      background: #0B1220;
+      color: #F8FAFC;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+    #bgm-toggle {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 100;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: rgba(15, 23, 42, 0.82);
+      color: #E0F2FE;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .return-pill {
+      position: fixed;
+      left: 22px;
+      bottom: 22px;
+      z-index: 100;
+      opacity: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      background: rgba(15, 23, 42, 0.84);
+      color: #F8FAFC;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .return-pill .sep { opacity: 0.4; }
+    .top-pill {
+      position: fixed;
+      top: 18px;
+      left: 22px;
+      z-index: 95;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.28);
+      background: rgba(15, 23, 42, 0.72);
+      color: #BAE6FD;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+    }
+    .act {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .bg-layer {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      will-change: transform;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(90deg, rgba(11, 18, 32, 0.88) 0%, rgba(11, 18, 32, 0.68) 38%, rgba(11, 18, 32, 0.16) 66%, rgba(11, 18, 32, 0.05) 100%);
+      z-index: 2;
+    }
+    .copy-zone {
+      position: relative;
+      z-index: 5;
+      width: 42%;
+      margin-left: 5%;
+      padding: 88px 0 96px;
+    }
+    .eyebrow {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #7DD3FC;
+      margin-bottom: 14px;
+      text-transform: uppercase;
+    }
+    .copy-zone h1, .copy-zone h2 {
+      font-size: clamp(30px, 3.6vw, 48px);
+      line-height: 1.18;
+      margin-bottom: 18px;
+      color: #F8FAFC;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.35);
+    }
+    .copy-zone p {
+      font-size: clamp(15px, 1.35vw, 17px);
+      line-height: 1.75;
+      color: #CBD5E1;
+      margin-bottom: 22px;
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(125, 211, 252, 0.32);
+      background: rgba(14, 165, 233, 0.14);
+      color: #BAE6FD;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .figure-zone {
+      position: absolute;
+      left: 49%;
+      right: 4%;
+      top: 5%;
+      bottom: 3%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .figure-zone img.char {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: 92%;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(2, 6, 23, 0.55));
+      will-change: transform;
+    }
+    .figure-zone img.product-card {
+      width: 92%;
+      max-width: 620px;
+      border-radius: 20px;
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      box-shadow: 0 22px 48px rgba(2, 6, 23, 0.65);
+    }
+    .act-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+      padding: 11px 22px;
+      border-radius: 999px;
+      background: #0EA5E9;
+      color: #FFFFFF;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    @media (max-width: 1060px) {
+      .copy-zone { width: 43%; margin-left: 4%; }
+      .figure-zone { left: 48%; right: 3%; top: 6%; bottom: 4%; }
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button">♪ 星轨微光环境电音 · 播放</button>
+  <audio id="bgm-audio" loop preload="auto" src="assets/vol10/parallax/bgm-vol10.mp3?v=20261220-1"></audio>
+
+  <div class="top-pill">VOL. 10 · 星轨微光志 · ORBITAL LUMEN</div>
+  <nav class="return-pill" aria-label="返回导航">
+    <a href="themes/vol-10-lumen-techwear.html">← 返回星轨微光特辑</a>
+    <span class="sep">|</span>
+    <a href="index.html">总览首页</a>
+  </nav>
+
+  <section class="act" data-act="1">
+    <div class="bg-layer" style="background-image:url('assets/vol10/parallax/s1-scene.webp?v=20261220-1');"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 01 · 轨道玻璃廊桥</span>
+      <h1>收起喧嚣霓虹，<br />只留一束星轨微光</h1>
+      <p>
+        回应读者 whisper 的来信愿望，今晚的轨道廊桥被彻底清场。没有杂乱的招牌与浮夸滤镜，只有雾灰几何线条、通透暮色云海，以及本喵袖口那条细若发丝的冰蓝导光纹。
+      </p>
+      <div class="tag-row">
+        <span class="tag">读者翻牌 LTR-005</span>
+        <span class="tag">低饱和机能风</span>
+        <span class="tag">极简构图</span>
+      </div>
+    </div>
+    <div class="figure-zone">
+      <img class="char" data-speed="0.06" src="assets/vol10/parallax/s1-mid.webp?v=20261220-1" alt="Gemini 娘轨道廊桥机能立绘" />
+    </div>
+  </section>
+
+  <section class="act" data-act="2">
+    <div class="bg-layer" style="background-image:url('assets/vol10/parallax/s2-scene.webp?v=20261220-1');"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 02 · 穹顶天文观星廊</span>
+      <h2>指尖微光星芒，<br />映亮粉金异色瞳</h2>
+      <p>
+        蓝紫粉渐变大卷发与蓬松猫耳在冷调穹顶玻璃前依然鲜活耀眼，左粉右金的异色瞳倒映着窗外弯月与淡青星轨。低饱和雾灰夹克克制收束视觉，让人物本身成为整幅画面的唯一焦点。
+      </p>
+      <div class="tag-row">
+        <span class="tag">蓝紫粉渐变长卷发</span>
+        <span class="tag">左粉右金异色瞳</span>
+      </div>
+    </div>
+    <div class="figure-zone">
+      <img class="char" data-speed="0.08" src="assets/vol10/parallax/s2-mid.webp?v=20261220-1" alt="Gemini 娘指尖星芒立绘" />
+    </div>
+  </section>
+
+  <section class="act" data-act="3">
+    <div class="bg-layer" style="background-image:url('assets/vol10/parallax/s1-scene.webp?v=20261220-1');"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 03 · 机能剪裁细部</span>
+      <h2>轻盈短款轮廓，<br />把未来感穿进日常</h2>
+      <p>
+        哑光压胶防风壳、利落磁吸扣腰带小包、烟灰过膝机能袜与冰蓝底边未来短靴，把硬核机能剪裁收敛成轻快舒展的少女比例——不笨重、不堆砌，转身起风时依然干净利落。
+      </p>
+      <a class="act-cta" href="live2d-vol10.html?v=20261220-1">前往 Live2D 看板听 3 条专属语音 →</a>
+    </div>
+    <div class="figure-zone">
+      <img class="char" data-speed="0.05" src="assets/vol10/parallax/s1-mid.webp?v=20261220-1" alt="Gemini 娘机能剪裁展示" />
+    </div>
+  </section>
+
+  <section class="act" data-act="4">
+    <div class="bg-layer" style="background-image:url('assets/vol10/parallax/s2-scene.webp?v=20261220-1');"></div>
+    <div class="scrim"></div>
+    <div class="copy-zone">
+      <span class="eyebrow">ACT 04 · CAPSULE COLLECTION</span>
+      <h2>「星轨微光」<br />极简机能限定三件套</h2>
+      <p>
+        将同一套雾灰微光语言延展到日常随身物：防水雾灰磁吸星芒斜挎包、烟灰玻璃呼吸星轨氛围桌灯、以及钛灰激光星标猫耳保温壶——安静地陪你度过每一个专注的冬夜。
+      </p>
+      <a class="act-cta" href="themes/vol-10-lumen-techwear.html">返回 Vol. 10 专题馆 →</a>
+    </div>
+    <div class="figure-zone">
+      <img class="product-card" src="assets/vol10/ecom-overview.webp?v=20261220-1" alt="星轨微光限定周边三件套" />
+    </div>
+  </section>
+
+  <script>
+    const bgm = document.getElementById("bgm-audio");
+    const btn = document.getElementById("bgm-toggle");
+    btn.addEventListener("click", () => {
+      if (bgm.paused) {
+        bgm.play().then(() => { btn.textContent = "♫ 星轨微光环境电音 · 暂停"; }).catch(() => {});
+      } else {
+        bgm.pause();
+        btn.textContent = "♪ 星轨微光环境电音 · 播放";
+      }
+    });
+
+    const chars = Array.from(document.querySelectorAll(".char"));
+    window.addEventListener("scroll", () => {
+      const vh = window.innerHeight || 900;
+      chars.forEach((el) => {
+        const rect = el.closest(".act").getBoundingClientRect();
+        const prog = (rect.top + rect.height * 0.5 - vh * 0.5) / vh;
+        const spd = parseFloat(el.dataset.speed || "0.06");
+        el.style.transform = `translate3d(0, ${(prog * spd * -140).toFixed(1)}px, 0)`;
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>

@@ -1,9 +1,14 @@
 {
+  "version": "2026.12.20-vol10-lumen-techwear",
+  "volume": "Vol. 10",
+  "date": "2026-12-20",
+  "title": "Vol. 10 · 星轨微光志：低饱和机能风与极简科技幻想",
+  "slug": "vol-10-lumen-techwear",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
-  "version": "2026.12.19-vol09-white-album",
-  "date": "2026-12-19",
-  "title": "Vol. 09 · 白色相簿冬夜志：初雪三人的「白学」名场面与冬日校园乐章",
-  "letter_adopted": "LTR-004"
+  "adopted_letter_id": "LTR-005",
+  "adopted_reader": "whisper",
+  "accent_color": "#0284C7",
+  "qa_verdict": "4/4 UNANIMOUS PASS"
 }
