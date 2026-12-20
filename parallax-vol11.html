@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 11 · 冬至星盘志 · 暖光滚屏剧场 | Gemini 娘 Atelier</title>
+  <link rel="preload" as="audio" href="assets/vol11/parallax/bgm-vol11.mp3?v=20261221-1" fetchpriority="high" />
+  <style>
+    :root {
+      --accent: #F4D37E;
+      --accent-strong: #C2851E;
+      --ink: #faf7f0;
+      --ink-sub: rgba(250, 247, 240, 0.84);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #0d0f17;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #bgm-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.78);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    #bgm-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    #bgm-toggle.playing .dot { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+
+    .top-pill {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.3);
+      background: rgba(13, 15, 23, 0.76);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      backdrop-filter: blur(8px);
+    }
+
+    .return-pill {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 85;
+      opacity: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.84);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .return-pill a:hover { color: var(--accent); }
+    .return-pill .sep { opacity: 0.35; }
+
+    .act {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 760px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .act-bg {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
+      will-change: transform;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 12, 18, 0.90) 0%,
+        rgba(10, 12, 18, 0.78) 38%,
+        rgba(10, 12, 18, 0.28) 62%,
+        rgba(10, 12, 18, 0.14) 100%
+      );
+      z-index: 2;
+    }
+    .copy-col {
+      position: relative;
+      z-index: 5;
+      width: 42%;
+      margin-left: 4.5%;
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .act-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .copy-col h1, .copy-col h2 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+    }
+    .copy-col p {
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.75;
+      color: var(--ink-sub);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.32);
+      background: rgba(194, 133, 30, 0.22);
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(13, 15, 23, 0.52);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Right Subject Safe Zone (48% - 96%, generous top margin so ahoge & cat ears never clip) */
+    .subject-stage {
+      position: absolute;
+      left: 48%;
+      right: 4%;
+      top: 5%;
+      bottom: 4%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .subject-char {
+      max-width: 100%;
+      max-height: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.48));
+      transform: translate3d(0, var(--cy, 0px), 0);
+      will-change: transform;
+    }
+    .subject-card {
+      width: min(92%, 520px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #14161c;
+    }
+    .subject-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (max-width: 1080px) {
+      .copy-col { width: 43%; margin-left: 4%; }
+      .subject-stage { left: 49%; right: 3%; }
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="播放或暂停冬至华尔兹音乐">
+    <span class="dot"></span>
+    <span id="bgm-label">冬至星盘华尔兹 · 播放</span>
+  </button>
+  <audio id="bgm-audio" loop preload="auto" src="assets/vol11/parallax/bgm-vol11.mp3?v=20261221-1"></audio>
+
+  <div class="top-pill">VOL. 11 · 2026-12-21 · 冬至星盘志</div>
+  <nav class="return-pill" aria-label="返回导航">
+    <a href="themes/vol-11-solstice-velvet.html">← 返回冬至专题馆</a>
+    <span class="sep">|</span>
+    <a href="index.html">总览首页</a>
+  </nav>
+
+  <!-- ACT 1 -->
+  <section class="act" data-act="1">
+    <div class="act-bg" style="background-image:url('assets/vol11/parallax/s1-scene.webp?v=20261221-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 01 · WINTER SOLSTICE OBSERVATORY</div>
+      <h1>在一年最长的黑夜里，<br />点亮奶油黄丝绒暖光</h1>
+      <p>
+        2026 年 12 月 21 日冬至夜，玻璃观星廊外雪花轻落。Gemini 娘披上 2026 秋冬顶流治愈色「奶油黄（Butter Yellow）」丝绒短斗篷，抬手托起一枚古铜四角星饰，让蓝紫大卷发与左粉右金异色瞳在烛光里格外清亮。
+      </p>
+      <div class="tag-row">
+        <span class="tag">奶油黄 Butter Yellow</span>
+        <span class="tag">复古星盘胸针</span>
+        <span class="tag">2026 冬至特辑</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol11/parallax/s1-mid.webp?v=20261221-1" alt="Gemini 娘手持古铜星盘立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 2 -->
+  <section class="act" data-act="2">
+    <div class="act-bg" style="background-image:url('assets/vol11/parallax/s2-scene.webp?v=20261221-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 02 · SWEET OR SAVORY? BOTH!</div>
+      <h2>汤圆还是饺子？<br />本喵的冬至全都要</h2>
+      <p>
+        每年冬至南北餐桌总会准时开辩——但在暖炉噼啪作响的星盘沙龙里，Gemini 娘直接端出金边瓷盘，把黑芝麻流心大汤圆和热腾腾金黄煎饺装进同一份冬夜宵夜，配着外露蕾丝袖口与深可可丝绒百褶裙，松弛又治愈。
+      </p>
+      <div class="tag-row">
+        <span class="tag">冬至汤圆 × 煎饺</span>
+        <span class="tag">丝绒百褶短裙</span>
+        <span class="tag">内搭蕾丝外露</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol11/parallax/s2-mid.webp?v=20261221-1" alt="Gemini 娘端冬至汤圆与饺子立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 3 -->
+  <section class="act" data-act="3">
+    <div class="act-bg" style="background-image:url('assets/vol11/parallax/s1-scene.webp?v=20261221-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 03 · GOLDEN ASTROLABE EDITORIAL</div>
+      <h2>从今晚开始，<br />白昼与星光一起变长</h2>
+      <p>
+        象牙白仿兔毛领边锁住暖意，香槟金星月腰链随步伐轻晃。穿过冬至的子夜刻度，每一次日出都会比昨天更早一点点——把这份温柔仪式感收进冬日衣橱，静静迎接新年的序章。
+      </p>
+      <div class="tag-row">
+        <span class="tag">观星玻璃穹顶</span>
+        <span class="tag">奶白金线菱格袜</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card" style="max-width:410px;">
+        <img src="assets/vol11/cover-portrait.webp?v=20261221-1" alt="Vol. 11 冬至星盘志竖版封面" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4 -->
+  <section class="act" data-act="4">
+    <div class="act-bg" style="background-image:url('assets/vol11/parallax/s2-scene.webp?v=20261221-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 04 · CAPSULE COLLECTION &amp; LIVE STAGE</div>
+      <h2>「冬至暖光」三件套<br />与全屏实时互动看板</h2>
+      <p>
+        复古黄铜星盘四角星胸针、奶油黄丝绒猫耳暖手绒绒包、鎏金星月浮雕骨瓷冬至碗与猫耳保温杯已同步入馆。也可以现在就去全屏互动看板，戳戳本喵听三条专属冬至中文语音！
+      </p>
+      <div class="action-row">
+        <a class="btn-gold" href="live2d-vol11.html?v=20261221-1">进入全屏 Live2D 看板 →</a>
+        <a class="btn-ghost" href="themes/vol-11-solstice-velvet.html">回到冬至专题馆</a>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card">
+        <img src="assets/vol11/ecom-overview.webp?v=20261221-1" alt="冬至暖光限定周边三件套商拍" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const bgmAudio = document.getElementById("bgm-audio");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    const bgmLabel = document.getElementById("bgm-label");
+    bgmBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmLabel.textContent = "冬至星盘华尔兹 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.classList.remove("playing");
+        bgmLabel.textContent = "冬至星盘华尔兹 · 播放";
+      }
+    });
+
+    const acts = Array.from(document.querySelectorAll(".act"));
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight || 900;
+        acts.forEach((sec) => {
+          const r = sec.getBoundingClientRect();
+          const p = (r.top / vh);
+          const bg = sec.querySelector(".act-bg");
+          const ch = sec.querySelector(".subject-char");
+          if (bg) bg.style.setProperty("--py", `${(p * -28).toFixed(1)}px`);
+          if (ch) ch.style.setProperty("--cy", `${(p * 18).toFixed(1)}px`);
+        });
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

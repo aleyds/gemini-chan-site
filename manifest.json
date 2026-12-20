@@ -1,14 +1,7 @@
 {
-  "version": "2026.12.20-vol10-lumen-techwear",
-  "volume": "Vol. 10",
-  "date": "2026-12-20",
-  "title": "Vol. 10 · 星轨微光志：低饱和机能风与极简科技幻想",
-  "slug": "vol-10-lumen-techwear",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
-  "adopted_letter_id": "LTR-005",
-  "adopted_reader": "whisper",
-  "accent_color": "#0284C7",
-  "qa_verdict": "4/4 UNANIMOUS PASS"
+  "version": "2026.12.21-vol11-solstice-velvet",
+  "commit_message": "Vol. 11 (2026-12-21): 冬至星盘志 — 奶油黄丝绒披肩与「最长黑夜」暖光沙龙"
 }
