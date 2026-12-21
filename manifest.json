@@ -2,6 +2,10 @@
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
-  "version": "2026.12.21-vol11-solstice-velvet",
-  "commit_message": "Vol. 11 (2026-12-21): 冬至星盘志 — 奶油黄丝绒披肩与「最长黑夜」暖光沙龙"
+  "version": "2026.12.22-vol12-crimson-pine",
+  "date": "2026-12-22",
+  "slug": "vol-12-crimson-pine",
+  "title": "Vol. 12 · 绯红松枝志：酒红丝绒圣诞裙与复古格纹暖冬夜",
+  "commit_message": "feat(vol12): publish Vol. 12 Crimson Pine Christmas Velvet & Tartan edition (2026-12-22)",
+  "notes": "Vol. 12 overlay_merge package passed 4/4 Round-2 QA (Art/Cutout-Live2D/Frontend/Red-Team)."
 }
