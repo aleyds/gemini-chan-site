@@ -2,10 +2,10 @@
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "deploy_mode": "overlay_merge",
-  "version": "2026.12.22-vol12-crimson-pine",
-  "date": "2026-12-22",
-  "slug": "vol-12-crimson-pine",
-  "title": "Vol. 12 · 绯红松枝志：酒红丝绒圣诞裙与复古格纹暖冬夜",
-  "commit_message": "feat(vol12): publish Vol. 12 Crimson Pine Christmas Velvet & Tartan edition (2026-12-22)",
-  "notes": "Vol. 12 overlay_merge package passed 4/4 Round-2 QA (Art/Cutout-Live2D/Frontend/Red-Team)."
+  "version": "2026.12.23-vol13-frost-sequin",
+  "date": "2026-12-23",
+  "slug": "vol-13-frost-sequin",
+  "title": "Vol. 13 · 银霜领带夜：跳过红配绿的星尘亮片与羽毛派对志",
+  "commit_message": "feat(vol13): publish Vol. 13 Frost Sequin & Shirt-Tie Holiday Party edition (2026-12-23)",
+  "notes": "Vol. 13 overlay_merge package passed 4/4 Round-2 QA (Art/Cutout-Live2D/Frontend/Red-Team)."
 }
