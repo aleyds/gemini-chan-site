@@ -1,11 +1,8 @@
 {
+  "version": "2026-12-24-vol14-moonlit-eve",
+  "date": "2026-12-24",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
-  "deploy_mode": "overlay_merge",
-  "version": "2026.12.23-vol13-frost-sequin",
-  "date": "2026-12-23",
-  "slug": "vol-13-frost-sequin",
-  "title": "Vol. 13 · 银霜领带夜：跳过红配绿的星尘亮片与羽毛派对志",
-  "commit_message": "feat(vol13): publish Vol. 13 Frost Sequin & Shirt-Tie Holiday Party edition (2026-12-23)",
-  "notes": "Vol. 13 overlay_merge package passed 4/4 Round-2 QA (Art/Cutout-Live2D/Frontend/Red-Team)."
+  "mode": "overlay_merge",
+  "commit_message": "feat(vol14): publish 2026-12-24 Vol. 14 Moonlit Christmas Eve special (Supermoon Winter White)"
 }

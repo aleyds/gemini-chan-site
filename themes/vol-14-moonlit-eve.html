@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 14 · 平安夜满月志：雪白丝缎毛绒裙与年度最大满月礼赞 | Gemini 娘 Atelier</title>
+  <meta name="description" content="Gemini 娘 2026 平安夜满月特辑：呼应 12 月 24 日年度最大超级满月，雪白菱格丝缎毛绒短斗篷、月影松青丝绒蝴蝶结与珍珠弦月胸针全套穿搭与互动展馆。" />
+  <link rel="preload" as="audio" href="../assets/vol14/parallax/bgm-vol14.mp3?v=20261224-1" fetchpriority="high" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-2: #f1f3f4;
+      --ink: #1f1f1f;
+      --ink-2: #5f6368;
+      --border: #e5e7eb;
+      --accent: #0F766E;
+      --accent-soft: #CCFBF1;
+      --accent-ink: #115E59;
+      --topbar-bg: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222631;
+      --ink: #f3f4f6;
+      --ink-2: #a1a7b3;
+      --border: #2c313d;
+      --accent: #2DD4BF;
+      --accent-soft: rgba(45, 212, 191, 0.16);
+      --accent-ink: #99F6E4;
+      --topbar-bg: #0f1115;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    section { scroll-margin-top: 84px; }
+
+    #bgm-toggle {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--topbar-bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #bgm-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+    #bgm-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    #bgm-toggle.playing .dot { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      white-space: nowrap;
+    }
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crumb {
+      font-size: 13px;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Section 1: Hero Editorial */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+    .chip.accent {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      margin-bottom: 24px;
+    }
+    .editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .editorial-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .editorial-card p {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .editorial-card p:last-child { margin-bottom: 0; color: var(--ink-2); font-size: 13.5px; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-cover-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 3 / 4;
+    }
+    .hero-cover-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Section 2: 4-Card Exhibition Gallery + Embedded Live2D */
+    .sec-head {
+      margin-bottom: 20px;
+    }
+    .sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .exhibit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exhibit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+    }
+    .card-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 17, 21, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body h3 { font-size: 16px; font-weight: 700; }
+    .card-body p { font-size: 13px; color: var(--ink-2); flex: 1; }
+    .card-action {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .live2d-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .live2d-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .live2d-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #14161c;
+      display: block;
+    }
+
+    /* Section 3: Bottom 2.5D Motion Cover + Capsule Collection Card */
+    .poster-feature {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    @media (max-width: 900px) {
+      .poster-feature { grid-template-columns: 1fr; }
+    }
+    .poster-video-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f1115;
+      box-shadow: var(--shadow-md);
+    }
+    .poster-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .capsule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0 22px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .capsule-list strong { color: var(--ink); }
+
+    /* Modal for Ecom Overview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 17, 21, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .modal-panel img {
+      width: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="切换本期平安夜满月音乐">
+    <span class="dot"></span>
+    <span id="bgm-label">雪夜满月八音盒 · 播放</span>
+  </button>
+  <audio id="bgm-audio" loop preload="auto" src="../assets/vol14/parallax/bgm-vol14.mp3?v=20261224-1"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← 返回首页总览</a>
+      <div class="crumb">VOL. 14 · 2026-12-24 · 平安夜满月志</div>
+      <button class="theme-btn" id="theme-toggle" type="button">深色模式</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Magazine Cover & Editorial Notes -->
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="chip accent">VOL. 14 · 2026-12-24</span>
+          <span class="chip">时尚杂志 · 平安夜特辑</span>
+          <span class="chip">冬日纯白 · 超级满月</span>
+        </div>
+        <h1 style="font-size:clamp(28px,3.1vw,38px);">平安夜满月志：<br />雪白丝缎毛绒裙与年度最大满月礼赞</h1>
+        <p class="lead">
+          2026 年 12 月 24 日平安夜惊喜撞上「年度最大超级满月」，把今冬秀场顶流「冬日纯白（Winter White）」毛绒丝缎与珍珠蝴蝶结穿进雪夜钟楼露台。暖象牙白菱格短斗篷点缀月影松青丝绒领结，把满月银辉与平安果好运一起收入囊中。
+        </p>
+
+        <div class="editorial-card">
+          <h3>MOONLIT EVE LOOKBOOK · 本期穿搭手记</h3>
+          <p>
+            <strong>暖象牙白菱格丝缎短款冬日斗篷</strong>搭配雪白仿兔毛领边袖口与鎏金编织滚边，领口系一枚月影松青丝绒蝴蝶结与鎏金弦月四角星珍珠胸针；内搭象牙白褶皱立领衬衫；下身配高腰象牙白丝缎欧根纱双层百褶短裙、金线星芒裙摆刺绣与珍珠腰链、暖奶白过膝袜与金边毛绒珍珠扣玛丽珍鞋。
+          </p>
+          <p>
+            猫猫主编评语：「平安夜快乐喵！听说今晚刚好撞上 2026 年年度最大超级满月，本喵特意换上雪白毛绒丝缎裙和月影松青蝴蝶结，把平安果和满月好运一起送到你面前啦！」
+          </p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="../parallax-vol14.html">进入满月雪夜滚屏剧场 →</a>
+          <a class="btn-secondary" href="../live2d-vol14.html?v=20261224-1">全屏互动 Live2D 看板 ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-cover-card">
+        <img src="../assets/vol14/cover-portrait.webp?v=20261224-1" alt="Vol. 14 平安夜满月志竖版封面" />
+      </div>
+    </section>
+
+    <!-- 2. Four Symmetric Exhibition Cards + Embedded Live2D -->
+    <section id="gallery">
+      <div class="sec-head">
+        <div class="sec-label">EXHIBITION GALLERY</div>
+        <h2>本期四大平安夜展品入口</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <a class="exhibit-card" href="../parallax-vol14.html">
+          <div class="card-thumb">
+            <span class="card-num">01</span>
+            <img src="../assets/vol14/cover.webp?v=20261224-1" alt="满月雪夜滚屏剧场" />
+          </div>
+          <div class="card-body">
+            <h3>满月雪夜滚屏剧场</h3>
+            <p>伴随清澈八音盒、钢片琴与弦乐夜曲，漫步雪夜钟楼露台与玻璃礼堂，沉浸阅读 2026 平安夜超级满月下的四幕穿搭物语。</p>
+            <span class="card-action">进入剧场 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="../live2d-vol14.html?v=20261224-1">
+          <div class="card-thumb">
+            <span class="card-num">02</span>
+            <img src="../assets/vol14/live2d-poster.webp?v=20261224-1" alt="活体 Live2D 平安夜看板" />
+          </div>
+          <div class="card-body">
+            <h3>活体 Live2D 平安夜看板</h3>
+            <p>雪白菱格毛绒短斗篷与珍珠弦月百褶裙完整实装，收录 3 条平安夜满月专属中文猫娘语音与实时口型互动。</p>
+            <span class="card-action">全屏互动 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="#motion-cover">
+          <div class="card-thumb">
+            <span class="card-num">03</span>
+            <img src="../assets/vol14/poster-25d-thumb.webp?v=20261224-1" alt="有声满月动态封面" />
+          </div>
+          <div class="card-body">
+            <h3>有声满月动态封面</h3>
+            <p>漫天微雪、暖金月辉与缓推镜头交织，混入本期平安夜八音盒副歌，定格超级满月钟楼露台下最温柔的瞬间。</p>
+            <span class="card-action">下滑播放 ↓</span>
+          </div>
+        </a>
+
+        <div class="exhibit-card">
+          <div class="card-thumb">
+            <span class="card-num">04</span>
+            <img src="../assets/vol14/ecom-overview.webp?v=20261224-1" alt="满月平安夜限定三件套" />
+          </div>
+          <div class="card-body">
+            <h3>「满月平安夜」限定周边</h3>
+            <p>鎏金弦月四角星珍珠丝绒胸针、雪白毛绒金链猫耳晚宴云朵包与平安夜满月浮雕金边陶瓷苹果杯。</p>
+            <button type="button" class="card-action" id="open-ecom-card">查看高清商拍 ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="live2d-box">
+        <div class="live2d-top">
+          <div>
+            <div class="sec-label">INTERACTIVE STUDIO</div>
+            <h2 style="font-size:22px;">实时互动看板 · 雪白丝缎毛绒裙</h2>
+          </div>
+          <a class="btn-secondary" href="../live2d-vol14.html?v=20261224-1">全屏展开 ↗</a>
+        </div>
+        <iframe
+          id="embedded-live2d"
+          class="live2d-frame"
+          src="../live2d-vol14.html?embed=1&v=20261224-1"
+          title="Vol. 14 平安夜满月志 Live2D 互动看板"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 3. Bottom Audio 2.5D Motion Cover + Capsule Collection -->
+    <section id="motion-cover" class="poster-feature">
+      <div class="poster-video-wrap">
+        <video controls playsinline preload="metadata" poster="../assets/vol14/poster-25d-poster.webp?v=20261224-1">
+          <source src="../assets/vol14/poster-25d.mp4?v=20261224-1" type="video/mp4" />
+        </video>
+      </div>
+      <div>
+        <div class="eyebrow-row">
+          <span class="chip accent">MOTION COVER</span>
+          <span class="chip">CAPSULE COLLECTION</span>
+        </div>
+        <h2 style="font-size:26px; font-weight:800; margin-bottom:10px;">有声满月动态封面 &amp; 限定周边商拍总览</h2>
+        <p style="font-size:14.5px; color:var(--ink-2);">
+          将冬日纯白毛绒的软糯与月影松青丝绒的静谧光泽延伸至平安夜随身小物。点击下方按钮即可展开松青丝绒与霜白大理石高清商拍总览图。
+        </p>
+        <ul class="capsule-list">
+          <li>· <strong>鎏金弦月四角星珍珠丝绒胸针</strong>：镂空鎏金弦月镶嵌天然光泽珍珠与四角星芒，附月影松青丝绒珠宝盒收纳。</li>
+          <li>· <strong>雪白毛绒金链猫耳晚宴云朵包</strong>：雪白仿兔毛立体猫耳口金包身，缀月影松青丝绒蝴蝶结与细金斜挎链。</li>
+          <li>· <strong>平安夜满月浮雕金边陶瓷苹果杯</strong>：象牙白骨瓷浮雕满月与鎏金星轨，附立体白瓷猫耳珍珠圆顶杯盖与碟盘。</li>
+        </ul>
+        <button type="button" class="btn-primary" id="open-ecom-btn">展开本期周边全套商拍总览图 ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="ecom-modal" role="dialog" aria-modal="true" aria-label="满月平安夜限定周边高清商拍总览图">
+    <div class="modal-panel">
+      <div class="modal-bar">
+        <span>「满月平安夜」限定周边三件套 · 高清商拍总览</span>
+        <button type="button" class="modal-close" id="close-ecom-modal">关闭 ✕</button>
+      </div>
+      <img src="../assets/vol14/ecom-overview.webp?v=20261224-1" alt="满月平安夜限定三件套高清商拍" />
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const l2dFrame = document.getElementById("embedded-live2d");
+    function setTheme(mode) {
+      root.setAttribute("data-theme", mode);
+      themeBtn.textContent = mode === "dark" ? "浅色模式" : "深色模式";
+      try { localStorage.setItem("gemini_site_theme", mode); } catch (e) {}
+      if (l2dFrame && l2dFrame.contentWindow) {
+        l2dFrame.contentWindow.postMessage({ type: "theme", theme: mode }, "*");
+      }
+    }
+    const saved = (() => { try { return localStorage.getItem("gemini_site_theme"); } catch (e) { return null; } })();
+    if (saved === "dark") setTheme("dark");
+    themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    const bgmAudio = document.getElementById("bgm-audio");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    const bgmLabel = document.getElementById("bgm-label");
+    bgmBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmLabel.textContent = "雪夜满月八音盒 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.classList.remove("playing");
+        bgmLabel.textContent = "雪夜满月八音盒 · 播放";
+      }
+    });
+
+    const modal = document.getElementById("ecom-modal");
+    const openModal = () => modal.classList.add("open");
+    const closeModal = () => modal.classList.remove("open");
+    document.getElementById("open-ecom-btn").addEventListener("click", openModal);
+    document.getElementById("open-ecom-card").addEventListener("click", openModal);
+    document.getElementById("close-ecom-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>
