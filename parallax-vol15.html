@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 15 · 圣诞拆礼晨光志 · 暖冬滚屏剧场 | Gemini 娘 Atelier</title>
+  <link rel="preload" as="audio" href="assets/vol15/parallax/bgm-vol15.mp3?v=20261225-1" fetchpriority="high" />
+  <style>
+    :root {
+      --accent: #F4D37E;
+      --accent-strong: #B91C1C;
+      --ink: #faf7f0;
+      --ink-sub: rgba(250, 247, 240, 0.84);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #0d0f17;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #bgm-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.78);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    #bgm-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    #bgm-toggle.playing .dot { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+
+    .top-pill {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.3);
+      background: rgba(13, 15, 23, 0.76);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      backdrop-filter: blur(8px);
+    }
+
+    .return-pill {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 85;
+      opacity: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.84);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .return-pill a:hover { color: var(--accent); }
+    .return-pill .sep { opacity: 0.35; }
+
+    .act {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 760px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .act-bg {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
+      will-change: transform;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 12, 18, 0.90) 0%,
+        rgba(10, 12, 18, 0.78) 38%,
+        rgba(10, 12, 18, 0.28) 62%,
+        rgba(10, 12, 18, 0.14) 100%
+      );
+      z-index: 2;
+    }
+    .copy-col {
+      position: relative;
+      z-index: 5;
+      width: 42%;
+      margin-left: 4.5%;
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .act-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .copy-col h1, .copy-col h2 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+    }
+    .copy-col p {
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.75;
+      color: var(--ink-sub);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.32);
+      background: rgba(185, 28, 28, 0.22);
+      color: #FECACA;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(13, 15, 23, 0.52);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Right Subject Safe Zone (48% - 96%, generous top margin so ahoge & cat ears never clip) */
+    .subject-stage {
+      position: absolute;
+      left: 48%;
+      right: 4%;
+      top: 5%;
+      bottom: 4%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .subject-char {
+      max-width: 100%;
+      max-height: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.48));
+      transform: translate3d(0, var(--cy, 0px), 0);
+      will-change: transform;
+    }
+    .subject-card {
+      width: min(92%, 520px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #14161c;
+    }
+    .subject-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (max-width: 1080px) {
+      .copy-col { width: 43%; margin-left: 4%; }
+      .subject-stage { left: 49%; right: 3%; }
+    }
+  
+    /* Safe padding so fixed top-pill / return-pill never overlap headings or copy */
+    .act {
+      padding-top: 84px;
+      padding-bottom: 84px;
+      scroll-snap-align: start;
+    }
+    .copy-col {
+      padding-top: 12px;
+      padding-bottom: 16px;
+    }
+    section.act:nth-of-type(1) .subject-char { transform: translate(0%, 2%); max-height: 82vh; }
+    /* Act 2: position character slightly left & higher on floor rug away from foreground mug table */
+    section.act:nth-of-type(2) .subject-stage {
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+    section.act:nth-of-type(2) .subject-char {
+      max-height: 82vh;
+      transform: translate(-2%, 2%);
+    }
+
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="播放或暂停暖冬晨茶八音盒音乐">
+    <span class="dot"></span>
+    <span id="bgm-label">暖冬晨茶八音盒 · 播放</span>
+  </button>
+  <audio id="bgm-audio" loop preload="auto" src="assets/vol15/parallax/bgm-vol15.mp3?v=20261225-1"></audio>
+
+  <div class="top-pill">VOL. 15 · 2026-12-25 · 圣诞拆礼晨光志</div>
+  <nav class="return-pill" aria-label="返回导航">
+    <a href="themes/vol-15-fairisle-morning.html">← 返回圣诞拆礼晨光专题馆</a>
+    <span class="sep">|</span>
+    <a href="index.html">总览首页</a>
+  </nav>
+
+  <!-- ACT 1 -->
+  <section class="act" data-act="1">
+    <div class="act-bg" style="background-image:url('assets/vol15/parallax/s1-scene.webp?v=20261225-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 01 · CHRISTMAS MORNING TREE</div>
+      <h1>圣诞树下的第一缕晨光，<br />费尔岛开衫开启拆礼时刻</h1>
+      <p>
+        2026 年 12 月 25 日圣诞清晨，冬日暖阳穿过落地窗照亮松枝与满地丝带礼盒。Gemini 娘换上暖燕麦费尔岛提花针织开衫与可可摩卡粗花呢短裙，双手捧着金丝带红礼盒，元气满满叫你一起拆开今年的第一份惊喜。
+      </p>
+      <div class="tag-row">
+        <span class="tag">2026 圣诞正日晨光</span>
+        <span class="tag">费尔岛提花针织开衫</span>
+        <span class="tag">圣诞莓果红丝绒结</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol15/parallax/s1-mid.webp?v=20261225-1" alt="Gemini 娘捧圣诞礼盒立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 2 -->
+  <section class="act" data-act="2">
+    <div class="act-bg" style="background-image:url('assets/vol15/parallax/s2-scene.webp?v=20261225-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 02 · COCOA & GINGERBREAD TABLE</div>
+      <h2>壁炉旁的暖冬早茶，<br />猫耳棉花糖热可可配黄油姜饼</h2>
+      <p>
+        移步壁炉与飘雪窗景旁的胡桃木早茶桌，暖金烛光映着刚出炉的肉桂黄油姜饼。Gemini 娘右手端起浮满猫耳棉花糖的热可可陶瓷杯、左手举起星形姜饼，红绿格纹翻边麻花过膝袜与金铃短靴把圣诞松弛感稳稳拿捏。
+      </p>
+      <div class="tag-row">
+        <span class="tag">暖木壁炉早茶桌</span>
+        <span class="tag">可可摩卡粗花呢短裙</span>
+        <span class="tag">姜饼星芒丝绒胸针</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol15/parallax/s2-mid.webp?v=20261225-1" alt="Gemini 娘端热可可举姜饼立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 3 -->
+  <section class="act" data-act="3">
+    <div class="act-bg" style="background-image:url('assets/vol15/parallax/s1-scene.webp?v=20261225-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 03 · FAIR ISLE MORNING EDITORIAL</div>
+      <h2>飘雪窗前与暖炉之间，<br />把圣诞晨光穿成童话诗篇</h2>
+      <p>
+        奶油羊羔毛领边锁住清晨寒意，莓果红丝绒大蝴蝶结中央的鎏金姜饼星芒胸针在暖阳下折射柔和微光。坐在挂满彩灯与肉桂松果的圣诞树下——把 2026 圣诞正日的治愈与仪式感，全部定格在这张竖版封面里。
+      </p>
+      <div class="tag-row">
+        <span class="tag">奶油羊羔毛领边</span>
+        <span class="tag">麻花针织过膝袜</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card" style="max-width:410px;">
+        <img src="assets/vol15/cover-portrait.webp?v=20261225-1" alt="Vol. 15 圣诞拆礼晨光志竖版封面" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4 -->
+  <section class="act" data-act="4">
+    <div class="act-bg" style="background-image:url('assets/vol15/parallax/s2-scene.webp?v=20261225-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 04 · CAPSULE COLLECTION &amp; LIVE STAGE</div>
+      <h2>「圣诞晨光」三件套<br />与全屏实时互动看板</h2>
+      <p>
+        复古鎏金姜饼星芒丝绒蝴蝶结胸针、燕麦费尔岛针织猫耳迷你手提篮包与圣诞晨光浮雕姜饼屋热可可陶瓷杯已同步入馆。也可以现在就去全屏互动看板，戳戳本喵听三条专属圣诞正日中文语音！
+      </p>
+      <div class="action-row">
+        <a class="btn-gold" href="live2d-vol15.html?v=20261225-1">进入全屏 Live2D 看板 →</a>
+        <a class="btn-ghost" href="themes/vol-15-fairisle-morning.html">回到圣诞拆礼晨光专题馆</a>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card">
+        <img src="assets/vol15/ecom-overview.webp?v=20261225-1" alt="圣诞晨光限定三件套商拍" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const bgmAudio = document.getElementById("bgm-audio");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    const bgmLabel = document.getElementById("bgm-label");
+    bgmBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmLabel.textContent = "暖冬晨茶八音盒 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.classList.remove("playing");
+        bgmLabel.textContent = "暖冬晨茶八音盒 · 播放";
+      }
+    });
+
+    const acts = Array.from(document.querySelectorAll(".act"));
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight || 900;
+        acts.forEach((sec) => {
+          const r = sec.getBoundingClientRect();
+          const p = (r.top / vh);
+          const bg = sec.querySelector(".act-bg");
+          const ch = sec.querySelector(".subject-char");
+          if (bg) bg.style.setProperty("--py", `${(p * -28).toFixed(1)}px`);
+          if (ch) ch.style.setProperty("--cy", `${(p * 18).toFixed(1)}px`);
+        });
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>

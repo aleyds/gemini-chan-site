@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 15 · 圣诞拆礼晨光志：费尔岛针织毛衣与热可可暖冬早茶 | Gemini 娘 Atelier</title>
+  <meta name="description" content="Gemini 娘 2026 圣诞正日特辑：呼应 12 月 25 日圣诞清晨拆礼热潮，暖燕麦费尔岛提花针织开衫、可可摩卡粗花呢百褶短裙与姜饼星芒胸针全套穿搭与互动展馆。" />
+  <link rel="preload" as="audio" href="../assets/vol15/parallax/bgm-vol15.mp3?v=20261225-1" fetchpriority="high" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --surface: #f8f9fa;
+      --surface-2: #f1f3f4;
+      --ink: #1f1f1f;
+      --ink-2: #5f6368;
+      --border: #e5e7eb;
+      --accent: #B91C1C;
+      --accent-soft: #FEE2E2;
+      --accent-ink: #991B1B;
+      --topbar-bg: #ffffff;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 10px 30px rgba(15, 23, 42, 0.08);
+    }
+    [data-theme="dark"] {
+      --bg: #0f1115;
+      --surface: #181b22;
+      --surface-2: #222631;
+      --ink: #f3f4f6;
+      --ink-2: #a1a7b3;
+      --border: #2c313d;
+      --accent: #F87171;
+      --accent-soft: rgba(248, 113, 113, 0.16);
+      --accent-ink: #FECACA;
+      --topbar-bg: #0f1115;
+      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.4);
+      --shadow-md: 0 12px 32px rgba(0, 0, 0, 0.45);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Segoe UI", sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    section { scroll-margin-top: 84px; }
+
+    #bgm-toggle {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--topbar-bg);
+      color: var(--ink);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: var(--shadow-md);
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    #bgm-toggle:hover { transform: translateY(-2px); border-color: var(--accent); }
+    #bgm-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    #bgm-toggle.playing .dot { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 60;
+      background: var(--topbar-bg);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 14px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      white-space: nowrap;
+    }
+    .back-link {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--accent);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .crumb {
+      font-size: 13px;
+      color: var(--ink-2);
+      letter-spacing: 0.04em;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    main {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 36px 24px 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 56px;
+    }
+
+    /* Section 1: Hero Editorial */
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 36px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+    }
+    .eyebrow-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface-2);
+      color: var(--ink-2);
+    }
+    .chip.accent {
+      background: var(--accent-soft);
+      color: var(--accent-ink);
+    }
+    h1 {
+      font-size: clamp(28px, 3.6vw, 42px);
+      line-height: 1.22;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 16px;
+    }
+    .lead {
+      font-size: 15.5px;
+      color: var(--ink-2);
+      margin-bottom: 24px;
+    }
+    .editorial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      margin-bottom: 22px;
+    }
+    .editorial-card h3 {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-bottom: 10px;
+      letter-spacing: 0.04em;
+    }
+    .editorial-card p {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+    .editorial-card p:last-child { margin-bottom: 0; color: var(--ink-2); font-size: 13.5px; }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .btn-primary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 999px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      border: none;
+      cursor: pointer;
+    }
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .hero-cover-card {
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-md);
+      aspect-ratio: 3 / 4;
+    }
+    .hero-cover-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    /* Section 2: 4-Card Exhibition Gallery + Embedded Live2D */
+    .sec-head {
+      margin-bottom: 20px;
+    }
+    .sec-label {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    .sec-head h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+    }
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+      margin-bottom: 28px;
+    }
+    @media (max-width: 1024px) {
+      .gallery-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 560px) {
+      .gallery-grid { grid-template-columns: 1fr; }
+    }
+    .exhibit-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .exhibit-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); }
+    .card-thumb {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--surface-2);
+    }
+    .card-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+    }
+    .card-num {
+      position: absolute;
+      top: 10px;
+      left: 10px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(15, 17, 21, 0.72);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+    }
+    .card-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
+    }
+    .card-body h3 { font-size: 16px; font-weight: 700; }
+    .card-body p { font-size: 13px; color: var(--ink-2); flex: 1; }
+    .card-action {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--accent);
+      margin-top: 4px;
+      background: none;
+      border: none;
+      padding: 0;
+      text-align: left;
+      cursor: pointer;
+    }
+
+    .live2d-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .live2d-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .live2d-frame {
+      width: 100%;
+      height: 540px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      background: #14161c;
+      display: block;
+    }
+
+    /* Section 3: Bottom 2.5D Motion Cover + Capsule Collection Card */
+    .poster-feature {
+      display: grid;
+      grid-template-columns: 420px 1fr;
+      gap: 32px;
+      align-items: center;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+    }
+    @media (max-width: 900px) {
+      .poster-feature { grid-template-columns: 1fr; }
+    }
+    .poster-video-wrap {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 18px;
+      overflow: hidden;
+      background: #0f1115;
+      box-shadow: var(--shadow-md);
+    }
+    .poster-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+    .capsule-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin: 16px 0 22px;
+      font-size: 14px;
+      color: var(--ink-2);
+    }
+    .capsule-list strong { color: var(--ink); }
+
+    /* Modal for Ecom Overview */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 120;
+      background: rgba(15, 17, 21, 0.78);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal-panel {
+      max-width: 920px;
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+    }
+    .modal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .modal-close {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .modal-panel img {
+      width: 100%;
+      display: block;
+    }
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="切换本期圣诞晨光音乐">
+    <span class="dot"></span>
+    <span id="bgm-label">暖冬晨茶八音盒 · 播放</span>
+  </button>
+  <audio id="bgm-audio" loop preload="auto" src="../assets/vol15/parallax/bgm-vol15.mp3?v=20261225-1"></audio>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back-link" href="../index.html">← 返回首页总览</a>
+      <div class="crumb">VOL. 15 · 2026-12-25 · 圣诞拆礼晨光志</div>
+      <button class="theme-btn" id="theme-toggle" type="button">深色模式</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- 1. Hero Magazine Cover & Editorial Notes -->
+    <section class="hero-grid">
+      <div>
+        <div class="eyebrow-row">
+          <span class="chip accent">VOL. 15 · 2026-12-25</span>
+          <span class="chip">时尚杂志 · 圣诞正日</span>
+          <span class="chip">费尔岛针织 · 可可粗花呢</span>
+        </div>
+        <h1 style="font-size:clamp(28px,3.1vw,38px);">圣诞拆礼晨光志：<br />费尔岛针织毛衣与热可可暖冬早茶</h1>
+        <p class="lead">
+          2026 年 12 月 25 日圣诞正日清晨，第一缕冬日暖阳洒满松枝与丝带礼盒，把今冬最治愈的「费尔岛针织（Fair Isle）× 可可摩卡粗花呢」穿进木屋落地窗前。暖燕麦提花开衫叠穿蕾丝彼得潘领与圣诞莓果红丝绒结，配一杯冒热气的猫耳棉花糖热可可，把拆礼物的温暖松弛感拉满。
+        </p>
+
+        <div class="editorial-card">
+          <h3>FAIR ISLE MORNING LOOKBOOK · 本期穿搭手记</h3>
+          <p>
+            <strong>暖燕麦奶油色短款费尔岛提花针织开衫</strong>织入圣诞莓果红、松林绿与暖金雪花星芒几何纹样，搭配奶油雪白羊羔毛领边袖口与复古金星芒扣；内搭象牙白蕾丝花边彼得潘领衬衫，领口系一枚圣诞莓果红丝绒大蝴蝶结配鎏金姜饼星芒胸针；下身配高腰可可摩卡粗花呢百褶短裙（焦糖皮带与迷你金圣诞树挂坠）、暖燕麦麻花粗针织过膝袜（红绿格纹翻边与小蝴蝶结）与焦糖可可麂皮羊羔毛系带短靴（点缀小金铃铛）。
+          </p>
+          <p>
+            猫猫主编评语：「圣诞快乐喵！太阳刚晒到圣诞树底下，本喵就换上暖烘烘的费尔岛提花开衫和可可粗花呢短裙来叫你拆礼物啦，快端上猫耳棉花糖热可可一起开盒！」
+          </p>
+        </div>
+
+        <div class="cta-row">
+          <a class="btn-primary" href="../parallax-vol15.html">进入圣诞晨光滚屏剧场 →</a>
+          <a class="btn-secondary" href="../live2d-vol15.html?v=20261225-1">全屏互动 Live2D 看板 ↗</a>
+        </div>
+      </div>
+
+      <div class="hero-cover-card">
+        <img src="../assets/vol15/cover-portrait.webp?v=20261225-1" alt="Vol. 15 圣诞拆礼晨光志竖版封面" />
+      </div>
+    </section>
+
+    <!-- 2. Four Symmetric Exhibition Cards + Embedded Live2D -->
+    <section id="gallery">
+      <div class="sec-head">
+        <div class="sec-label">EXHIBITION GALLERY</div>
+        <h2>本期四大圣诞正日展品入口</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <a class="exhibit-card" href="../parallax-vol15.html">
+          <div class="card-thumb">
+            <span class="card-num">01</span>
+            <img src="../assets/vol15/cover.webp?v=20261225-1" alt="圣诞晨光滚屏剧场" />
+          </div>
+          <div class="card-body">
+            <h3>圣诞晨光滚屏剧场</h3>
+            <p>伴随温暖木吉他、钢片琴、铃铛与轻爵士钢琴早茶曲，漫步圣诞树下的丝带礼盒与落地窗木屋茶桌，沉浸阅读 2026 圣诞正日的四幕穿搭物语。</p>
+            <span class="card-action">进入剧场 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="../live2d-vol15.html?v=20261225-1">
+          <div class="card-thumb">
+            <span class="card-num">02</span>
+            <img src="../assets/vol15/live2d-poster.webp?v=20261225-1" alt="活体 Live2D 圣诞晨光看板" />
+          </div>
+          <div class="card-body">
+            <h3>活体 Live2D 圣诞晨光看板</h3>
+            <p>暖燕麦费尔岛提花开衫与可可摩卡粗花呢百褶裙完整实装，收录 3 条圣诞正日专属中文猫娘语音与实时口型互动。</p>
+            <span class="card-action">全屏互动 →</span>
+          </div>
+        </a>
+
+        <a class="exhibit-card" href="#motion-cover">
+          <div class="card-thumb">
+            <span class="card-num">03</span>
+            <img src="../assets/vol15/poster-25d-thumb.webp?v=20261225-1" alt="有声圣诞晨光动态封面" />
+          </div>
+          <div class="card-body">
+            <h3>有声圣诞晨光动态封面</h3>
+            <p>窗外细雪、壁炉暖金晨光与缓推镜头交织，混入本期暖冬晨茶八音盒副歌，定格圣诞清晨拆礼最治愈的瞬间。</p>
+            <span class="card-action">下滑播放 ↓</span>
+          </div>
+        </a>
+
+        <div class="exhibit-card">
+          <div class="card-thumb">
+            <span class="card-num">04</span>
+            <img src="../assets/vol15/ecom-overview.webp?v=20261225-1" alt="圣诞晨光限定三件套" />
+          </div>
+          <div class="card-body">
+            <h3>「圣诞晨光」限定周边</h3>
+            <p>复古鎏金姜饼星芒丝绒蝴蝶结胸针、燕麦费尔岛针织猫耳迷你手提篮包与圣诞晨光浮雕姜饼屋热可可陶瓷杯。</p>
+            <button type="button" class="card-action" id="open-ecom-card">查看高清商拍 ↗</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="live2d-box">
+        <div class="live2d-top">
+          <div>
+            <div class="sec-label">INTERACTIVE STUDIO</div>
+            <h2 style="font-size:22px;">实时互动看板 · 费尔岛针织圣诞装</h2>
+          </div>
+          <a class="btn-secondary" href="../live2d-vol15.html?v=20261225-1">全屏展开 ↗</a>
+        </div>
+        <iframe
+          id="embedded-live2d"
+          class="live2d-frame"
+          src="../live2d-vol15.html?embed=1&v=20261225-1"
+          title="Vol. 15 圣诞拆礼晨光志 Live2D 互动看板"
+          loading="lazy"
+        ></iframe>
+      </div>
+    </section>
+
+    <!-- 3. Bottom Audio 2.5D Motion Cover + Capsule Collection -->
+    <section id="motion-cover" class="poster-feature">
+      <div class="poster-video-wrap">
+        <video controls playsinline preload="metadata" poster="../assets/vol15/poster-25d-poster.webp?v=20261225-1">
+          <source src="../assets/vol15/poster-25d.mp4?v=20261225-1" type="video/mp4" />
+        </video>
+      </div>
+      <div>
+        <div class="eyebrow-row">
+          <span class="chip accent">MOTION COVER</span>
+          <span class="chip">CAPSULE COLLECTION</span>
+        </div>
+        <h2 style="font-size:26px; font-weight:800; margin-bottom:10px;">有声圣诞晨光动态封面 &amp; 限定周边商拍总览</h2>
+        <p style="font-size:14.5px; color:var(--ink-2);">
+          将费尔岛提花针织的暖意与圣诞莓果红丝绒的节日氛围延伸至冬日随身小物。点击下方按钮即可展开暖木纹与奶油羊毛毡高清商拍总览图。
+        </p>
+        <ul class="capsule-list">
+          <li>· <strong>复古鎏金姜饼星芒丝绒蝴蝶结胸针</strong>：圣诞莓果红丝绒双层蝴蝶结中央镶嵌立体鎏金姜饼星芒与微闪水钻，附胡桃木丝绒礼盒收纳。</li>
+          <li>· <strong>燕麦费尔岛针织猫耳迷你手提篮包</strong>：暖燕麦雪花提花粗针织包身缀立体猫耳提手、焦糖植鞣皮带扣与圣诞红毛绒球挂坠。</li>
+          <li>· <strong>圣诞晨光浮雕姜饼屋热可可陶瓷杯</strong>：奶油暖白粗陶浮雕姜饼屋与松枝花环，附立体猫耳棉花糖造型杯盖与温润木托。</li>
+        </ul>
+        <button type="button" class="btn-primary" id="open-ecom-btn">展开本期周边全套商拍总览图 ↗</button>
+      </div>
+    </section>
+  </main>
+
+  <div class="modal-backdrop" id="ecom-modal" role="dialog" aria-modal="true" aria-label="圣诞晨光限定周边高清商拍总览图">
+    <div class="modal-panel">
+      <div class="modal-bar">
+        <span>「圣诞晨光」限定周边三件套 · 高清商拍总览</span>
+        <button type="button" class="modal-close" id="close-ecom-modal">关闭 ✕</button>
+      </div>
+      <img src="../assets/vol15/ecom-overview.webp?v=20261225-1" alt="圣诞晨光限定三件套高清商拍" />
+    </div>
+  </div>
+
+  <script>
+    const root = document.documentElement;
+    const themeBtn = document.getElementById("theme-toggle");
+    const l2dFrame = document.getElementById("embedded-live2d");
+    function setTheme(mode) {
+      root.setAttribute("data-theme", mode);
+      themeBtn.textContent = mode === "dark" ? "浅色模式" : "深色模式";
+      try { localStorage.setItem("gemini_site_theme", mode); } catch (e) {}
+      if (l2dFrame && l2dFrame.contentWindow) {
+        l2dFrame.contentWindow.postMessage({ type: "theme", theme: mode }, "*");
+      }
+    }
+    const saved = (() => { try { return localStorage.getItem("gemini_site_theme"); } catch (e) { return null; } })();
+    if (saved === "dark") setTheme("dark");
+    themeBtn.addEventListener("click", () => setTheme(root.getAttribute("data-theme") === "dark" ? "light" : "dark"));
+
+    const bgmAudio = document.getElementById("bgm-audio");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    const bgmLabel = document.getElementById("bgm-label");
+    bgmBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmLabel.textContent = "暖冬晨茶八音盒 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.classList.remove("playing");
+        bgmLabel.textContent = "暖冬晨茶八音盒 · 播放";
+      }
+    });
+
+    const modal = document.getElementById("ecom-modal");
+    const openModal = () => modal.classList.add("open");
+    const closeModal = () => modal.classList.remove("open");
+    document.getElementById("open-ecom-btn").addEventListener("click", openModal);
+    document.getElementById("open-ecom-card").addEventListener("click", openModal);
+    document.getElementById("close-ecom-modal").addEventListener("click", closeModal);
+    modal.addEventListener("click", (e) => { if (e.target === modal) closeModal(); });
+  </script>
+</body>
+</html>
