@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vol. 16 · 零点香槟星火志 · 跨年滚屏剧场 | Gemini 娘 Atelier</title>
+  <link rel="preload" as="audio" href="assets/vol16/parallax/bgm-vol16.mp3?v=20261231-1" fetchpriority="high" />
+  <style>
+    :root {
+      --accent: #F4D37E;
+      --accent-strong: #A16207;
+      --ink: #faf7f0;
+      --ink-sub: rgba(250, 247, 240, 0.84);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: #0d0f17;
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    #bgm-toggle {
+      position: fixed;
+      top: 18px;
+      right: 20px;
+      z-index: 90;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.78);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      backdrop-filter: blur(8px);
+    }
+    #bgm-toggle .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--accent);
+      opacity: 0.45;
+    }
+    #bgm-toggle.playing .dot { opacity: 1; box-shadow: 0 0 8px var(--accent); }
+
+    .top-pill {
+      position: fixed;
+      top: 18px;
+      left: 20px;
+      z-index: 80;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.3);
+      background: rgba(13, 15, 23, 0.76);
+      font-size: 12.5px;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      backdrop-filter: blur(8px);
+    }
+
+    .return-pill {
+      position: fixed;
+      left: 20px;
+      bottom: 20px;
+      z-index: 85;
+      opacity: 1;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      background: rgba(13, 15, 23, 0.84);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+    }
+    .return-pill a:hover { color: var(--accent); }
+    .return-pill .sep { opacity: 0.35; }
+
+    .act {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      min-height: 760px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+    }
+    .act-bg {
+      position: absolute;
+      inset: -4%;
+      background-size: cover;
+      background-position: center;
+      transform: translate3d(0, var(--py, 0px), 0) scale(1.06);
+      will-change: transform;
+    }
+    .scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        90deg,
+        rgba(10, 12, 18, 0.90) 0%,
+        rgba(10, 12, 18, 0.78) 38%,
+        rgba(10, 12, 18, 0.28) 62%,
+        rgba(10, 12, 18, 0.14) 100%
+      );
+      z-index: 2;
+    }
+    .copy-col {
+      position: relative;
+      z-index: 5;
+      width: 42%;
+      margin-left: 4.5%;
+      padding-top: 28px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .act-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: var(--accent);
+      text-transform: uppercase;
+    }
+    .copy-col h1, .copy-col h2 {
+      font-size: clamp(28px, 3.2vw, 44px);
+      line-height: 1.2;
+      font-weight: 800;
+      letter-spacing: -0.015em;
+      text-shadow: 0 2px 16px rgba(0, 0, 0, 0.55);
+    }
+    .copy-col p {
+      font-size: clamp(14.5px, 1.15vw, 16.5px);
+      line-height: 1.75;
+      color: var(--ink-sub);
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.55);
+    }
+    .tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 4px;
+    }
+    .tag {
+      padding: 5px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 211, 126, 0.32);
+      background: rgba(161, 98, 7, 0.22);
+      color: #FDE68A;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .action-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 8px;
+    }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 20px;
+      border-radius: 999px;
+      background: var(--accent-strong);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 11px 18px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.32);
+      background: rgba(13, 15, 23, 0.52);
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    /* Right Subject Safe Zone (48% - 96%, generous top margin so ahoge & cat ears never clip) */
+    .subject-stage {
+      position: absolute;
+      left: 48%;
+      right: 4%;
+      top: 5%;
+      bottom: 4%;
+      z-index: 4;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+    }
+    .subject-char {
+      max-width: 100%;
+      max-height: 92%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.48));
+      transform: translate3d(0, var(--cy, 0px), 0);
+      will-change: transform;
+    }
+    .subject-card {
+      width: min(92%, 520px);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(244, 211, 126, 0.35);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+      background: #14161c;
+    }
+    .subject-card img {
+      width: 100%;
+      display: block;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    @media (max-width: 1080px) {
+      .copy-col { width: 43%; margin-left: 4%; }
+      .subject-stage { left: 49%; right: 3%; }
+    }
+  
+    /* Safe padding so fixed top-pill / return-pill never overlap headings or copy */
+    .act {
+      padding-top: 84px;
+      padding-bottom: 84px;
+      scroll-snap-align: start;
+    }
+    .copy-col {
+      padding-top: 12px;
+      padding-bottom: 16px;
+    }
+    section.act:nth-of-type(1) .subject-char { transform: translate(0%, 2%); max-height: 82vh; }
+    /* Act 2: position character slightly left & higher on floor rug away from foreground mug table */
+    section.act:nth-of-type(2) .subject-stage {
+      align-items: flex-start;
+      padding-top: 10px;
+    }
+    section.act:nth-of-type(2) .subject-char {
+      max-height: 82vh;
+      transform: translate(-2%, 2%);
+    }
+
+  </style>
+</head>
+<body>
+  <button id="bgm-toggle" type="button" aria-label="播放或暂停午夜露台爵士音乐">
+    <span class="dot"></span>
+    <span id="bgm-label">午夜露台爵士 · 播放</span>
+  </button>
+  <audio id="bgm-audio" loop preload="auto" src="assets/vol16/parallax/bgm-vol16.mp3?v=20261231-1"></audio>
+
+  <div class="top-pill">VOL. 16 · 2026-12-31 · 零点香槟星火志</div>
+  <nav class="return-pill" aria-label="返回导航">
+    <a href="themes/vol-16-midnight-champagne.html">← 返回零点香槟星火专题馆</a>
+    <span class="sep">|</span>
+    <a href="index.html">总览首页</a>
+  </nav>
+
+  <!-- ACT 1 -->
+  <section class="act" data-act="1">
+    <div class="act-bg" style="background-image:url('assets/vol16/parallax/s1-scene.webp?v=20261231-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 01 · MIDNIGHT OBSERVATORY TERRACE</div>
+      <h1>23:59 高空观星露台，<br />举起仙女棒迎接零点烟火</h1>
+      <p>
+        2026 年 12 月 31 日跨年夜，高空玻璃观星露台的黄铜挂钟悄然指向 23:59。Gemini 娘换上午夜黑丝绒燕尾小外套与流光香槟金百褶短裙，右手举起滋滋作响的金色仙女棒、左手轻提黑纱星尘裙摆，陪你一起倒数新年的第一束烟火。
+      </p>
+      <div class="tag-row">
+        <span class="tag">2026→2027 跨年倒数</span>
+        <span class="tag">午夜黑丝绒燕尾外套</span>
+        <span class="tag">23:59 星火表盘胸针</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol16/parallax/s1-mid.webp?v=20261231-1" alt="Gemini 娘举金色仙女棒立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 2 -->
+  <section class="act" data-act="2">
+    <div class="act-bg" style="background-image:url('assets/vol16/parallax/s2-scene.webp?v=20261231-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 02 · CHAMPAGNE TOWER SALON</div>
+      <h2>香槟塔玻璃沙龙里，<br />为闪耀的 2027 举杯致敬</h2>
+      <p>
+        步入拱形落地窗环绕的午夜玻璃沙龙，水晶香槟塔与金色彩带在星空大理石地面上折射出迷人光晕。Gemini 娘右手举起盛满气泡的香槟水晶高脚杯、左手拎着午夜黑丝绒猫耳晚宴手拿包，透黑微闪过膝袜与金扣玛丽珍鞋定格跨夜高光。
+      </p>
+      <div class="tag-row">
+        <span class="tag">午夜水晶香槟塔</span>
+        <span class="tag">流光香槟金百褶裙</span>
+        <span class="tag">黑丝绒猫耳手拿包</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <img class="subject-char" src="assets/vol16/parallax/s2-mid.webp?v=20261231-1" alt="Gemini 娘举香槟杯拎手拿包立绘" />
+    </div>
+  </section>
+
+  <!-- ACT 3 -->
+  <section class="act" data-act="3">
+    <div class="act-bg" style="background-image:url('assets/vol16/parallax/s1-scene.webp?v=20261231-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 03 · MIDNIGHT CHAMPAGNE EDITORIAL</div>
+      <h2>零点烟火与星海之间，<br />把流光香槟穿成跨年诗篇</h2>
+      <p>
+        香槟金缎面翻驳领映照漫天绽放的金色烟火，领口 23:59 星火表盘胸针与黑纱星尘裙摆在夜风中流转微光。站在玻璃观星露台栏杆旁举杯微笑——把 2026 岁末的浪漫与 2027 的崭新期待，全部定格在这张竖版封面里。
+      </p>
+      <div class="tag-row">
+        <span class="tag">香槟金缎面翻驳领</span>
+        <span class="tag">透黑微闪过膝袜</span>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card" style="max-width:410px;">
+        <img src="assets/vol16/cover-portrait.webp?v=20261231-1" alt="Vol. 16 零点香槟星火志竖版封面" />
+      </div>
+    </div>
+  </section>
+
+  <!-- ACT 4 -->
+  <section class="act" data-act="4">
+    <div class="act-bg" style="background-image:url('assets/vol16/parallax/s2-scene.webp?v=20261231-1')"></div>
+    <div class="scrim"></div>
+    <div class="copy-col">
+      <div class="act-kicker">ACT 04 · CAPSULE COLLECTION &amp; LIVE STAGE</div>
+      <h2>「零点星火」三件套<br />与全屏实时互动看板</h2>
+      <p>
+        23:59 零点星火表盘四角星丝绒胸针、香槟金流光猫耳晚宴手拿包与 2027 烟火浮雕香槟金边水晶起泡酒杯已同步入馆。也可以现在就去全屏互动看板，戳戳本喵听三条专属跨年倒数中文语音！
+      </p>
+      <div class="action-row">
+        <a class="btn-gold" href="live2d-vol16.html?v=20261231-1">进入全屏 Live2D 看板 →</a>
+        <a class="btn-ghost" href="themes/vol-16-midnight-champagne.html">回到零点香槟星火专题馆</a>
+      </div>
+    </div>
+    <div class="subject-stage">
+      <div class="subject-card">
+        <img src="assets/vol16/ecom-overview.webp?v=20261231-1" alt="零点星火限定三件套商拍" />
+      </div>
+    </div>
+  </section>
+
+  <script>
+    const bgmAudio = document.getElementById("bgm-audio");
+    const bgmBtn = document.getElementById("bgm-toggle");
+    const bgmLabel = document.getElementById("bgm-label");
+    bgmBtn.addEventListener("click", () => {
+      if (bgmAudio.paused) {
+        bgmAudio.play().then(() => {
+          bgmBtn.classList.add("playing");
+          bgmLabel.textContent = "午夜露台爵士 · 暂停";
+        }).catch(() => {});
+      } else {
+        bgmAudio.pause();
+        bgmBtn.classList.remove("playing");
+        bgmLabel.textContent = "午夜露台爵士 · 播放";
+      }
+    });
+
+    const acts = Array.from(document.querySelectorAll(".act"));
+    let ticking = false;
+    function onScroll() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        const vh = window.innerHeight || 900;
+        acts.forEach((sec) => {
+          const r = sec.getBoundingClientRect();
+          const p = (r.top / vh);
+          const bg = sec.querySelector(".act-bg");
+          const ch = sec.querySelector(".subject-char");
+          if (bg) bg.style.setProperty("--py", `${(p * -28).toFixed(1)}px`);
+          if (ch) ch.style.setProperty("--cy", `${(p * 18).toFixed(1)}px`);
+        });
+        ticking = false;
+      });
+    }
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+  </script>
+</body>
+</html>
