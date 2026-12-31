@@ -2,10 +2,8 @@
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "mode": "overlay_merge",
-  "version": "2026-12-31-vol16-midnight-champagne",
+  "version": "2026-12-31-live2d-neck-hotfix",
   "date": "2026-12-31",
-  "vol": "Vol. 16",
-  "slug": "vol-16-midnight-champagne",
-  "title": "Vol. 16 · 零点香槟星火志：午夜黑丝绒短礼服与 2027 跨年倒数夜",
-  "commit_message": "feat(vol16): publish Vol. 16 Midnight Champagne (2026-12-31)"
+  "title": "Live2D 全站颈部修复补丁（Vol. 03–16）",
+  "commit_message": "fix(live2d): unify canonical solid neck cylinder & remove ghost chin/blur seam on Vol. 03-16"
 }
