@@ -2,8 +2,8 @@
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
   "mode": "overlay_merge",
-  "version": "2026-12-31-live2d-neck-hotfix",
+  "version": "2026-12-31-live2d-neck-length-fix",
   "date": "2026-12-31",
-  "title": "Live2D 全站颈部修复补丁（Vol. 03–16）",
-  "commit_message": "fix(live2d): unify canonical solid neck cylinder & remove ghost chin/blur seam on Vol. 03-16"
+  "title": "Live2D 全站肩线下移与脖子长度修复（Vol. 03–16）",
+  "commit_message": "fix(live2d): lower body/shoulder Y (+22..26px on Vol. 10-16, +6..12px on Vol. 03-09) to restore natural neck length"
 }
