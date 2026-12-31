@@ -1,9 +1,8 @@
 {
+  "version": "2027-01-01-vol17-aqua-splash",
+  "date": "2027-01-01",
   "repo": "aleyds/gemini-chan-site",
   "branch": "main",
-  "mode": "overlay_merge",
-  "version": "2026-12-31-live2d-neck-length-fix",
-  "date": "2026-12-31",
-  "title": "Live2D 全站肩线下移与脖子长度修复（Vol. 03–16）",
-  "commit_message": "fix(live2d): lower body/shoulder Y (+22..26px on Vol. 10-16, +6..12px on Vol. 03-09) to restore natural neck length"
+  "deploy_mode": "overlay_merge",
+  "summary": "Vol. 17 · 蔚蓝初晴志：2027 年度色 Aqua Splash 与元旦雪晴晨光（V3 标准脖颈 Live2D + 3 条独立元旦中文语音 + 四幕双视口滚屏剧场 + 有声 2.5D 动态封面 + 蔚蓝初晴限定三件套）"
 }
